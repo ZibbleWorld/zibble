@@ -1280,7 +1280,7 @@ function renderPanel() {
     if (upcoming.length) $('#doing').textContent += ` · then ${upcoming.map((x) => String(x.activity).replaceAll('_', ' ')).join(', then ')}`;
     const nextAt = s.nextThinkAt ? new Date(s.nextThinkAt).getTime() : s.lastTick && s.intervalMin ? new Date(s.lastTick).getTime() + s.intervalMin * 60000 : null;
     const left = nextAt ? Math.round((nextAt - Date.now()) / 60000) : null;
-    const nextTxt = s.onBreak && left > 0 ? ` · taking a ${left}-min break from thinking (his choice)` : ' · 💭 thinking continuously';
+    const nextTxt = s.onBreak && left > 0 ? ` · taking a ${left}-min break from thinking (his choice)` : left > 0 ? ' · 🛠️ busy doing it' : ' · 💭 thinking';
     $('#meta').textContent = `Last thought ${ago(s.lastTick)}${nextTxt}${DEMO ? ' · DEMO MODE' : ''}`;
     $('#coins').textContent = `🪙 ${s.coins ?? 0} coins${s.faints ? ` · fainted ${s.faints}×` : ''}${s.danger?.length ? ` · ⚠️ ${s.danger.join(', ')}!` : ''}`;
     for (const [k] of NEED_INFO) { const v = Math.round((k === 'health' ? s.health ?? 100 : s.needs?.[k]) ?? 0); $(`#b-${k}`).style.width = v + '%'; $(`#n-${k}`).textContent = v; }

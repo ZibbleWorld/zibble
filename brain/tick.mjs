@@ -854,7 +854,7 @@ Answer with ONE JSON object (your plan for this tick). Leave out every optional 
 - quest_step_done: if you just finished the next step of one of your quests, write it here.
 - new_quest_name + new_quest_steps: start a bigger project of your own (3-6 steps), if you have fewer than 2.
 - next_focus: what you want to think about next time (a plan, an idea, a question). You'll pick it up right away.
-- break_minutes: only if you want a break from thinking (1-60). Leave it out and you keep thinking straight away.
+- break_minutes: only if you want a longer break from thinking (5-60). Leave it out and you think again as soon as you've done what you planned.
 - plant_crop: which crop to plant if you do plant_seeds (radish, carrot, tomato, potato, corn, pumpkin).
 - buy_item + place_near: if your activity is buy_for_town at Old Tom's store, what to buy and where to put it (e.g. a bench near the pond). Prices: ${Object.entries(CATALOG).map(([k, v]) => `${k} ${v}`).join(", ")}. Things you buy really appear in Wobbleton.
 - talk_to + say: chat with one of your neighbours (they really answer, remember you, and can become friends or rivals).
@@ -1087,16 +1087,9 @@ function autopilot() {
   if (state.location !== place) tickLog.push({ did: `went to ${place}` });
   state.location = place;
   chosen = { activity, why: `${why} (autopilot)` };
-  if (!state.thought || OFFLINE) {
-    state.thought = pick([
-      "My brain is on autopilot. Wheee!",
-      "Do socks have feelings? Asking for a sock.",
-      "I am 40% noodle and 60% vibes.",
-      "If I stand very still, am I a statue?",
-      "Every snack is a weird snack if you believe.",
-    ]);
-  }
-  state.feeling ??= { mood: 0.2, words: "running on instinct" };
+  // his bubble shows he's running on instinct, so it never looks frozen on an old thought
+  state.thought = `*on instinct* ${why}... ${activity.replaceAll("_", " ")}.`;
+  state.feeling = { mood: state.feeling?.mood ?? 0.2, words: "running on instinct" };
 }
 
 // For benchmarking brains: save his exact real prompt and stop (no thinking, nothing saved).
@@ -1505,13 +1498,17 @@ if (brain === "mind" && state.lastReflectDay !== today && (h >= 21 || h < 4) && 
 
 // He thinks continuously: the next thought starts straight away, unless HE chose to take a break.
 // (Autopilot, when his brain can't think, waits a few minutes before trying again.)
-nextThinkMin = brain === "mind" ? clamp(Math.round(nextThinkMin || 0), 0, 60) : 5;
+// He always spends a few minutes actually DOING what he decided (walking there, eating, painting...)
+// before the next thought, so the world keeps up with him and his brain isn't overloaded.
+const chosenBreak = brain === "mind" ? clamp(Math.round(nextThinkMin || 0), 0, 60) : 0;
+const DOING_MIN = Number(process.env.ZIBBLE_DOING_MIN || 4);
+nextThinkMin = brain === "mind" ? Math.max(chosenBreak, DOING_MIN) : 5;
 // spread his lined-up activities over the time this thought + any break will take (the website follows this)
 const spanMin = Math.max(nextThinkMin, 4);
 state.schedule = schedule.map((s, i) => ({ ...s, at: new Date(now.getTime() + (i * spanMin * 60000) / schedule.length).toISOString() }));
 Object.assign(state, {
   v: 1, tick: state.tick + 1, lastTick: now.toISOString(),
-  intervalMin: nextThinkMin, onBreak: nextThinkMin > 0 && brain === "mind",
+  intervalMin: nextThinkMin, onBreak: chosenBreak > 0 && brain === "mind",
   nextThinkAt: new Date(now.getTime() + nextThinkMin * 60000).toISOString(),
   tz: TZ, repo: REPO,
 });

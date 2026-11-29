@@ -92,7 +92,7 @@ function liveTab() {
     const next = s?.nextThinkAt ? new Date(s.nextThinkAt) : null;
     status = `<div class="big think">🟢 AWAKE ON GITHUB <span class="blink">●</span></div>
       <div>this session has been running ${fmtMs(Date.now() - new Date(started))}${cur ? ` · step: <b>${esc(cur.name)}</b>` : ''}</div>
-      <div>last thought finished ${ago(s?.lastTick)} · ${s?.onBreak && next > Date.now() ? `on a ${Math.max(1, Math.round((next - Date.now()) / 60000))}-min break (his choice)` : 'thinking continuously'}</div>
+      <div>last thought finished ${ago(s?.lastTick)} · ${s?.onBreak && next > Date.now() ? `on a ${Math.max(1, Math.round((next - Date.now()) / 60000))}-min break (his choice)` : next > Date.now() ? 'busy doing what he decided' : 'thinking'}</div>
       ${gh.steps ? `<div class="steps">${gh.steps.filter((x) => !/^(Set up job|Complete job|Post )/.test(x.name)).map((x) => `<span class="st ${x.status === 'completed' ? (x.conclusion === 'success' ? 'ok' : x.conclusion === 'skipped' ? 'skip' : 'bad') : x.status === 'in_progress' ? 'now' : 'wait'}">${esc(x.name)}</span>`).join('')}</div>` : ''}
       <div class="dim">He stays awake in sessions of ~5½ hours that hand over to the next. His saves reach this page every few minutes.</div>`;
   } else {
