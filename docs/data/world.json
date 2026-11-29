@@ -1,6 +1,38 @@
 {
-  "places": {},
-  "objects": [],
+  "places": {
+    "noodle_nook": {
+      "name": "Noodle Nook",
+      "about": "A mysterious new place.",
+      "pos": [
+        20,
+        24.3
+      ],
+      "shape": "tent",
+      "color": "#2b2340",
+      "acts": {
+        "paint_at_noodle_nook": {
+          "fun": 30,
+          "energy": -5
+        }
+      },
+      "anims": {
+        "paint_at_noodle_nook": "sweep"
+      },
+      "builtAt": "2026-11-29T19:18:57.822Z"
+    }
+  },
+  "objects": [
+    {
+      "kind": "sign",
+      "pos": [
+        15.3,
+        25.1
+      ],
+      "color": "#ffd166",
+      "label": "Welcome to the Noodle Nook",
+      "at": "2026-11-29T19:18:57.822Z"
+    }
+  ],
   "garden": {
     "plots": [
       null,
@@ -10,6 +42,6 @@
       null,
       null
     ],
-    "updated": "2026-11-29T19:11:58.713Z"
+    "updated": "2026-11-29T19:18:57.822Z"
   }
 }

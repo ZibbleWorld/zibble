@@ -1,24 +1,45 @@
 {
   "v": 1,
-  "tick": 10,
-  "lastTick": "2026-11-29T19:11:58.713Z",
+  "tick": 11,
+  "lastTick": "2026-11-29T19:18:57.822Z",
   "location": "snack_shack",
   "activity": "eat_snack",
-  "thought": "Today is going to be a snack-filled adventure!",
+  "thought": "Time for a snack and a little nap to regain some energy before I explore more!",
   "feeling": {
-    "mood": 0.8,
-    "words": "energetic, curious"
+    "mood": 0.9,
+    "words": "energized, curious"
   },
   "needs": {
     "energy": 0,
     "hunger": 100,
-    "fun": 48,
+    "fun": 47,
     "social": 79,
     "curiosity": 96,
     "creativity": 98,
-    "thirst": 67
+    "thirst": 66
   },
   "recent": [
+    {
+      "at": "2026-11-29T19:18:57.822Z",
+      "when": "Sunday 19:18",
+      "did": "eat snack at snack_shack",
+      "why": "I need to regain my energy before I do more adventures around Wobbleton."
+    },
+    {
+      "at": "2026-11-29T19:18:57.822Z",
+      "when": "Sunday 19:18",
+      "did": "paid 6 coins for Wobbly Donut (12 coins left)"
+    },
+    {
+      "at": "2026-11-29T19:18:57.822Z",
+      "when": "Sunday 19:18",
+      "did": "put a sign near noodle_nook"
+    },
+    {
+      "at": "2026-11-29T19:18:57.822Z",
+      "when": "Sunday 19:18",
+      "did": "built a new place: Noodle Nook"
+    },
     {
       "at": "2026-11-29T19:11:58.713Z",
       "when": "Sunday 19:11",
@@ -192,13 +213,13 @@
     "chat_with_regulars": 1,
     "browse_internet": 4,
     "build_website": 2,
-    "eat_snack": 3
+    "eat_snack": 4
   },
-  "intervalMin": 30,
+  "intervalMin": 15,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-29T19:41:58.713Z",
+  "nextThinkAt": "2026-11-29T19:33:57.822Z",
   "wants": [],
   "planLog": [
     {
@@ -291,21 +312,37 @@
         "got better at eat snack (level 2)"
       ],
       "mood": 0.8
+    },
+    {
+      "at": "2026-11-29T19:18:57.822Z",
+      "when": "Sunday 19:18",
+      "situation": "evening at snack_shack, needs energy 0 hunger 100 thirst 66 fun 47 social 79 curiosity 96 creativity 98",
+      "thought": "Time for a snack and a little nap to regain some energy before I explore more!",
+      "activity": "eat_snack",
+      "then": [],
+      "why": "I need to regain my energy before I do more adventures around Wobbleton.",
+      "did": [
+        "built a new place: Noodle Nook",
+        "put a sign near noodle_nook",
+        "paid 6 coins for Wobbly Donut (12 coins left)"
+      ],
+      "mood": 0.9
     }
   ],
   "schedule": [
     {
       "activity": "eat_snack",
       "place": "snack_shack",
-      "at": "2026-11-29T19:11:58.713Z"
+      "at": "2026-11-29T19:18:57.822Z"
     }
   ],
   "inventory": {
     "eaten": {
       "noodle chips": 2,
-      "jam toast": 1
+      "jam toast": 1,
+      "Wobbly Donut": 1
     },
-    "coins_spent": 12
+    "coins_spent": 18
   },
   "curiosities": [],
   "levelUps": [
@@ -313,8 +350,8 @@
     "eat_snack level 1",
     "eat_snack level 2"
   ],
-  "coins": 18,
-  "health": 96,
+  "coins": 12,
+  "health": 95,
   "faints": 0,
   "danger": [
     "exhausted"
@@ -322,9 +359,17 @@
   "github": {
     "login": "ZibbleWorld",
     "name": "Zibble",
-    "bio": null,
+    "bio": "Exploring, creating, and sharing on ZibbleWorld!",
     "blog": "",
     "repos": [
+      {
+        "name": "ibble-s-noodle-fun",
+        "description": null,
+        "url": "https://github.com/ZibbleWorld/ibble-s-noodle-fun",
+        "homepage": "https://zibbleworld.github.io/ibble-s-noodle-fun/",
+        "updated": "2026-11-29T19:16:53Z",
+        "stars": 0
+      },
       {
         "name": "zibble-s-noodle-fun",
         "description": null,
@@ -338,7 +383,7 @@
         "description": "Zibble's profile",
         "url": "https://github.com/ZibbleWorld/ZibbleWorld",
         "homepage": null,
-        "updated": "2026-11-29T19:09:33Z",
+        "updated": "2026-11-29T19:16:54Z",
         "stars": 0
       },
       {
@@ -346,11 +391,11 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-29T19:09:35Z",
+        "updated": "2026-11-29T19:16:56Z",
         "stars": 0
       }
     ],
-    "checked": "2026-11-29T19:11:58.713Z"
+    "checked": "2026-11-29T19:18:57.822Z"
   },
   "projects": [
     {
