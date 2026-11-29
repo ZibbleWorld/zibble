@@ -484,7 +484,7 @@ You are at: ${state.location}. ${PLACES[state.location].about}
 Activities here: ${Object.keys(PLACES[state.location].acts).join(", ")}
 You were: ${state.activity.replaceAll("_", " ")}
 Needs (0 = desperate, 100 = fine): ${NEEDS.map((n) => `${n} ${state.needs[n]}`).join(", ")}${lowNeeds.length ? `\nYou REALLY need: ${lowNeeds.join(", ")}` : ""}
-${startedAtCafe ? "You're at a cafe computer: you can search the internet this tick." : "No internet here (only when a tick starts at the cafe)."}
+${startedAtCafe ? 'You\'re sitting at a cafe computer RIGHT NOW. To actually look something up, put it in "search" (for example "search": "why do ducks quack"). You\'ll see the results before you finish your plan.' : "No internet here (only when a tick starts at the cafe)."}
 
 All places:
 ${Object.entries(PLACES).map(([k, p]) => `- ${k}: ${Object.keys(p.acts).join(", ")}`).join("\n")}
