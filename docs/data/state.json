@@ -1,23 +1,45 @@
 {
   "v": 1,
-  "tick": 7,
-  "lastTick": "2026-11-29T18:30:43.169Z",
-  "location": "studio",
-  "activity": "build_website",
-  "thought": "I should share my website with my first visitor! Maybe they'll be amazed like I was when I found out about the ducks!",
+  "tick": 8,
+  "lastTick": "2026-11-29T18:51:35.702Z",
+  "location": "snack_shack",
+  "activity": "eat_snack",
+  "thought": "Today's snacks are like tiny suns, each one brighter than the last. Time to share their light!",
   "feeling": {
-    "mood": 1,
-    "words": "excited, proud"
+    "mood": 0.8,
+    "words": "snack, creativity"
   },
   "needs": {
     "energy": 0,
-    "hunger": 59,
-    "fun": 52,
-    "social": 81,
-    "curiosity": 98,
-    "creativity": 100
+    "hunger": 100,
+    "fun": 50,
+    "social": 80,
+    "curiosity": 97,
+    "creativity": 99
   },
   "recent": [
+    {
+      "at": "2026-11-29T18:51:35.702Z",
+      "when": "Sunday 18:51",
+      "did": "eat snack at snack_shack",
+      "why": "I want to start the day with something special and share it with my first visitor."
+    },
+    {
+      "at": "2026-11-29T18:51:35.702Z",
+      "when": "Sunday 18:51",
+      "did": "got better at eat snack (level 1)"
+    },
+    {
+      "at": "2026-11-29T18:51:35.702Z",
+      "when": "Sunday 18:51",
+      "did": "had a noodle chips"
+    },
+    {
+      "at": "2026-11-29T18:51:35.702Z",
+      "when": "Sunday 18:51",
+      "did": "went to snack_shack",
+      "why": "I want to start the day with something special and share it with my first visitor."
+    },
     {
       "at": "2026-11-29T18:30:43.169Z",
       "when": "Sunday 18:30",
@@ -116,13 +138,14 @@
   "practice": {
     "chat_with_regulars": 1,
     "browse_internet": 4,
-    "build_website": 2
+    "build_website": 2,
+    "eat_snack": 1
   },
   "intervalMin": 30,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-29T19:00:43.169Z",
+  "nextThinkAt": "2026-11-29T19:21:35.702Z",
   "wants": [],
   "planLog": [
     {
@@ -168,18 +191,38 @@
         "built a website \"Zibble's Noodle Fun\" (creations/zibble-s-noodle-fun/.)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-29T18:51:35.702Z",
+      "when": "Sunday 18:51",
+      "situation": "evening at snack_shack, needs energy 0 hunger 100 fun 50 social 80 curiosity 97 creativity 99",
+      "thought": "Today's snacks are like tiny suns, each one brighter than the last. Time to share their light!",
+      "activity": "eat_snack",
+      "then": [],
+      "why": "I want to start the day with something special and share it with my first visitor.",
+      "did": [
+        "went to snack_shack",
+        "had a noodle chips",
+        "got better at eat snack (level 1)"
+      ],
+      "mood": 0.8
     }
   ],
   "schedule": [
     {
-      "activity": "build_website",
-      "place": "studio",
-      "at": "2026-11-29T18:30:43.169Z"
+      "activity": "eat_snack",
+      "place": "snack_shack",
+      "at": "2026-11-29T18:51:35.702Z"
     }
   ],
-  "inventory": {},
+  "inventory": {
+    "eaten": {
+      "noodle chips": 1
+    }
+  },
   "curiosities": [],
   "levelUps": [
-    "build_website level 1"
+    "build_website level 1",
+    "eat_snack level 1"
   ]
 }
