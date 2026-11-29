@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 48,
-  "lastTick": "2026-11-29T22:20:37.384Z",
-  "location": "pond",
-  "activity": "drink_water",
-  "thought": "Time for a snack before I do anything else! 🍓",
+  "tick": 49,
+  "lastTick": "2026-11-29T22:28:33.900Z",
+  "location": "fairground",
+  "activity": "eat_cotton_candy",
+  "thought": "I need snacks before I can really think about hosting a snack exchange.",
   "feeling": {
     "mood": 0.8,
-    "words": "hungry, excited"
+    "words": "snack-time, creative"
   },
   "needs": {
-    "energy": 41,
-    "hunger": 91,
-    "fun": 95,
+    "energy": 40,
+    "hunger": 90,
+    "fun": 94,
     "social": 78,
-    "curiosity": 98,
+    "curiosity": 97,
     "creativity": 100,
-    "thirst": 79
+    "thirst": 78
   },
   "recent": [
+    {
+      "at": "2026-11-29T22:28:33.900Z",
+      "when": "Sunday 22:28",
+      "did": "eat cotton candy at fairground",
+      "why": "I need the energy boost before planning my day and reflecting."
+    },
+    {
+      "at": "2026-11-29T22:28:33.900Z",
+      "when": "Sunday 22:28",
+      "did": "couldn't afford it (costs 4, he has 0 coins). Still hungry."
+    },
+    {
+      "at": "2026-11-29T22:28:33.900Z",
+      "when": "Sunday 22:28",
+      "did": "went to fairground",
+      "why": "I need the energy boost before planning my day and reflecting."
+    },
     {
       "at": "2026-11-29T22:20:37.384Z",
       "when": "Sunday 22:20",
@@ -214,23 +231,6 @@
       "at": "2026-11-29T21:27:33.188Z",
       "when": "Sunday 21:27",
       "did": "built a website \"Animal-Man's Wobbly Adventures\""
-    },
-    {
-      "at": "2026-11-29T21:27:33.188Z",
-      "when": "Sunday 21:27",
-      "did": "went to cafe",
-      "why": "Learning more about Animal-Man's adventures could inspire some fun stories for my website."
-    },
-    {
-      "at": "2026-11-29T21:23:24.329Z",
-      "when": "Sunday 21:23",
-      "did": "eat snack at snack_shack",
-      "why": "I need the energy to explore and create more wobbly fun."
-    },
-    {
-      "at": "2026-11-29T21:23:24.329Z",
-      "when": "Sunday 21:23",
-      "did": "couldn't afford it (costs 6, he has 0 coins). Still hungry."
     }
   ],
   "visitors": {
@@ -245,7 +245,7 @@
     "build_website": 5,
     "eat_snack": 13,
     "eat_weird_snack": 1,
-    "eat_cotton_candy": 4,
+    "eat_cotton_candy": 5,
     "ride_ferris_wheel": 4,
     "nap": 2,
     "plant_seeds": 1,
@@ -255,7 +255,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-29T22:25:37.384Z",
+  "nextThinkAt": "2026-11-29T22:33:33.900Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -263,22 +263,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-29T19:34:36.471Z",
-      "when": "Sunday 19:34",
-      "situation": "evening at cafe, needs energy 0 hunger 100 thirst 64 fun 47 social 79 curiosity 100 creativity 98",
-      "thought": "Swamps sound like a wiggly adventure waiting to happen!",
-      "activity": "browse_internet",
-      "then": [],
-      "why": "I want to learn more about swamps and maybe find out what a swamp-noodle is.",
-      "did": [
-        "updated his project zibbleworld: wrote index.html (https://github.com/ZibbleWorld/ZibbleWorld/blob/main/index.html)",
-        "changed his GitHub bio to \"Exploring, creating, and sharing on ZibbleWorld! Join me in the wobbly adventures of a swamp-noodle.\"",
-        "read \"List of programmes broadcast by RTÉ2\" (https://en.wikipedia.org/wiki/List_of_programmes_broadcast_by_RT%C3%892) and learned: Wow, RTÉ2 must be a busy channel! I bet they have lots of shows and programs on it.",
-        "got better at browse internet (level 3)"
-      ],
-      "mood": 0.85
-    },
     {
       "at": "2026-11-29T19:38:18.446Z",
       "when": "Sunday 19:38",
@@ -755,13 +739,27 @@
         "rewrote his GitHub profile page (https://github.com/ZibbleWorld/ZibbleWorld/blob/main/README.md)"
       ],
       "mood": 0.8
+    },
+    {
+      "at": "2026-11-29T22:28:33.900Z",
+      "when": "Sunday 22:28",
+      "situation": "night at fairground, needs energy 40 hunger 90 thirst 78 fun 94 social 78 curiosity 97 creativity 100",
+      "thought": "I need snacks before I can really think about hosting a snack exchange.",
+      "activity": "eat_cotton_candy",
+      "then": [],
+      "why": "I need the energy boost before planning my day and reflecting.",
+      "did": [
+        "went to fairground",
+        "couldn't afford it (costs 4, he has 0 coins). Still hungry."
+      ],
+      "mood": 0.8
     }
   ],
   "schedule": [
     {
-      "activity": "drink_water",
-      "place": "pond",
-      "at": "2026-11-29T22:20:37.384Z"
+      "activity": "eat_cotton_candy",
+      "place": "fairground",
+      "at": "2026-11-29T22:28:33.900Z"
     }
   ],
   "inventory": {
@@ -799,7 +797,7 @@
     "drink_water level 1"
   ],
   "coins": 0,
-  "health": 75,
+  "health": 76,
   "faints": 0,
   "danger": [],
   "github": {
@@ -853,7 +851,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-29T22:17:29Z",
+        "updated": "2026-11-29T22:25:40Z",
         "stars": 1
       },
       {
@@ -897,7 +895,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-29T22:20:37.384Z"
+    "checked": "2026-11-29T22:28:33.900Z"
   },
   "projects": [
     {
@@ -976,10 +974,69 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-11-29T22:20:37.574Z",
+    "at": "2026-11-29T22:28:34.005Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-29T21:58:43.785Z",
   "lastProfileEdit": "2026-11-29T21:58:43.785Z",
-  "onBreak": false
+  "onBreak": true,
+  "quests": [
+    {
+      "name": "Master the Art of Virtual Hosting",
+      "why": "This quest will not only help in building a stronger community but also in enhancing my virtual hosting skills, making future events even more successful.",
+      "started": "2026-11-29T22:28:33.900Z",
+      "steps": [
+        {
+          "text": "Research the best practices for hosting virtual events.",
+          "done": false
+        },
+        {
+          "text": "Create a calendar and reminder system to keep track of all snack exchange activities.",
+          "done": false
+        },
+        {
+          "text": "Gather a diverse group of Wobbleton residents to participate in the event.",
+          "done": false
+        },
+        {
+          "text": "Develop engaging content that will interest and entertain the participants.",
+          "done": false
+        },
+        {
+          "text": "Execute the event with flair and ensure everyone has a delightful and memorable experience.",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "dayPlan": {
+    "date": "29 November 2026",
+    "made": "2026-11-29T22:28:33.900Z",
+    "items": [
+      {
+        "text": "Begin the Snack Exchange Event: Invite residents to share their favorite snacks and unique flavors in a virtual forum. This will not only bo",
+        "done": false
+      },
+      {
+        "text": "Update My Project: Dedicate time to building and updating my projects, ensuring that they remain engaging for the residents of Wobbleton. To",
+        "done": false
+      },
+      {
+        "text": "Explore New Areas: Take a wobbly stroll through the less explored parts of Wobbleton to discover new locations and possibly find hidden item",
+        "done": false
+      }
+    ]
+  },
+  "monologue": [
+    {
+      "at": "2026-11-29T22:28:33.900Z",
+      "text": "Hmm, maybe I should name this cotton candy 'Zibble's Best Friend'—it's so fluffy and sweet. I wonder if the ducks would share it with me?",
+      "focus": "Plan the Snack Exchange Event"
+    }
+  ],
+  "secondThoughts": [
+    "I'm spending my last coins on treats. Should I be working instead?",
+    "Some of what I tried didn't work out: eat cotton candy. Why?",
+    "It's afternoon and I haven't done anything from today's plan yet."
+  ]
 }
