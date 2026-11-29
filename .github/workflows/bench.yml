@@ -1,0 +1,41 @@
+name: Brain benchmark
+
+# One-off: compares candidate brains on GitHub's real machine with Zibble's real prompt.
+# Runs separately from his live session (doesn't interrupt him) and changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Models to compare (space separated)"
+        default: "qwen2.5:7b qwen3:8b qwen3.5:9b qwen2.5:3b qwen3:4b gemma3:4b"
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start brain server
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh > /dev/null
+          sudo systemctl stop ollama 2>/dev/null || true
+          nohup ollama serve > /tmp/brain.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:11434/api/version > /dev/null && break; sleep 1; done
+          for m in ${{ github.event.inputs.models }}; do ollama pull "$m" > /dev/null 2>&1 || echo "could not pull $m"; done
+      - name: Capture his real prompt
+        run: node brain/tick.mjs --force --print-prompt
+        env:
+          ZIBBLE_MODEL: benchmark
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Benchmark
+        run: node brain/bench.mjs ${{ github.event.inputs.models }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-results
+          path: bench-results.json

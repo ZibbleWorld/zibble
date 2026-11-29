@@ -1015,6 +1015,13 @@ function autopilot() {
   state.feeling ??= { mood: 0.2, words: "running on instinct" };
 }
 
+// For benchmarking brains: save his exact real prompt and stop (no thinking, nothing saved).
+if (process.argv.includes("--print-prompt")) {
+  fs.writeFileSync(process.env.PROMPT_OUT || "/tmp/zibble-prompt.json", JSON.stringify({ system: `${systemPrompt()}\n\n${FORM_HELP}`, user: situation, schema: PLAN_SCHEMA }));
+  console.log("prompt saved");
+  process.exit(0);
+}
+
 let brain = "mind";
 if (OFFLINE || !MODEL) {
   if (!OFFLINE) console.warn("No brain model set (ZIBBLE_MODEL). Running on autopilot.");
