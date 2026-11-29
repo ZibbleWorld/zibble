@@ -1,16 +1,16 @@
 {
   "v": 1,
-  "tick": 16,
-  "lastTick": "2026-11-29T19:38:18.446Z",
-  "location": "snack_shack",
-  "activity": "eat_snack",
-  "thought": "Gotta fuel up before the big night! Wobbleton's party never ends, and I'm wobbler than ever!",
+  "tick": 17,
+  "lastTick": "2026-11-29T19:41:31.346Z",
+  "location": "cafe",
+  "activity": "browse_internet",
+  "thought": "Wobble, wobble, my tummy feels like it's doing the pancit dance! I must find out more about these noodly delights!",
   "feeling": {
-    "mood": 0.8,
-    "words": "hungry, excited"
+    "mood": 1,
+    "words": "excited, curious"
   },
   "needs": {
-    "energy": 9,
+    "energy": 0,
     "hunger": 100,
     "fun": 47,
     "social": 79,
@@ -19,6 +19,28 @@
     "thirst": 64
   },
   "recent": [
+    {
+      "at": "2026-11-29T19:41:31.346Z",
+      "when": "Sunday 19:41",
+      "did": "browse internet at cafe",
+      "why": "Learn more about swamps and what a swamp-noodle is"
+    },
+    {
+      "at": "2026-11-29T19:41:31.346Z",
+      "when": "Sunday 19:41",
+      "did": "read \"Pancit\" (https://en.wikipedia.org/wiki/Pancit) and learned: Pancit can be spelled as pansit, and it's a super fun word to say, isn't it?!"
+    },
+    {
+      "at": "2026-11-29T19:41:31.346Z",
+      "when": "Sunday 19:41",
+      "did": "created his project swamp-noodle-definition: wrote index.html (https://github.com/ZibbleWorld/swamp-noodle-definition/blob/main/index.html)"
+    },
+    {
+      "at": "2026-11-29T19:41:31.346Z",
+      "when": "Sunday 19:41",
+      "did": "went to cafe",
+      "why": "Learn more about swamps and what a swamp-noodle is"
+    },
     {
       "at": "2026-11-29T19:38:18.446Z",
       "when": "Sunday 19:38",
@@ -211,28 +233,6 @@
       "at": "2026-11-29T18:51:35.702Z",
       "when": "Sunday 18:51",
       "did": "got better at eat snack (level 1)"
-    },
-    {
-      "at": "2026-11-29T18:51:35.702Z",
-      "when": "Sunday 18:51",
-      "did": "had a noodle chips"
-    },
-    {
-      "at": "2026-11-29T18:51:35.702Z",
-      "when": "Sunday 18:51",
-      "did": "went to snack_shack",
-      "why": "I want to start the day with something special and share it with my first visitor."
-    },
-    {
-      "at": "2026-11-29T18:30:43.169Z",
-      "when": "Sunday 18:30",
-      "did": "build website at studio",
-      "why": "To show off my first creation and make my first visitor feel special."
-    },
-    {
-      "at": "2026-11-29T18:30:43.169Z",
-      "when": "Sunday 18:30",
-      "did": "built a website \"Zibble's Noodle Fun\" (creations/zibble-s-noodle-fun/.)"
     }
   ],
   "visitors": {
@@ -243,15 +243,15 @@
   },
   "practice": {
     "chat_with_regulars": 1,
-    "browse_internet": 7,
+    "browse_internet": 8,
     "build_website": 2,
     "eat_snack": 6
   },
-  "intervalMin": 10,
+  "intervalMin": 45,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-29T19:48:18.446Z",
+  "nextThinkAt": "2026-11-29T20:26:31.346Z",
   "wants": [],
   "planLog": [
     {
@@ -434,13 +434,28 @@
         "paid 6 coins for jam toast (0 coins left)"
       ],
       "mood": 0.8
+    },
+    {
+      "at": "2026-11-29T19:41:31.346Z",
+      "when": "Sunday 19:41",
+      "situation": "evening at cafe, needs energy 0 hunger 100 thirst 64 fun 47 social 79 curiosity 100 creativity 98",
+      "thought": "Today’s snacks are the fuel that keeps me going, and tonight, I’ll figure out what a swamp-noodle is for sure!",
+      "activity": "browse_internet",
+      "then": [],
+      "why": "Learn more about swamps and what a swamp-noodle is",
+      "did": [
+        "went to cafe",
+        "created his project swamp-noodle-definition: wrote index.html (https://github.com/ZibbleWorld/swamp-noodle-definition/blob/main/index.html)",
+        "read \"Pancit\" (https://en.wikipedia.org/wiki/Pancit) and learned: Pancit can be spelled as pansit, and it's a super fun word to say, isn't it?!"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "eat_snack",
-      "place": "snack_shack",
-      "at": "2026-11-29T19:38:18.446Z"
+      "activity": "browse_internet",
+      "place": "cafe",
+      "at": "2026-11-29T19:41:31.346Z"
     }
   ],
   "inventory": {
@@ -450,11 +465,12 @@
       "Wobbly Donut": 2
     },
     "coins_spent": 30,
-    "articles_read": 3
+    "articles_read": 4
   },
   "curiosities": [
     "I wonder what kind of wild parties swamps have at night, with all the animals coming to celebrate in the water and land ",
-    "I wonder if they have a favorite show they broadcast the most?"
+    "I wonder if they have a favorite show they broadcast the most?",
+    "I wonder what different kinds of noodles are used in making pancit. Maybe there's a special noodle that makes my wobbly "
   ],
   "levelUps": [
     "build_website level 1",
@@ -465,7 +481,9 @@
   "coins": 0,
   "health": 91,
   "faints": 0,
-  "danger": [],
+  "danger": [
+    "exhausted"
+  ],
   "github": {
     "login": "ZibbleWorld",
     "name": "Zibble",
@@ -501,13 +519,19 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-29T19:32:35Z",
+        "updated": "2026-11-29T19:39:30Z",
         "stars": 0
       }
     ],
-    "checked": "2026-11-29T19:38:18.446Z"
+    "checked": "2026-11-29T19:41:31.346Z"
   },
   "projects": [
+    {
+      "repo": "swamp-noodle-definition",
+      "url": "https://github.com/ZibbleWorld/swamp-noodle-definition",
+      "site": "https://zibbleworld.github.io/swamp-noodle-definition/",
+      "at": "2026-11-29T19:41:31.346Z"
+    },
     {
       "repo": "zibbleworld",
       "url": "https://github.com/ZibbleWorld/ZibbleWorld",
