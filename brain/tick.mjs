@@ -292,12 +292,11 @@ const tools = [
     return "You feel slightly different. In a good way. Probably.";
   }, ["line"]),
 
-  tool("make_image", "Draw a picture as SVG code (only in the studio). It hangs in your gallery and on an easel in town.", {
+  tool("make_image", "Draw a picture as SVG code. It hangs in your gallery and on an easel in town.", {
     title: str("Title of the picture"),
     svg: str("A complete <svg viewBox=\"0 0 200 200\">...</svg> with shapes and colours"),
     near: str("Which place to put it up near"),
   }, async ({ title, svg, near }) => {
-    if (state.location !== "studio") return "Your paints are in the studio. go_to studio first.";
     if (made >= 2) return "You're out of paint for this tick.";
     let clean;
     try { clean = cleanSvg(svg); } catch (e) { return e.message; }
@@ -319,12 +318,11 @@ const tools = [
     return `Saved. It's in your gallery and on an easel in town.`;
   }, ["title", "svg"]),
 
-  tool("make_site", "Build (or rebuild) a small website (only in the studio). One self-contained HTML page with inline CSS/JS.", {
+  tool("make_site", "Build (or rebuild) a small website. One self-contained HTML page with inline CSS/JS.", {
     title: str("Site title"),
     description: str("One line about it"),
     html: str("A complete HTML page"),
   }, async ({ title, description, html }) => {
-    if (state.location !== "studio") return "Your keyboard is in the studio. go_to studio first.";
     if (made >= 2) return "You're too tired to build more this tick.";
     if (String(html).length > 60000) return "That site is too big.";
     if (!/<[a-z]/i.test(String(html))) return "That isn't HTML.";
@@ -591,10 +589,10 @@ Optional, leave out or "" if not used:
 - remember: one thing to keep in long-term memory
 - rewrite_mind_file + rewrite_mind_text: create or rewrite one of your mind files to change how you live
 - grow: one new line about who you are becoming
-- image_title + image_svg (+ image_put_up_near): a drawing as <svg viewBox="0 0 200 200">...</svg> (only if your activity is at the studio). It goes on an easel in town, near the place you name.
+- image_title + image_svg (+ image_put_up_near): a drawing as <svg viewBox="0 0 200 200">...</svg> (anywhere: you carry a sketchbook). It goes on an easel in town, near the place you name.
 - new_want: something you WANT (a thing, an experience, a project, a friend...). You'll remember it and can work towards it.
 - want_done: write (part of) a want you've now achieved, to tick it off.
-- site_title + site_html: a small HTML website (only if your activity is at the studio)
+- site_title + site_html: a small HTML website of your own (anywhere: you carry a laptop). Make it fun, with CSS and JavaScript if you like.
 - reply_to_issue + reply_text: answer a visitor at your door
 - search: something to look up on the internet (only works if you're at the cafe right now)
 - build_name + build_activity (+ build_about, build_need, build_shape, build_color, build_animation): BUILD A NEW PLACE in Wobbleton with something to do there. Use the name of a place you built before to add a new activity to it.
