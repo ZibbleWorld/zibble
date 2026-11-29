@@ -216,7 +216,7 @@ document.addEventListener('click', (e) => {
   if (b) { tab = b.dataset.t; $('#dbgBody').scrollTop = 0; render(); }
 });
 
-async function refreshAll() { await Promise.all([loadData(), loadGitHub()]); render(); }
+async function refreshAll() { await loadData(); await loadGitHub(); render(); } // data first: GitHub status needs to know his repo
 let dataTimer = null, ghTimer = null;
 function setOpen(v) {
   open = v;

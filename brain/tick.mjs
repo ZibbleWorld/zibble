@@ -702,7 +702,7 @@ Optional, leave out or "" if not used:
 - image_title + image_svg (+ image_put_up_near): a drawing as <svg viewBox="0 0 200 200">...</svg> (anywhere: you carry a sketchbook). It goes on an easel in town, near the place you name.
 - new_want: something you WANT (a thing, an experience, a project, a friend...). You'll remember it and can work towards it.
 - want_done: write (part of) a want you've now achieved, to tick it off.
-- site_title + site_html: a small HTML website of your own (anywhere: you carry a laptop). Make it fun, with CSS and JavaScript if you like.
+- site_title + site_html: a small HTML website of your own (anywhere: you carry a laptop). Make it fun, with CSS and JavaScript if you like, but keep it short (under 4000 characters).
 - reply_to_issue + reply_text: answer a visitor at your door
 - research_topic: what to really research if you browse_internet, study_something or read_book (you'll actually read a real article about it and remember what you learn). Leave empty to follow your curiosity.
 - build_name + build_activity (+ build_about, build_need, build_shape, build_color, build_animation): BUILD A NEW PLACE in Wobbleton with something to do there. Use the name of a place you built before to add a new activity to it.
@@ -719,7 +719,8 @@ async function askPlan(messages, schema = PLAN_SCHEMA, purpose = "plan") {
   const res = await fetch(`${OLLAMA}/api/chat`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ model: MODEL, messages, format: schema, stream: false, options: { num_ctx: 12288, temperature: 0.9 } }),
+    // cap how much he writes per answer so a huge website can't stall him for half an hour
+    body: JSON.stringify({ model: MODEL, messages, format: schema, stream: false, options: { num_ctx: 12288, temperature: 0.9, num_predict: /website/.test(purpose) ? 3000 : /learn/.test(purpose) ? 500 : /reflection/.test(purpose) ? 900 : 2200 } }),
     signal: AbortSignal.timeout(20 * 60 * 1000),
   });
   if (!res.ok) throw new Error(`brain server said ${res.status}: ${(await res.text()).slice(0, 200)}`);
