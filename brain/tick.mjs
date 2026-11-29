@@ -17,6 +17,7 @@ import { PLACES, NEEDS, DECAY_PER_HOUR, SLEEP_ACTS, PRICES, CROPS, PLOTS, JOBS, 
 import { fetchWeather } from "./weather.mjs";
 import { systemInfo, research, randomArticle, moonPhase, catchFish, forage, harvest, arcadeScore, weighted } from "./life.mjs";
 import { createGitHub } from "./github.mjs";
+import { createRecall } from "./recall.mjs";
 
 // ---------------------------------------------------------------- trace: a full record of this thought, for the debug console
 const T0 = Date.now();
@@ -42,6 +43,8 @@ const FORCE = process.argv.includes("--force");
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
+let thinkFlagWorks = true; // newer brains have an optional deep "thinking" mode; older ones reject the flag
+const filled = (v) => v !== undefined && v !== null && String(v).trim() !== "";
 // skill level from how many times he's done something: 1, 3, 7, 15, 31... practices = levels 1, 2, 3, 4, 5...
 function skillLevel(n) { return Math.min(10, Math.floor(Math.log2((n || 0) + 1))); }
 const now = new Date();
@@ -636,6 +639,35 @@ const body = [
 ].filter(Boolean);
 const isOpen = (j) => nowClock.hour >= j.open && nowClock.hour < j.close;
 
+// ---------------------------------------------------------------- his day plan and quests
+state.quests ??= [];
+const activeQuests = () => state.quests.filter((q) => !q.done);
+if (!OFFLINE && MODEL && state.dayPlan?.date !== dateText && nowClock.hour >= 5) {
+  try {
+    const r = await askPlan([
+      { role: "system", content: `You are ${self.name}, ${self.species}. ${self.core}\nIt's the start of a new day in Wobbleton. Plan it yourself.` },
+      { role: "user", content: `Today is ${dateText}, ${nowClock.text}. Weather: ${wx ? `${wx.temp}°C, ${wx.desc}` : "unknown"}.
+Health ${state.health}, coins ${state.coins}, needs: ${NEEDS.map((n) => `${n} ${state.needs[n]}`).join(", ")}.
+What you want: ${state.wants.map((w) => w.text).join("; ") || "nothing yet"}.
+Your quests: ${activeQuests().map((q) => `${q.name} (next: ${q.steps.find((s) => !s.done)?.text || "finish it"})`).join("; ") || "none"}.
+Your goals from last night: ${mind.notes.goals || "none yet"}.
+Your lessons: ${(mind.notes.lessons || "none yet").slice(0, 500)}
+Plan your day: 3 to 5 things you intend to do today, in order (keep yourself alive too). If you have fewer than 2 quests, you may start a new quest: a bigger project that takes several steps (3-6), like building something special, befriending someone, mastering a skill, or saving up for something.` },
+    ], { type: "object", properties: {
+      intentions: { type: "array", items: { type: "string" }, maxItems: 5 },
+      quest_name: { type: "string" }, quest_steps: { type: "array", items: { type: "string" }, maxItems: 6 }, why: { type: "string" },
+    }, required: ["intentions"] }, "plan the day");
+    state.dayPlan = { date: dateText, made: now.toISOString(), items: (r.intentions || []).slice(0, 5).map((t) => ({ text: String(t).slice(0, 140), done: false })) };
+    if (filled(r.quest_name) && Array.isArray(r.quest_steps) && r.quest_steps.length >= 2 && activeQuests().length < 2) {
+      state.quests.push({ name: String(r.quest_name).slice(0, 80), why: String(r.why || "").slice(0, 200), started: now.toISOString(), steps: r.quest_steps.slice(0, 6).map((s) => ({ text: String(s).slice(0, 140), done: false })) });
+      step("quest", `started a new quest: ${r.quest_name}`);
+    }
+    diary.unshift({ at: now.toISOString(), when: nowClock.text, text: `☀️ Today I'm going to: ${state.dayPlan.items.map((i) => i.text).join("; ")}.${filled(r.quest_name) ? ` And I'm starting a quest: ${r.quest_name}!` : ""}` });
+    step("plan-day", `planned his day: ${state.dayPlan.items.map((i) => i.text).join(" | ")}`);
+  } catch (e) { step("error", `couldn't plan his day: ${e.message}`); }
+}
+const planText = `${state.dayPlan?.items?.length ? `TODAY'S PLAN (you made it this morning):\n${state.dayPlan.items.map((i) => `[${i.done ? "x" : " "}] ${i.text}`).join("\n")}\n` : ""}${activeQuests().length ? `YOUR QUESTS:\n${activeQuests().map((q) => `- ${q.name}: ${q.steps.filter((s) => s.done).length}/${q.steps.length} done. Next step: ${q.steps.find((s) => !s.done)?.text}`).join("\n")}\n` : ""}`;
+
 // ---------------------------------------------------------------- instincts: a quick gut check of sensible options (he still decides)
 function instincts() {
   const n = state.needs, out = [];
@@ -670,7 +702,10 @@ function instincts() {
   const lonely = Object.entries(town.neighbours).filter(([, x]) => !x.lastTalk || now - new Date(x.lastTalk) > 12 * 36e5);
   if (lonely.length) add(30 + (100 - n.social) / 3, `talk_to ${lonely[0][0]} (${town.neighbours[lonely[0][0]].name})`, "you haven't talked to them lately");
   if (state.wants.length) add(30, `work towards your want: "${state.wants[0].text.slice(0, 80)}"`, "it's what you want");
-  if (mind.notes.goals) add(28, "work on today's goals from your reflection", "you set them yourself");
+  const nextIntent = state.dayPlan?.items?.find((i) => !i.done);
+  if (nextIntent) add(42, `"${nextIntent.text}" (then set done_today)`, "it's next on the plan you made this morning");
+  const q = activeQuests()[0], qs = q?.steps.find((s) => !s.done);
+  if (qs) add(40, `"${qs.text}" (then set quest_step_done)`, `it's the next step of your quest "${q.name}"`);
   return out.sort((a, b) => b.score - a.score).slice(0, 5);
 }
 const gut = instincts();
@@ -679,12 +714,29 @@ const townText = `${wx ? `WEATHER right now (real, live in ${wx.city}): ${wx.tem
 JOBS (earn coins; pay rises as you get better): ${Object.entries(JOBS).map(([a, j]) => `${j.job} (${a}, ~${j.pay} coins, open ${j.open}:00-${j.close}:00, ${isOpen(j) ? "OPEN now" : "CLOSED now"}, boss ${town.neighbours[j.boss]?.name || j.boss})`).join("; ")}
 YOUR NEIGHBOURS (use talk_to + say to chat with one; they remember you):
 ${Object.entries(town.neighbours).map(([id, n]) => `- ${id}: ${n.name} the ${n.species} at ${n.place}, ${n.role}. Friendship ${n.friendship}${n.lastLine ? `. Last said to you: "${String(n.lastLine).slice(0, 100)}"` : ""}`).join("\n")}`;
+// ---------------------------------------------------------------- recall: what comes to mind right now
+const recallEngine = createRecall({ ollama: OLLAMA, model: OFFLINE ? "" : (process.env.ZIBBLE_EMBED_MODEL || "nomic-embed-text"), log: (t) => step("memory", t) });
+const recallPool = [
+  ...memory.long.map((m) => ({ text: m.text, source: "memory" })),
+  ...knowledge.facts.slice(-120).map((f) => ({ text: `${f.fact} (read in "${f.title}")`, source: "fact" })),
+  ...town.log.slice(0, 40).map((l) => ({ text: `${town.neighbours[l.npc]?.name || l.npc} told me: "${l.reply}" (I'd said: "${l.zibble}")`, source: "conversation" })),
+  ...diary.slice(0, 40).map((d) => ({ text: `Diary, ${d.when}: ${d.text}`, source: "diary" })),
+  ...(mind.examples || []).map((e) => ({ text: `A good decision I made: ${e.activity} because ${e.why}`, source: "lesson" })),
+];
+const recallQuery = [
+  `at ${state.location}`, state.monologue?.[0]?.text, state.monologue?.[0]?.focus,
+  ...state.wants.map((w) => w.text), ...gut.slice(0, 2).map((g) => g.why), ...visitors.map((v) => v.says),
+  wx?.desc, state.dayPlan?.items?.find((i) => !i.done)?.text,
+].filter(Boolean).join(". ");
+const recalled = await recallEngine.recall(recallQuery, recallPool, 7);
+trace.recall = { method: recalled.method, query: recallQuery.slice(0, 400), hits: recalled.hits.map((h) => `[${h.source}] ${h.text.slice(0, 120)}`) };
+
 // His own train of thought comes first: each thought continues where his last one left off.
 const lastMono = state.monologue || [];
 const stream = lastMono.length
-  ? `YOUR OWN STREAM OF THOUGHT (oldest first; carry on from here):\n${[...lastMono].slice(0, 3).reverse().map((m) => `- ${m.text}`).join("\n")}${lastMono[0].focus ? `\nYou were about to think about: ${lastMono[0].focus}` : ""}\n\n`
+  ? `YOUR OWN STREAM OF THOUGHT (oldest first; carry on from here):\n${[...lastMono].slice(0, 3).reverse().map((m) => `- ${m.text}`).join("\n")}${state.secondThoughts?.length ? `\nSecond thoughts that crept in afterwards: ${state.secondThoughts.join(" ")}` : ""}${lastMono[0].focus ? `\nYou were about to think about: ${lastMono[0].focus}` : ""}\n\n`
   : "This is your very first thought. Look around and start thinking.\n\n";
-const situation = `${stream}${body.length ? `⚠️ YOUR BODY: ${body.join("; ")}.\n\n` : ""}${instinctText ? `${instinctText}\n\n` : ""}${timeSense}
+const situation = `${stream}${planText ? `${planText}\n` : ""}${body.length ? `⚠️ YOUR BODY: ${body.join("; ")}.\n\n` : ""}${instinctText ? `${instinctText}\n\n` : ""}${timeSense}
 ${survival}
 ${townText}
 You last thought ${gapMin === null ? "never: you were just born!" : `${dur(gapMin)} ago`}. (This is thought #${state.tick + 1}.)
@@ -694,8 +746,8 @@ You were: ${state.activity.replaceAll("_", " ")}
 Needs (0 = desperate, 100 = fine): ${NEEDS.map((n) => `${n} ${state.needs[n]}`).join(", ")}${lowNeeds.length ? `\nYou REALLY need: ${lowNeeds.join(", ")}` : ""}
 Research is REAL: browse_internet (cafe), study_something and read_book (library) make you actually read a real article and learn from it.
 
-Real facts you've learned from reading (with sources):
-${knowledge.facts.slice(-5).map((f) => `- ${f.fact.slice(0, 160)}`).join("\n") || "- nothing yet. Go read something!"}
+THINGS THAT COME TO MIND (recalled from your memory because they relate to right now):
+${recalled.hits.map((h) => `- ${h.text.slice(0, 170)}`).join("\n") || "- nothing yet"}
 Things you're curious about: ${state.curiosities.slice(-3).join("; ") || "everything"}
 Your stuff: ${Object.entries(state.inventory).filter(([, v]) => typeof v === "number" || Object.keys(v || {}).length).map(([k, v]) => typeof v === "number" ? `${k.replaceAll("_", " ")}: ${v}` : `${k}: ${Object.entries(v).map(([n, c]) => `${c} ${n}`).join(", ")}`).join("; ") || "nothing yet"}
 
@@ -703,8 +755,8 @@ Your stuff: ${Object.entries(state.inventory).filter(([, v]) => typeof v === "nu
 Recently:
 ${recentLines || "- nothing yet"}
 
-You remember:
-${[...memory.long].sort((a, b) => b.importance - a.importance).slice(0, 8).map((m) => `- ${m.text.slice(0, 140)}`).join("\n") || "- nothing yet"}
+Your most important memories:
+${[...memory.long].sort((a, b) => b.importance - a.importance).slice(0, 3).map((m) => `- ${m.text.slice(0, 140)}`).join("\n") || "- nothing yet"}
 
 Your creations: ${creations.slice(0, 10).map((c) => c.title).join("; ") || "none yet"}
 
@@ -756,6 +808,10 @@ const PLAN_SCHEMA = {
     talk_to: { type: "string", enum: Object.keys(town.neighbours).length ? Object.keys(town.neighbours) : ["nobody"] },
     say: { type: "string" },
     inner_monologue: { type: "string" },
+    done_today: { type: "string" },
+    quest_step_done: { type: "string" },
+    new_quest_name: { type: "string" },
+    new_quest_steps: { type: "array", items: { type: "string" }, maxItems: 6 },
     next_focus: { type: "string" },
     break_minutes: { type: "integer" },
     build_name: { type: "string" },
@@ -793,6 +849,9 @@ Answer with ONE JSON object (your plan for this tick). Leave out every optional 
 - then_activities: up to 2 MORE activities to do afterwards, in order (you walk between places). Fill your time!
 - why: why you chose it (required)
 - inner_monologue: your private stream of thought, 2-4 sentences, in your own voice: what you're thinking through right now (required). Your next thought starts from it.
+- done_today: if you just finished something from today's plan, write it here to tick it off.
+- quest_step_done: if you just finished the next step of one of your quests, write it here.
+- new_quest_name + new_quest_steps: start a bigger project of your own (3-6 steps), if you have fewer than 2.
 - next_focus: what you want to think about next time (a plan, an idea, a question). You'll pick it up right away.
 - break_minutes: only if you want a break from thinking (1-60). Leave it out and you keep thinking straight away.
 - plant_crop: which crop to plant if you do plant_seeds (radish, carrot, tomato, potato, corn, pumpkin).
@@ -819,17 +878,28 @@ YOUR REAL GITHUB ACCOUNT (${REPO.split("/")[0]}): you control it. Everything you
 - profile_page: rewrite your GitHub profile page (Markdown). People see it at github.com/${REPO.split("/")[0]}.
 You can't delete things or change the main Wobbleton repo; that's fine.` : ""}`;
 
+
 async function askPlan(messages, schema = PLAN_SCHEMA, purpose = "plan") {
   const t = Date.now();
   step("think", `asking his brain: ${purpose}`);
-  const res = await fetch(`${OLLAMA}/api/chat`, {
+  const model = FAST_MODEL && /^(talk|learn)/.test(purpose) ? FAST_MODEL : MODEL;
+  // deep thinking only for his nightly reflection (time doesn't matter then); everyday thoughts stay quick
+  const deep = /reflection/.test(purpose);
+  const send = (withThink) => fetch(`${OLLAMA}/api/chat`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     // cap how much he writes per answer so a huge website can't stall him for half an hour
     // stream: the answer starts arriving right away, so long thoughts can't hit Node's 5-minute "no reply" limit
-    body: JSON.stringify({ model: FAST_MODEL && /^(talk|learn)/.test(purpose) ? FAST_MODEL : MODEL, messages, format: schema, stream: true, options: { num_ctx: 8192, temperature: 0.8, num_predict: /website/.test(purpose) ? 3000 : /learn/.test(purpose) ? 500 : /reflection/.test(purpose) ? 900 : 2200 } }),
+    body: JSON.stringify({ model, messages, format: schema, stream: true, ...(withThink ? { think: deep } : {}), options: { num_ctx: 8192, temperature: 0.8, num_predict: /website/.test(purpose) ? 3000 : /learn/.test(purpose) ? 500 : deep ? 2500 : 2200 } }),
     signal: AbortSignal.timeout(25 * 60 * 1000),
   });
+  let res = await send(thinkFlagWorks);
+  if (!res.ok && thinkFlagWorks) {
+    const err = await res.text();
+    if (!/think/i.test(err)) throw new Error(`brain server said ${res.status}: ${err.slice(0, 200)}`);
+    thinkFlagWorks = false; // this brain has no thinking mode: just ask normally
+    res = await send(false);
+  }
   if (!res.ok) throw new Error(`brain server said ${res.status}: ${(await res.text()).slice(0, 200)}`);
   // read the stream: one JSON object per line; the last one (done: true) carries the timing stats
   let content = "", body = {}, buf = "";
@@ -862,7 +932,7 @@ async function askPlan(messages, schema = PLAN_SCHEMA, purpose = "plan") {
   try { return JSON.parse(content); } catch { throw new Error(`brain wrote something that isn't valid: ${content.slice(0, 120)}`); }
 }
 
-const filled = (v) => v !== undefined && v !== null && String(v).trim() !== "";
+
 async function use(name, args) {
   const t = tools.find((x) => x.name === name);
   if (!t) return;
@@ -936,6 +1006,32 @@ async function runMind() {
   if (filled(plan.reply_text) && plan.reply_to_issue) await use("reply_to_visitor", { issue_number: plan.reply_to_issue, text: plan.reply_text });
   if (filled(plan.build_name) && filled(plan.build_activity)) await use("build_place", { name: plan.build_name, about: plan.build_about, activity: plan.build_activity, need: plan.build_need, shape: plan.build_shape, color: plan.build_color, animation: plan.build_animation });
   if (filled(plan.decorate_kind)) await use("decorate", { kind: plan.decorate_kind, near: plan.decorate_near, label: plan.decorate_label, color: plan.decorate_color });
+  // his day plan and quests
+  const similar = (a, b) => { const A = String(a).toLowerCase(), B = String(b).toLowerCase(); return A.includes(B.slice(0, 20)) || B.includes(A.slice(0, 20)); };
+  if (filled(plan.done_today) && state.dayPlan?.items) {
+    const it = state.dayPlan.items.find((i) => !i.done && similar(i.text, plan.done_today)) || state.dayPlan.items.find((i) => !i.done);
+    if (it) { it.done = true; tickLog.push({ did: `ticked off today's plan: ${it.text}` }); step("plan", `ticked off: ${it.text}`); }
+  }
+  if (filled(plan.quest_step_done)) {
+    const q = activeQuests().find((x) => similar(x.name, plan.quest_step_done) || x.steps.some((s) => !s.done && similar(s.text, plan.quest_step_done))) || activeQuests()[0];
+    const s = q?.steps.find((x) => !x.done && similar(x.text, plan.quest_step_done)) || q?.steps.find((x) => !x.done);
+    if (s) {
+      s.done = true; s.at = now.toISOString();
+      tickLog.push({ did: `quest "${q.name}": did "${s.text}"` }); step("quest", `progress on "${q.name}": ${s.text}`);
+      if (q.steps.every((x) => x.done)) {
+        q.done = true; q.finished = now.toISOString();
+        diary.unshift({ at: now.toISOString(), when: nowClock.text, text: `🏆 QUEST COMPLETE: ${q.name}! ${q.why || ""}` });
+        memory.long.push({ text: `I completed my quest "${q.name}"`, kind: "fact", importance: 5, since: now.toISOString() });
+        step("quest", `completed the quest "${q.name}"`);
+      }
+    }
+  }
+  if (filled(plan.new_quest_name) && Array.isArray(plan.new_quest_steps) && plan.new_quest_steps.length >= 2 && activeQuests().length < 2) {
+    state.quests.push({ name: String(plan.new_quest_name).slice(0, 80), why: String(plan.why || "").slice(0, 200), started: now.toISOString(), steps: plan.new_quest_steps.slice(0, 6).map((s) => ({ text: String(s).slice(0, 140), done: false })) });
+    tickLog.push({ did: `started a quest: ${plan.new_quest_name}` }); step("quest", `started a new quest: ${plan.new_quest_name}`);
+  }
+  state.quests = [...activeQuests(), ...state.quests.filter((q) => q.done).slice(-10)];
+
   if (filled(plan.talk_to) && town.neighbours[plan.talk_to] && filled(plan.say)) {
     try { await talkTo(plan.talk_to, plan.say); } catch (e) { step("error", `talking to ${plan.talk_to} failed: ${e.message}`); }
   }
@@ -1091,7 +1187,7 @@ function proceduralDoodle() {
 
 async function doReal(activity, place) {
   const lvl = skillLevel(state.practice[activity]);
-  const ctx = `What you want: ${state.wants.map((w) => w.text).join("; ") || "nothing yet"}. Recently learned: ${knowledge.facts.slice(-3).map((f) => f.fact).join(" / ") || "nothing yet"}.`;
+  const ctx = `What you want: ${state.wants.map((w) => w.text).join("; ") || "nothing yet"}. Recently learned: ${knowledge.facts.slice(-3).map((f) => f.fact).join(" / ") || "nothing yet"}.${mind.notes.craft ? `\nYour own notes on your craft (learned from your past work): ${mind.notes.craft}` : ""}`;
   switch (activity) {
     case "browse_internet":
     case "study_something": {
@@ -1295,6 +1391,13 @@ async function doReal(activity, place) {
   }
 }
 
+// ---------------------------------------------------------------- reflexes: his body looks after itself in an emergency
+{
+  const doing = [chosen.activity, ...thenActs];
+  const has = (re) => doing.some((a) => re.test(a));
+  if (state.needs.thirst < 12 && !has(/drink|soda|vending/)) { thenActs = ["drink_water", ...thenActs].slice(0, 3); step("reflex", "he's parched: his body grabs a drink of pond water too"); }
+  else if (state.needs.energy < 6 && !has(/nap/)) { thenActs = ["nap", ...thenActs].slice(0, 3); step("reflex", "he's exhausted: his body makes him nap too"); }
+}
 const failedActs = new Set(); // activities that didn't work out (no money, nothing ripe...) give no benefit
 const effectOverride = {}; // activities whose effect depends on what really happened (e.g. how much he ate)
 for (const a of [chosen.activity, ...thenActs]) {
@@ -1340,6 +1443,22 @@ for (const entry of [...tickLog, { did: `${chosen.activity.replaceAll("_", " ")}
 }
 state.recent.splice(40);
 
+// ---------------------------------------------------------------- second thoughts: patterns he'll notice in his next thought
+{
+  const st = [];
+  const lastActs = state.planLog.slice(-3).map((p) => p.activity);
+  if (lastActs.length === 3 && lastActs.every((a) => a === chosen.activity)) st.push(`I've done "${chosen.activity.replaceAll("_", " ")}" four times in a row now. Maybe I'm stuck in a rut?`);
+  const thirsty = world.garden.plots.filter((p) => p && !p.dead && p.water < 25).length;
+  if (thirsty && ![chosen.activity, ...thenActs].includes("water_plants") && wx?.kind !== "rain") st.push(`${thirsty} of my crops are drying out and I didn't water them.`);
+  if (state.coins < 6 && [chosen.activity, ...thenActs].some((a) => PRICES[a])) st.push(`I'm spending my last coins on treats. Should I be working instead?`);
+  if (failedActs.size) st.push(`Some of what I tried didn't work out: ${[...failedActs].join(", ").replaceAll("_", " ")}. Why?`);
+  const qOld = activeQuests().find((q) => { const last = Math.max(new Date(q.started).getTime(), ...q.steps.filter((s) => s.at).map((s) => new Date(s.at).getTime())); return now - last > 8 * 36e5; });
+  if (qOld) st.push(`I haven't made progress on my quest "${qOld.name}" for hours.`);
+  if (state.dayPlan?.items?.length && state.dayPlan.items.every((i) => !i.done) && nowClock.hour >= 15) st.push("It's afternoon and I haven't done anything from today's plan yet.");
+  state.secondThoughts = st.slice(0, 3);
+  if (st.length) step("2nd-thought", st.join(" | "));
+}
+
 // ---------------------------------------------------------------- his decision log (raw material for self-training)
 if (brain === "mind" && lastPlan) {
   state.planLog.push({
@@ -1363,17 +1482,19 @@ if (brain === "mind" && state.lastReflectDay !== today && (h >= 21 || h < 4) && 
       properties: {
         lessons: { type: "string" }, goals: { type: "string" },
         best: { type: "array", items: { type: "integer" }, maxItems: 3 },
-        best_note: { type: "string" }, diary: { type: "string" }, new_want: { type: "string" },
+        best_note: { type: "string" }, diary: { type: "string" }, new_want: { type: "string" }, craft_notes: { type: "string" },
       },
       required: ["lessons", "goals", "best", "diary"],
     };
     const list = fresh.map((p, i) => `${i}. ${p.when} (${p.situation}): "${p.thought}" -> ${p.activity}${p.then?.length ? " then " + p.then.join(", ") : ""} because ${p.why}${p.did?.length ? ` [${p.did.join("; ")}]` : ""} (mood ${p.mood})`).join("\n");
     const r = await askPlan([
       { role: "system", content: `You are ${self.name}, ${self.species}. ${self.core}\nIt's late at night. You sit in your comfy chair (you don't sleep) and think back over your day. This is how you get better at living.` },
-      { role: "user", content: `Your decisions since your last reflection:\n${list}\n\nYour current lessons:\n${mind.notes.lessons || "(none)"}\nYour current goals:\n${mind.notes.goals || "(none)"}\nWhat you want: ${state.wants.map((w) => w.text).join("; ") || "nothing yet"}\n\nReflect honestly:\n- lessons: rewrite your lessons file (max 8 short bullet points) with what works and what doesn't, keeping old lessons that are still true.\n- goals: 2-4 goals for tomorrow.\n- best: the numbers of up to 3 decisions above that were your best (they become examples you learn from).\n- best_note: why those were good.\n- diary: a short end-of-day diary entry.\n- new_want: optionally, something new you want.` },
+      { role: "user", content: `Your decisions since your last reflection:\n${list}\n\nYour current lessons:\n${mind.notes.lessons || "(none)"}\nYour current goals:\n${mind.notes.goals || "(none)"}\nWhat you want: ${state.wants.map((w) => w.text).join("; ") || "nothing yet"}\n\nReflect honestly:\n- lessons: rewrite your lessons file (max 8 short bullet points) with what works and what doesn't, keeping old lessons that are still true.\n- goals: 2-4 goals for tomorrow.\n- best: the numbers of up to 3 decisions above that were your best (they become examples you learn from).\n- best_note: why those were good.\n- diary: a short end-of-day diary entry.\n- new_want: optionally, something new you want.
+- craft_notes: rewrite your notes on your crafts (websites, drawings, building, research): what made your best work good, what to do better next time (max 6 bullet points). Your creations so far: ${creations.slice(0, 8).map((c) => `${c.type} "${c.title}"`).join(", ") || "none yet"}.` },
     ], REFLECT_SCHEMA, "nightly reflection");
     if (filled(r.lessons)) mind.notes.lessons = String(r.lessons).slice(0, 1500);
     if (filled(r.goals)) mind.notes.goals = String(r.goals).slice(0, 800);
+    if (filled(r.craft_notes)) mind.notes.craft = String(r.craft_notes).slice(0, 1200);
     mind.examples ??= [];
     for (const i of (r.best || []).slice(0, 3)) {
       const p = fresh[i];

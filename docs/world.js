@@ -1273,7 +1273,9 @@ function renderPanel() {
     $('#thought').textContent = `“${s.thought || '…'}”`;
     const mono = s.monologue?.[0];
     $('#mono').innerHTML = mono ? `<b>Inner monologue:</b> ${esc(mono.text)}${mono.focus ? `<br><b>Thinking about next:</b> ${esc(mono.focus)}` : ''}` : '';
-    $('#wants').innerHTML = s.wants?.length ? `<b>Wants:</b> ${s.wants.map((w) => `<span class="tag">${esc(w.text)}</span>`).join(' ')}` : '';
+    $('#wants').innerHTML = (s.wants?.length ? `<b>Wants:</b> ${s.wants.map((w) => `<span class="tag">${esc(w.text)}</span>`).join(' ')}` : '')
+      + (s.dayPlan?.items?.length ? `<div style="margin-top:6px"><b>Today's plan:</b> ${s.dayPlan.items.map((i) => `${i.done ? '✅' : '⬜'} ${esc(i.text)}`).join(' · ')}</div>` : '')
+      + ((s.quests || []).filter((q) => !q.done).map((q) => `<div style="margin-top:4px"><b>Quest:</b> ${esc(q.name)} (${q.steps.filter((x) => x.done).length}/${q.steps.length}) · next: ${esc(q.steps.find((x) => !x.done)?.text || '')}</div>`).join(''));
     const upcoming = (s.schedule || []).filter((x) => new Date(x.at).getTime() > Date.now());
     if (upcoming.length) $('#doing').textContent += ` · then ${upcoming.map((x) => String(x.activity).replaceAll('_', ' ')).join(', then ')}`;
     const nextAt = s.nextThinkAt ? new Date(s.nextThinkAt).getTime() : s.lastTick && s.intervalMin ? new Date(s.lastTick).getTime() + s.intervalMin * 60000 : null;

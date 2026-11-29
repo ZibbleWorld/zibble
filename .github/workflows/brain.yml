@@ -52,6 +52,7 @@ jobs:
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:11434/api/version > /dev/null && break; sleep 1; done
           ollama pull "$ZIBBLE_MODEL" > /dev/null 2>&1
           if [ -n "$ZIBBLE_FAST_MODEL" ]; then ollama pull "$ZIBBLE_FAST_MODEL" > /dev/null 2>&1; fi
+          ollama pull nomic-embed-text > /dev/null 2>&1 || true # his memory search
 
       - name: Live
         run: |

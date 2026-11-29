@@ -115,6 +115,9 @@ function liveTab() {
       ['weather (real)', s?.weather ? `${s.weather.temp}°C (feels ${s.weather.feels}°C), ${esc(s.weather.desc)}, wind ${s.weather.wind} km/h in ${esc(s.weather.city)} <span class="dim">(${ago(s.weather.at)})</span>` : 'not checked yet'],
       ...Object.entries(needs).map(([k, v]) => [k, `${v} ${bar(v, 100, v < 30 ? '#ff6b6b' : '#7dff9b')}`]),
       ['wants', (s?.wants || []).map((w) => esc(w.text)).join('<br>') || 'nothing yet'],
+      ["today's plan", (s?.dayPlan?.items || []).map((i) => `${i.done ? '✅' : '⬜'} ${esc(i.text)}`).join('<br>') || 'not planned yet'],
+      ['quests', (s?.quests || []).map((q) => `${q.done ? '🏆' : '🗺️'} <b>${esc(q.name)}</b> ${q.steps.filter((x) => x.done).length}/${q.steps.length}<br><span class="dim">${q.steps.map((x) => `${x.done ? '✓' : '·'} ${esc(x.text)}`).join('<br>')}</span>`).join('<br>') || 'none yet'],
+      ['second thoughts', (s?.secondThoughts || []).map(esc).join('<br>') || 'none'],
     ])}
     <div id="dbgZibbleNow"></div>
     <h3>Your browser (real time)</h3><div id="dbgLive"></div>`;
@@ -131,6 +134,7 @@ function traceTab() {
     <p class="dim">REAL = touched the real internet or real files (articles, drawings, websites, the real moon). IN-WORLD = changed real state inside Wobbleton (his bucket of fish, high scores, the bell counter).</p>
     <h3>Brain calls</h3><table class="grid"><tr><th>what</th><th>time</th><th>tokens read</th><th>tokens written</th><th>read tok/s</th><th>write tok/s</th></tr>${llm || '<tr><td colspan=6>none (autopilot)</td></tr>'}</table>
     <h3>Step by step</h3><div class="steplist">${steps}</div>
+    ${t.recall ? `<h3>What came to mind (memory search by ${esc(t.recall.method)})</h3>${(t.recall.hits || []).map((h) => `<div class="fact">💭 ${esc(h)}</div>`).join('') || '<p>nothing</p>'}` : ''}
     <details><summary><b>What he saw</b> (the exact situation his brain was given)</summary><pre>${esc(t.seen || '(not recorded)')}</pre></details>
     <details><summary><b>His raw plan</b> (exactly what his brain answered)</summary><pre>${esc(JSON.stringify(t.plan || null, null, 2))}</pre></details>
     ${(t.llm || []).slice(1).map((l) => `<details><summary><b>Raw answer:</b> ${esc(l.purpose)}</summary><pre>${esc(l.response)}</pre></details>`).join('')}`;
