@@ -594,7 +594,15 @@ Food in your bag (cook_and_eat at home to eat it): ${foodInBag().map((f) => `${f
 Garden: ${world.garden.plots.map(plotText).join("; ")}
 Crops you can plant (plant_seeds at the garden, free seeds): ${Object.entries(CROPS).map(([k, v]) => `${k} (${v.hours}h, fills ${v.food}, sells ${v.sell})`).join(", ")}
 Ways to get food: grow crops, fish at the dock, forage in the forest, or buy with coins. Earn coins by selling food at the market (sell_at_market).`;
-const situation = `${timeSense}
+// What his body is screaming about, put first so he can't miss it.
+const body = [
+  state.needs.energy < 20 && `you are EXHAUSTED (energy ${state.needs.energy}): nap at home now, or you will faint`,
+  state.needs.thirst < 25 && `you are VERY THIRSTY (thirst ${state.needs.thirst}): drink_water at the pond (free)`,
+  state.needs.hunger < 25 && `you are STARVING (hunger ${state.needs.hunger}): eat something`,
+  state.health < 60 && `your health is LOW (${state.health}/100): look after yourself`,
+  state.coins < 6 && `you're almost broke (${state.coins} coins): grow, fish or forage food and sell_at_market`,
+].filter(Boolean);
+const situation = `${body.length ? `⚠️ YOUR BODY SAYS: ${body.join("; ")}.\n\n` : ""}${timeSense}
 ${survival}
 You last thought ${gapMin === null ? "never: you were just born!" : `${dur(gapMin)} ago`}. (This is thought #${state.tick + 1}.)
 You are at: ${state.location}. ${PLACES[state.location].about}
@@ -806,8 +814,14 @@ async function runMind() {
         return `${p.created ? "created his project" : "updated his project"} ${p.repo}: wrote ${file} (${url})`;
       });
     }
-    if (filled(plan.profile_bio)) await act("bio", async () => `changed his GitHub bio to "${(await hands.updateProfile({ bio: plan.profile_bio })).bio}"`);
-    if (filled(plan.profile_page)) await act("profile page", async () => `rewrote his GitHub profile page (${await hands.writeProfileReadme(plan.profile_page)})`);
+    // bio and profile page: at most every 6 hours, so his account isn't spammed
+    const profileFresh = state.lastProfileEdit && now - new Date(state.lastProfileEdit) < 6 * 36e5;
+    if ((filled(plan.profile_bio) || filled(plan.profile_page)) && profileFresh) step("blocked", "github profile: he already changed it in the last 6 hours");
+    else {
+      if (filled(plan.profile_bio)) await act("bio", async () => `changed his GitHub bio to "${(await hands.updateProfile({ bio: plan.profile_bio })).bio}"`);
+      if (filled(plan.profile_page)) await act("profile page", async () => `rewrote his GitHub profile page (${await hands.writeProfileReadme(plan.profile_page)})`);
+      if (filled(plan.profile_bio) || filled(plan.profile_page)) state.lastProfileEdit = now.toISOString();
+    }
   }
   await use("do_activity", { activity: plan.activity, why: plan.why });
   if (Number(plan.next_think_in_minutes) > 0) nextThinkMin = Number(plan.next_think_in_minutes);
