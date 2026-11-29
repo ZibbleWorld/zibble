@@ -40,12 +40,15 @@ jobs:
         with:
           path: ~/.ollama/models
           key: brain-${{ hashFiles('.github/workflows/brain.yml') }}-v2
+          restore-keys: brain- # reuse the already-downloaded brain after workflow edits
 
       - name: Wake up his brain
         run: |
           curl -fsSL https://ollama.com/install.sh | sh > /dev/null
           sudo systemctl stop ollama 2>/dev/null || true
-          OLLAMA_MODELS="$HOME/.ollama/models" OLLAMA_KEEP_ALIVE=-1 nohup ollama serve > /tmp/brain.log 2>&1 &
+          # keep the brain loaded; 2 slots so his main planning prompt stays cached while he reads/draws/builds;
+          # flash attention + a compressed cache make reading faster and lighter
+          OLLAMA_MODELS="$HOME/.ollama/models" OLLAMA_KEEP_ALIVE=-1 OLLAMA_NUM_PARALLEL=2 OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 nohup ollama serve > /tmp/brain.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:11434/api/version > /dev/null && break; sleep 1; done
           ollama pull "$ZIBBLE_MODEL" > /dev/null 2>&1
 
