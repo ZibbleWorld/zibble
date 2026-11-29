@@ -25,7 +25,7 @@ jobs:
     # On issue events, only wake up for issues labelled "visit".
     if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'visit')
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
 

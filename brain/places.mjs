@@ -77,6 +77,41 @@ export const PLACES = {
       ring_the_bell: { fun: 25, social: 10, energy: -5 },
     },
   },
+  fairground: {
+    about: "The Wobbleton fairground, with a squeaky ferris wheel and a cotton candy cart.",
+    acts: {
+      ride_ferris_wheel: { fun: 40, energy: -5 },
+      eat_cotton_candy: { hunger: 20, fun: 10 },
+    },
+  },
+  garden: {
+    about: "Your vegetable garden. The carrots are suspiciously large. There's a scarecrow named Gerald.",
+    acts: {
+      water_plants: { creativity: 10, fun: 10 },
+      pick_vegetables: { hunger: 35 },
+    },
+  },
+  dock: {
+    about: "The old wooden dock at the edge of the island, with a little rowing boat and lots of fish.",
+    acts: {
+      go_fishing: { fun: 20, curiosity: 10 },
+      watch_the_sea: { energy: 15, fun: 5 },
+    },
+  },
+  forest: {
+    about: "The Mushroom Forest: tall dark trees, giant mushrooms, and glowing things at night.",
+    acts: {
+      forage_mushrooms: { hunger: 20, curiosity: 15 },
+      hug_a_tree: { social: 15, fun: 10 },
+    },
+  },
+  arcade: {
+    about: "The Blip Blop Arcade. Flashing lights, beeping machines, and a claw machine that has never been beaten.",
+    acts: {
+      play_video_games: { fun: 40, energy: -10 },
+      challenge_the_claw_machine: { fun: 25, social: 5 },
+    },
+  },
   gallery: {
     about: "Your gallery, where your images hang for everyone to see.",
     acts: {

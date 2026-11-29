@@ -21,7 +21,13 @@ const PLACES = {
   snack_shack: { pos: [2, 0, 21],    stand: [2, 0, 17],      label: 'SNACK SHACK',   acts: ['eat_snack', 'eat_weird_snack'] },
   gallery:     { pos: [-28, 0, -1],  stand: [-24, 0, 0],     label: 'GALLERY',       acts: ['admire_my_work', 'rearrange_gallery'] },
   clock_tower: { pos: [-7, 0, -9],   stand: [-5, 0, -5.8],   label: 'CLOCK TOWER',   acts: ['check_the_time', 'ring_the_bell'] },
+  fairground:  { pos: [-20, 0, 34],  stand: [-17.7, 0, 30.1], label: 'FAIRGROUND',   acts: ['ride_ferris_wheel', 'eat_cotton_candy'] },
+  garden:      { pos: [-38, 0, 12],  stand: [-33.7, 0, 10.6], label: 'GARDEN',       acts: ['water_plants', 'pick_vegetables'] },
+  dock:        { pos: [36, 0, 24],   stand: [32.3, 0, 21.5], label: 'THE DOCK',      acts: ['go_fishing', 'watch_the_sea'] },
+  forest:      { pos: [-30, 0, -32], stand: [-26.9, 0, -28.7], label: 'MUSHROOM FOREST', acts: ['forage_mushrooms', 'hug_a_tree'] },
+  arcade:      { pos: [30, 0, -26],  stand: [26.6, 0, -23.1], label: 'BLIP BLOP ARCADE', acts: ['play_video_games', 'challenge_the_claw_machine'] },
 };
+const ISLAND_R = 53;
 // which animation each activity uses
 const ANIM = {
   sleep: 'sleep', nap: 'sleep', tidy_up: 'sweep',
@@ -34,6 +40,9 @@ const ANIM = {
   eat_snack: 'eat', eat_weird_snack: 'eat',
   admire_my_work: 'admire', rearrange_gallery: 'sweep',
   check_the_time: 'stargaze', ring_the_bell: 'yell',
+  ride_ferris_wheel: 'dance', eat_cotton_candy: 'eat', water_plants: 'sweep', pick_vegetables: 'sweep',
+  go_fishing: 'throw', watch_the_sea: 'stargaze', forage_mushrooms: 'sweep', hug_a_tree: 'admire',
+  play_video_games: 'type', challenge_the_claw_machine: 'chat',
 };
 
 // ------------------------------------------------------------------ renderer, camera, lights
@@ -45,14 +54,14 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 $('#app').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x9fd8ff, 80, 190);
+scene.fog = new THREE.Fog(0x9fd8ff, 120, 280);
 const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 500);
-camera.position.set(0, 34, 52);
+camera.position.set(0, 50, 78);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI * 0.47;
 controls.minDistance = 6;
-controls.maxDistance = 120;
+controls.maxDistance = 180;
 
 const hemi = new THREE.HemisphereLight(0xffffff, 0x3d6b35, 1.3);
 scene.add(hemi);
@@ -60,7 +69,7 @@ const sun = new THREE.DirectionalLight(0xffffff, 2.2);
 sun.position.set(30, 50, 25);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, far: 160 });
+Object.assign(sun.shadow.camera, { left: -62, right: 62, top: 62, bottom: -62, far: 200 });
 scene.add(sun);
 
 // three-tone cartoon shading
@@ -113,7 +122,11 @@ function wrap(text, n = 26) {
 }
 
 // ------------------------------------------------------------------ the island
-const island = new THREE.Mesh(new THREE.CylinderGeometry(38, 34, 4, 72), [toon('#a0764c'), toon('#7fcf5a'), toon('#6b4a2e')]);
+const island = new THREE.Mesh(new THREE.CylinderGeometry(ISLAND_R + 1, ISLAND_R - 3, 4, 110), [toon('#a0764c'), toon('#7fcf5a'), toon('#6b4a2e')]);
+// a sandy beach ring around the edge
+const beach = new THREE.Mesh(new THREE.RingGeometry(ISLAND_R - 3, ISLAND_R + 1, 110), toon('#f3dfa6'));
+beach.rotation.x = -Math.PI / 2; beach.position.y = 0.02; beach.receiveShadow = true;
+scene.add(beach);
 island.position.y = -2; island.receiveShadow = true;
 scene.add(island);
 const water = new THREE.Mesh(new THREE.CircleGeometry(260, 64), toon('#3f9fe0'));
@@ -133,8 +146,8 @@ for (const [k, p] of Object.entries(PLACES)) {
 
 // trees: pines and wacky lollipops
 const nearPlace = (x, z) => Math.hypot(x, z) < 10 || Object.values(PLACES).some((p) => Math.hypot(p.pos[0] - x, p.pos[2] - z) < 8 || Math.hypot(p.stand[0] - x, p.stand[2] - z) < 5);
-for (let i = 0, made = 0; i < 400 && made < 46; i++) {
-  const a = rnd() * Math.PI * 2, r = 8 + rnd() * 27, x = Math.cos(a) * r, z = Math.sin(a) * r;
+for (let i = 0, made = 0; i < 900 && made < 110; i++) {
+  const a = rnd() * Math.PI * 2, r = 8 + rnd() * (ISLAND_R - 13), x = Math.cos(a) * r, z = Math.sin(a) * r;
   if (nearPlace(x, z)) continue;
   made++;
   const t = new THREE.Group();
@@ -317,7 +330,96 @@ function buildClockTower() {
   return g;
 }
 
-const BUILDERS = { clock_tower: buildClockTower, home: buildHome, cafe: buildCafe, studio: buildStudio, library: buildLibrary, tower: buildTower, pond: buildPond, plaza: buildPlaza, snack_shack: buildSnack, gallery: buildGallery };
+// ---- the outer ring of Wobbleton
+const spinners = []; // things that rotate every frame: { obj, speed, axis, keepUpright }
+function buildFairground() {
+  const g = new THREE.Group();
+  // ferris wheel
+  for (const x of [-1.2, 1.2]) { const leg = mesh(new THREE.BoxGeometry(0.3, 8, 0.3), toon('#c0c0c8'), x, 3.6, -3); leg.rotation.z = x > 0 ? 0.25 : -0.25; g.add(leg); }
+  const wheel = new THREE.Group(); wheel.position.set(0, 7.2, -3);
+  const rim = mesh(new THREE.TorusGeometry(4.6, 0.14, 8, 48), toon('#ff4fd8')); wheel.add(rim);
+  const cabins = [];
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const spoke = mesh(new THREE.BoxGeometry(0.08, 4.6, 0.08), toon('#ffd166'), Math.cos(a) * 2.3, Math.sin(a) * 2.3, 0); spoke.rotation.z = a - Math.PI / 2; wheel.add(spoke);
+    const cab = new THREE.Group(); cab.position.set(Math.cos(a) * 4.6, Math.sin(a) * 4.6, 0.4);
+    cab.add(mesh(new THREE.BoxGeometry(0.9, 0.8, 0.9), toon(['#5ee7df', '#ffd166', '#7b4bd1', '#3aa35a'][i % 4]), 0, -0.6, 0));
+    wheel.add(cab); cabins.push(cab);
+  }
+  g.add(wheel);
+  spinners.push({ obj: wheel, speed: 0.25, axis: 'z', upright: cabins });
+  // striped tent + cotton candy cart
+  const tent = mesh(new THREE.ConeGeometry(2.6, 3.4, 10), toon('#e63946'), -5, 1.7, 1); g.add(tent);
+  g.add(mesh(new THREE.SphereGeometry(0.3, 10, 8), toon('#ffd166'), -5, 3.5, 1));
+  g.add(mesh(new THREE.BoxGeometry(1.8, 1, 1), toon('#5ee7df'), 4.2, 0.9, 1.5));
+  g.add(mesh(new THREE.SphereGeometry(0.6, 12, 10), toon('#ffb3d9'), 4.2, 2, 1.5));
+  return g;
+}
+function buildGarden() {
+  const g = new THREE.Group();
+  for (let r = 0; r < 4; r++) {
+    g.add(mesh(new THREE.BoxGeometry(7, 0.3, 1.1), toon('#7a4a24'), 0, 0.15, -3 + r * 1.9));
+    for (let c = 0; c < 7; c++) {
+      const x = -3 + c, zz = -3 + r * 1.9;
+      if (r % 2) g.add(mesh(new THREE.SphereGeometry(0.28, 8, 6), toon(['#e63946', '#ffd166'][c % 2]), x, 0.55, zz));
+      else { g.add(mesh(new THREE.ConeGeometry(0.25, 0.7, 6), toon('#3aa35a'), x, 0.6, zz)); g.add(mesh(new THREE.SphereGeometry(0.18, 8, 6), toon('#ff9f1c'), x, 0.3, zz)); }
+    }
+  }
+  for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; g.add(mesh(new THREE.BoxGeometry(0.15, 1, 0.15), toon('#c98b52'), Math.cos(a) * 5.2, 0.5, Math.sin(a) * 4.4)); }
+  // Gerald the scarecrow
+  const sc = new THREE.Group(); sc.position.set(3.8, 0, 2.6);
+  sc.add(mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.6), toon('#7a4a24'), 0, 1.3, 0));
+  const arms = mesh(new THREE.CylinderGeometry(0.07, 0.07, 2), toon('#7a4a24'), 0, 1.9, 0); arms.rotation.z = Math.PI / 2; sc.add(arms);
+  sc.add(mesh(new THREE.BoxGeometry(0.9, 0.9, 0.4), toon('#3d7dd8'), 0, 1.7, 0));
+  sc.add(mesh(new THREE.SphereGeometry(0.35, 10, 8), toon('#f3dfa6'), 0, 2.55, 0));
+  sc.add(mesh(new THREE.ConeGeometry(0.5, 0.5, 10), toon('#c98b52'), 0, 2.95, 0));
+  g.add(sc);
+  return g;
+}
+const bobbers = []; // things that bob on water
+function buildDock() {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.BoxGeometry(3, 0.3, 16), toon('#a77b52'), 0, 0.3, -6));
+  for (let i = 0; i < 6; i++) for (const x of [-1.4, 1.4]) g.add(mesh(new THREE.CylinderGeometry(0.15, 0.15, 2.4), toon('#7a4a24'), x, -0.5, 1 - i * 3));
+  g.add(mesh(new THREE.BoxGeometry(2.6, 2.2, 2.4), toon('#3d7dd8'), -3.2, 1.1, 1.5));
+  const r = mesh(new THREE.ConeGeometry(2.2, 1.2, 4), toon('#e63946'), -3.2, 2.8, 1.5); r.rotation.y = Math.PI / 4; g.add(r);
+  const boat = new THREE.Group(); boat.position.set(3, -0.6, -9);
+  const hull = mesh(new THREE.SphereGeometry(1.2, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), toon('#ff9f43', { side: THREE.DoubleSide })); hull.scale.set(1, 0.6, 2); boat.add(hull);
+  g.add(boat); bobbers.push(boat);
+  return g;
+}
+function buildForest() {
+  const g = new THREE.Group();
+  for (let i = 0; i < 12; i++) {
+    const a = i * 2.4, r = 3 + (i % 4) * 1.6, x = Math.cos(a) * r, zz = Math.sin(a) * r - 2;
+    g.add(mesh(new THREE.CylinderGeometry(0.3, 0.45, 2.6), toon('#5a3a1c'), x, 1.3, zz));
+    g.add(mesh(new THREE.ConeGeometry(1.6, 5, 7), toon('#1f6b3a'), x, 4.8, zz));
+  }
+  [['#e63946', 2.8, -1, 1], ['#7b4bd1', 2.2, 1.8, 0.4], ['#ffd166', 1.6, -2.4, 2.5]].forEach(([c, s, x, zz]) => {
+    g.add(mesh(new THREE.CylinderGeometry(0.3 * s, 0.4 * s, 1.6 * s, 10), toon('#f3e6c8'), x, 0.8 * s, zz));
+    const cap = mesh(new THREE.SphereGeometry(1.1 * s, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), toon(c), x, 1.5 * s, zz); cap.scale.y = 0.6; g.add(cap);
+  });
+  for (let i = 0; i < 9; i++) g.add(mesh(new THREE.SphereGeometry(0.18, 8, 6), glowMat('#9be7c4', '#7dffcf'), Math.sin(i * 3) * 4, 0.2, Math.cos(i * 2) * 3));
+  return g;
+}
+function buildArcade() {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.BoxGeometry(7, 4, 5), toon('#2b2340'), 0, 2, 0));
+  g.add(mesh(new THREE.BoxGeometry(7.4, 0.4, 5.4), toon('#ff4fd8'), 0, 4.2, 0));
+  const sign = canvasText(['ARCADE'], { size: 70, color: '#5ef2ff', bg: 'rgba(20,10,40,.95)' });
+  const sm = new THREE.Mesh(new THREE.PlaneGeometry(1.4 * sign.aspect, 1.4), new THREE.MeshBasicMaterial({ map: sign.tex }));
+  sm.position.set(0, 5.4, 0.5); g.add(sm);
+  g.add(mesh(new THREE.BoxGeometry(1.4, 2.2, 0.2), toon('#111'), 0, 1.1, 2.55));
+  for (let i = 0; i < 8; i++) { const b = mesh(new THREE.SphereGeometry(0.15, 8, 6), basic(['#ff4fd8', '#5ef2ff', '#ffd166'][i % 3]), -3.2 + i * 0.9, 3.7, 2.55); blinkers.push(b); g.add(b); }
+  const claw = new THREE.Group(); claw.position.set(4.6, 0, 1.6);
+  claw.add(mesh(new THREE.BoxGeometry(1.4, 1, 1.4), toon('#ff9f43'), 0, 0.5, 0));
+  claw.add(mesh(new THREE.BoxGeometry(1.3, 1.4, 1.3), new THREE.MeshBasicMaterial({ color: '#bfefff', transparent: true, opacity: 0.35 }), 0, 1.7, 0));
+  claw.add(mesh(new THREE.SphereGeometry(0.25, 8, 6), toon('#ff7eb6'), 0.2, 1.2, 0.1));
+  g.add(claw);
+  return g;
+}
+
+const BUILDERS = { fairground: buildFairground, garden: buildGarden, dock: buildDock, forest: buildForest, arcade: buildArcade, clock_tower: buildClockTower, home: buildHome, cafe: buildCafe, studio: buildStudio, library: buildLibrary, tower: buildTower, pond: buildPond, plaza: buildPlaza, snack_shack: buildSnack, gallery: buildGallery };
 const animated = [];
 for (const [k, p] of Object.entries(PLACES)) {
   const b = BUILDERS[k]();
@@ -325,7 +427,7 @@ for (const [k, p] of Object.entries(PLACES)) {
   if (k !== 'pond' && k !== 'plaza' && k !== 'tower') b.lookAt(0, 0, 0); // fronts face the plaza
   scene.add(b);
   b.traverse((o) => { if (o.userData.flag || o.userData.spin) animated.push(o); });
-  const top = { home: 6.2, cafe: 7, studio: 7, library: 5.8, tower: 13.4, pond: 2.4, plaza: 6.5, snack_shack: 6.6, gallery: 5.3, clock_tower: 15.3 }[k];
+  const top = { home: 6.2, cafe: 7, studio: 7, library: 5.8, tower: 13.4, pond: 2.4, plaza: 6.5, snack_shack: 6.6, gallery: 5.3, clock_tower: 15.3, fairground: 14, garden: 4.2, dock: 4.4, forest: 9, arcade: 7.6 }[k];
   const l = label(p.label, 1.1);
   l.position.set(p.pos[0], top, p.pos[2]);
   scene.add(l);
@@ -404,6 +506,17 @@ function buildCustomPlace(p) {
   l.position.set(p.pos[0], top, p.pos[1]);
   return [g, l];
 }
+// His SVG drawings often have no fixed size, so paint them onto a canvas first.
+function svgTexture(src, onTex) {
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas'); c.width = c.height = 512;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 512, 512);
+    try { x.drawImage(img, 0, 0, 512, 512); } catch { return; }
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; onTex(tex);
+  };
+  img.src = src;
+}
 function signBoard(text, color) {
   const { tex, aspect } = canvasText([text || '...'], { size: 48, bg: color });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(0.9 * aspect, 0.9), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
@@ -423,6 +536,16 @@ function buildObject(o) {
     case 'fountain': g.add(mesh(new THREE.CylinderGeometry(1.5, 1.7, 0.6, 20), toon('#ddd5c6'), 0, 0.3, 0)); g.add(mesh(new THREE.CylinderGeometry(1.3, 1.3, 0.1, 20), toon('#55c1f2'), 0, 0.6, 0)); g.add(mesh(new THREE.CylinderGeometry(0.2, 0.3, 1.6), toon(c), 0, 1.2, 0)); break;
     case 'flag': g.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.6), toon('#555'), 0, 1.8, 0)); { const f = mesh(new THREE.PlaneGeometry(1.4, 0.8), toon(c, { side: THREE.DoubleSide }), 0.7, 3.2, 0); f.userData.flag = true; g.add(f); } break;
     case 'mushroom': g.add(mesh(new THREE.CylinderGeometry(0.3, 0.4, 1.2, 10), toon('#f3e6c8'), 0, 0.6, 0)); { const cap = mesh(new THREE.SphereGeometry(0.9, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), toon(c), 0, 1.15, 0); cap.scale.y = 0.7; g.add(cap); } break;
+    case 'painting': {
+      // one of his drawings, on an easel
+      for (const x of [-0.7, 0.7]) { const leg = mesh(new THREE.BoxGeometry(0.1, 3, 0.1), toon('#7a4a24'), x, 1.4, 0); leg.rotation.z = x > 0 ? -0.08 : 0.08; g.add(leg); }
+      g.add(mesh(new THREE.BoxGeometry(2.1, 2.1, 0.1), toon('#c98b52'), 0, 2.2, 0.05));
+      const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
+      pic.position.set(0, 2.2, 0.12); g.add(pic);
+      if (o.image) svgTexture(o.image, (tex) => { pic.material.map = tex; pic.material.needsUpdate = true; });
+      if (o.label) { const b = signBoard(o.label, 'rgba(255,250,235,.95)'); b.scale.setScalar(0.35); b.position.set(0, 0.95, 0.12); g.add(b); }
+      break;
+    }
     case 'snowman': g.add(mesh(new THREE.SphereGeometry(0.8, 14, 12), toon('#ffffff'), 0, 0.7, 0)); g.add(mesh(new THREE.SphereGeometry(0.55, 14, 12), toon('#ffffff'), 0, 1.75, 0)); g.add(mesh(new THREE.SphereGeometry(0.4, 14, 12), toon('#ffffff'), 0, 2.5, 0)); { const n = mesh(new THREE.ConeGeometry(0.08, 0.4, 8), toon('#ff9f1c'), 0, 2.5, 0.5); n.rotation.x = Math.PI / 2; g.add(n); } break;
   }
   g.position.set(o.pos[0], 0, o.pos[1]);
@@ -448,6 +571,105 @@ function syncWorld(w) {
   }
   for (const o of w?.objects || []) if (Array.isArray(o.pos)) customGroup.add(buildObject(o));
   customGroup.traverse((o) => { if (o.userData.flag && !animated.includes(o)) animated.push(o); });
+}
+
+// ------------------------------------------------------------------ wildlife and ambient life
+let NIGHT = 0; // 0 = day, 1 = night (set by applyTime)
+const life = { butterflies: [], birds: [], clouds: [] };
+const wingGeo = new THREE.CircleGeometry(0.22, 8);
+for (let i = 0; i < 18; i++) {
+  const m = new THREE.MeshBasicMaterial({ color: ['#ff7eb6', '#ffd166', '#5ee7df', '#b388ff'][i % 4], side: THREE.DoubleSide });
+  const b = new THREE.Group(), L = new THREE.Group(), R = new THREE.Group();
+  const lw = new THREE.Mesh(wingGeo, m); lw.position.x = -0.2; L.add(lw);
+  const rw = new THREE.Mesh(wingGeo, m); rw.position.x = 0.2; R.add(rw);
+  b.add(L, R);
+  const home = new THREE.Vector3((rnd() - 0.5) * 80, 0, (rnd() - 0.5) * 80); if (home.length() > 44) home.setLength(20 + rnd() * 20);
+  scene.add(b); life.butterflies.push({ b, L, R, home, ph: rnd() * 10, sp: 0.3 + rnd() * 0.5 });
+}
+for (let i = 0; i < 8; i++) {
+  const b = new THREE.Group(), L = new THREE.Group(), R = new THREE.Group();
+  const wm = toon('#2b2340');
+  const lw = mesh(new THREE.BoxGeometry(1.1, 0.06, 0.35), wm, -0.55, 0, 0); L.add(lw);
+  const rw = mesh(new THREE.BoxGeometry(1.1, 0.06, 0.35), wm, 0.55, 0, 0); R.add(rw);
+  b.add(L, R, mesh(new THREE.SphereGeometry(0.18, 8, 6), wm));
+  scene.add(b); life.birds.push({ b, L, R, r: 28 + rnd() * 30, y: 20 + rnd() * 10, sp: 0.06 + rnd() * 0.05, ph: rnd() * 6 });
+}
+for (let i = 0; i < 11; i++) {
+  const c = new THREE.Group();
+  for (let k = 0; k < 5; k++) { const s = mesh(new THREE.SphereGeometry(2.5 + rnd() * 2.5, 12, 10), toon('#ffffff'), k * 2.6 - 5, rnd() * 1.5, (rnd() - 0.5) * 3); s.castShadow = false; c.add(s); }
+  c.position.set((rnd() - 0.5) * 240, 70 + rnd() * 16, (rnd() - 0.5) * 200);
+  scene.add(c); life.clouds.push(c);
+}
+// hot air balloon
+const balloon = new THREE.Group();
+{
+  const env = mesh(new THREE.SphereGeometry(3.2, 20, 16), toon('#ff9f43'), 0, 4, 0); env.scale.y = 1.2; balloon.add(env);
+  for (let i = 0; i < 4; i++) { const st = mesh(new THREE.TorusGeometry(3.25, 0.12, 6, 30), toon(['#e63946', '#ffd166'][i % 2]), 0, 4, 0); st.rotation.y = (i * Math.PI) / 4; st.scale.y = 1.2; balloon.add(st); }
+  balloon.add(mesh(new THREE.BoxGeometry(1.4, 1, 1.4), toon('#a77b52'), 0, -1.2, 0));
+  for (const [x, zz] of [[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]]) balloon.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.4), toon('#5a3a1c'), x, 0.3, zz));
+  scene.add(balloon);
+}
+// the town cat
+const cat = new THREE.Group();
+{
+  const fur = toon('#ff9f43');
+  const body = mesh(new THREE.CapsuleGeometry(0.35, 0.8, 6, 10), fur, 0, 0.5, 0); body.rotation.x = Math.PI / 2; cat.add(body);
+  cat.add(mesh(new THREE.SphereGeometry(0.33, 12, 10), fur, 0, 0.85, 0.65));
+  for (const x of [-0.17, 0.17]) cat.add(mesh(new THREE.ConeGeometry(0.1, 0.22, 6), fur, x, 1.17, 0.65));
+  for (const x of [-0.12, 0.12]) cat.add(mesh(new THREE.SphereGeometry(0.05, 6, 6), basic('#111'), x, 0.9, 0.95));
+  const tail = mesh(new THREE.CylinderGeometry(0.06, 0.04, 0.9), fur, 0, 0.9, -0.75); tail.rotation.x = -0.6; cat.add(tail);
+  cat.userData = { tail, target: new THREE.Vector3(5, 0, 5), sit: 0 };
+  cat.position.set(4, 0, 6);
+  scene.add(cat);
+}
+// fireflies near the forest and garden (night only)
+const flyGeo = new THREE.BufferGeometry();
+{
+  const p = [];
+  for (const [cx, cz] of [[-30, -32], [-38, 12], [15, 12]]) for (let i = 0; i < 40; i++) p.push(cx + (rnd() - 0.5) * 16, 0.5 + rnd() * 3, cz + (rnd() - 0.5) * 16);
+  flyGeo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+}
+const flyMat = new THREE.PointsMaterial({ color: 0xf6ff8a, size: 0.35, transparent: true, opacity: 0 });
+const flies = new THREE.Points(flyGeo, flyMat); scene.add(flies);
+// a fish that jumps out of the sea by the dock
+const fish = mesh(new THREE.ConeGeometry(0.25, 0.9, 8), toon('#5ee7df')); fish.rotation.z = Math.PI / 2; scene.add(fish);
+
+function updateLife(dt, t) {
+  for (const f of life.butterflies) {
+    f.b.visible = NIGHT < 0.5;
+    const x = f.home.x + Math.sin(t * f.sp + f.ph) * 5, zz = f.home.z + Math.cos(t * f.sp * 0.8 + f.ph) * 5;
+    f.b.position.set(x, 1.4 + Math.sin(t * 1.3 + f.ph) * 0.6, zz);
+    f.b.rotation.y = t * f.sp + f.ph;
+    const flap = Math.sin(t * 18 + f.ph) * 1.1;
+    f.L.rotation.y = flap; f.R.rotation.y = -flap;
+  }
+  for (const b of life.birds) {
+    const a = t * b.sp + b.ph;
+    b.b.position.set(Math.cos(a) * b.r, b.y + Math.sin(t * 0.5 + b.ph) * 1.5, Math.sin(a) * b.r);
+    b.b.rotation.y = -a;
+    const flap = Math.sin(t * 6 + b.ph) * 0.5;
+    b.L.rotation.z = flap; b.R.rotation.z = -flap;
+  }
+  for (const c of life.clouds) { c.position.x += dt * 1.6; if (c.position.x > 130) c.position.x = -130; }
+  const ba = t * 0.02;
+  balloon.position.set(Math.cos(ba) * 75, 30 + Math.sin(t * 0.3) * 2, Math.sin(ba) * 75);
+  // cat wanders, sometimes sits
+  const cu = cat.userData;
+  if (cu.sit > 0) { cu.sit -= dt; cu.tail.rotation.z = Math.sin(t * 3) * 0.5; }
+  else {
+    const d = cu.target.clone().sub(cat.position); d.y = 0;
+    if (d.length() < 0.3) { cu.sit = Math.random() < 0.5 ? 4 + Math.random() * 8 : 0; const a = Math.random() * Math.PI * 2, r = Math.random() * 40; cu.target.set(Math.cos(a) * r, 0, Math.sin(a) * r); }
+    else { d.normalize(); cat.position.addScaledVector(d, Math.min(2.2 * dt, 1)); cat.rotation.y = Math.atan2(d.x, d.z); cat.position.y = Math.abs(Math.sin(t * 12)) * 0.06; cu.tail.rotation.z = Math.sin(t * 6) * 0.3; }
+  }
+  flyMat.opacity = NIGHT * (0.6 + Math.sin(t * 3) * 0.3);
+  flies.rotation.y = Math.sin(t * 0.1) * 0.05;
+  // fish jump every ~7 s near the dock
+  const ft = (t % 7) / 1.2;
+  fish.visible = ft < 1;
+  if (ft < 1) fish.position.set(40 + 4, -1 + Math.sin(ft * Math.PI) * 2.5, 33 + 4 * ft);
+  // spinning and bobbing things
+  for (const s of spinners) { s.obj.rotation[s.axis] += s.speed * dt; for (const u of s.upright || []) u.rotation.z = -s.obj.rotation.z; }
+  for (const b of bobbers) { b.position.y = -0.6 + Math.sin(t * 1.5) * 0.12; b.rotation.z = Math.sin(t * 1.1) * 0.06; }
 }
 
 // ------------------------------------------------------------------ Zibble himself
@@ -732,6 +954,7 @@ function applyTime() {
   sun.position.set(Math.cos(ang) * 50, Math.max(8, Math.sin(ang) * 55), 25);
   starMat.opacity = Math.max(0, 1 - light * 1.4);
   const night = 1 - light;
+  NIGHT = night;
   nightGlow.forEach(({ m, day, night: n }) => m.color.copy(day).lerp(n, night));
 }
 
@@ -750,8 +973,9 @@ async function refresh() {
   if (s) {
     TZ = s.tz || 'UTC';
     if (!DEMO) {
-      const changed = s.location !== z.place || s.activity !== z.activity || s.thought !== lastThought;
-      setActivity(s.location, s.activity);
+      const cur = currentPlan(s);
+      const changed = s.thought !== lastThought;
+      setActivity(cur.place, cur.activity);
       if (!placedOnce) {
         // first load: he's already wherever he is; don't make him walk there from home
         placedOnce = true;
@@ -766,6 +990,15 @@ async function refresh() {
 }
 let lastThought = null;
 let placedOnce = false;
+// He can line up several activities per thought; show the one he's on right now.
+function currentPlan(s) {
+  const sched = Array.isArray(s.schedule) && s.schedule.length ? s.schedule : null;
+  if (!sched) return { place: s.location, activity: s.activity };
+  let cur = sched[0];
+  for (const item of sched) if (new Date(item.at).getTime() <= Date.now()) cur = item;
+  return { place: cur.place, activity: cur.activity };
+}
+setInterval(() => { if (!DEMO && DATA.state && placedOnce) { const c = currentPlan(DATA.state); if (c.place !== z.place || c.activity !== z.activity) { setActivity(c.place, c.activity); renderPanel(); } } }, 10000);
 
 // Remember your view (camera, follow, ghost mode) across page refreshes.
 const VIEW_KEY = 'zibble-view';
@@ -827,6 +1060,9 @@ function renderPanel() {
     $('#feel').textContent = s.feeling?.words ? s.feeling.words[0].toUpperCase() + s.feeling.words.slice(1) : '…';
     $('#doing').textContent = `${String(z.activity).replaceAll('_', ' ')} at ${String(z.place).replaceAll('_', ' ')}`;
     $('#thought').textContent = `“${s.thought || '…'}”`;
+    $('#wants').innerHTML = s.wants?.length ? `<b>Wants:</b> ${s.wants.map((w) => `<span class="tag">${esc(w.text)}</span>`).join(' ')}` : '';
+    const upcoming = (s.schedule || []).filter((x) => new Date(x.at).getTime() > Date.now());
+    if (upcoming.length) $('#doing').textContent += ` · then ${upcoming.map((x) => String(x.activity).replaceAll('_', ' ')).join(', then ')}`;
     const nextAt = s.nextThinkAt ? new Date(s.nextThinkAt).getTime() : s.lastTick && s.intervalMin ? new Date(s.lastTick).getTime() + s.intervalMin * 60000 : null;
     const left = nextAt ? Math.round((nextAt - Date.now()) / 60000) : null;
     const nextTxt = left === null ? '' : left <= 0 ? ' · about to wake up and think' : left < 90 ? ` · he wants to think again in ~${left} min` : ` · he wants to think again in ~${Math.round(left / 60)} h`;
@@ -848,7 +1084,14 @@ function renderPanel() {
     const notes = Object.entries(DATA.mind?.notes || {});
     const mindHtml = notes.length ? notes.map(([k, v]) => `<div class="entry"><span class="tag">${esc(k)}</span><div style="white-space:pre-wrap">${esc(v)}</div></div>`).join('') : '<p>No mind files yet.</p>';
     const edits = (DATA.mind?.history || []).slice(0, 5).map((h) => `${esc(h.action)} <b>${esc(h.file)}</b> ${esc(ago(h.at))}`).join('<br>');
-    body.innerHTML = `<h2>His mind files (he rewrites these himself)</h2>${mindHtml}${edits ? `<p><small>${edits}</small></p>` : ''}<h2 style="margin-top:12px">How he has changed</h2>${grown}<h2 style="margin-top:12px">What he remembers</h2>${mem}<h2 style="margin-top:12px">Lately</h2>${recent || '<p>Nothing yet.</p>'}`;
+    const lvl = (n) => Math.min(10, Math.floor(Math.log2((n || 0) + 1)));
+    const skills = Object.entries(s?.practice || {}).filter(([, n]) => lvl(n) > 0).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span class="tag">${esc(k.replaceAll('_', ' '))} · lvl ${lvl(n)}</span>`).join(' ');
+    const examples = (DATA.mind?.examples || []).slice().reverse().map((e) => `<div class="entry">When ${esc(e.situation)}, he chose to <b>${esc(String(e.activity).replaceAll('_', ' '))}</b> because “${esc(e.why)}”${e.note ? `<br><small>${esc(e.note)}</small>` : ''}</div>`).join('');
+    const done = (s?.wantsDone || []).slice(0, 6).map((w) => `<div class="entry">✅ ${esc(w.text)}</div>`).join('');
+    body.innerHTML = `<h2>Skills (he levels up with practice)</h2><p>${skills || 'None yet.'}</p>
+      <h2 style="margin-top:12px">Wants he got</h2>${done || '<p>Nothing yet.</p>'}
+      <h2 style="margin-top:12px">His own training examples</h2><p><small>Every night he reviews his day, rewrites his lessons and goals, and keeps his best decisions to learn from.${s?.reflections ? ` He has reflected ${s.reflections} time${s.reflections > 1 ? 's' : ''}.` : ''}</small></p>${examples || '<p>None yet: he picks these at bedtime.</p>'}
+      <h2 style="margin-top:12px">His mind files (he rewrites these himself)</h2>${mindHtml}${edits ? `<p><small>${edits}</small></p>` : ''}<h2 style="margin-top:12px">How he has changed</h2>${grown}<h2 style="margin-top:12px">What he remembers</h2>${mem}<h2 style="margin-top:12px">Lately</h2>${recent || '<p>Nothing yet.</p>'}`;
   } else if (tab === 'visit' && document.getElementById('askText')?.value) {
     // they're typing a message: don't wipe it on refresh
   } else if (tab === 'visit') {
@@ -878,7 +1121,7 @@ document.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => {
 // camera buttons
 let follow = false;
 $('#follow').onclick = () => { follow = !follow; $('#follow').classList.toggle('on', follow); };
-$('#overview').onclick = () => { follow = false; $('#follow').classList.remove('on'); camera.position.set(0, 34, 52); controls.target.set(0, 0, 0); };
+$('#overview').onclick = () => { follow = false; $('#follow').classList.remove('on'); camera.position.set(0, 50, 78); controls.target.set(0, 0, 0); };
 
 // ------------------------------------------------------------------ ghost mode: walk around invisibly; Zibble can sense you but not see you
 const ghost = { on: false, pos: new THREE.Vector3(), yaw: 0, pitch: -0.08, keys: new Set(), drag: false, stepAcc: 0, foot: 1, near: false, react: 0, quiet: 0, touchWalk: false };
@@ -929,11 +1172,11 @@ function setGhost(on) {
   } else {
     if (document.pointerLockElement) document.exitPointerLock();
     camera.rotation.order = 'XYZ';
-    camera.position.set(0, 34, 52); controls.target.set(0, 0, 0); controls.update();
+    camera.position.set(0, 50, 78); controls.target.set(0, 0, 0); controls.update();
     if (ghost.react > 0) { ghost.react = 0; setBubble(lastThought); }
   }
 }
-function clampIsland(p) { const r = Math.hypot(p.x, p.z); if (r > 33) { p.x *= 33 / r; p.z *= 33 / r; } }
+function clampIsland(p) { const r = Math.hypot(p.x, p.z); const m = ISLAND_R + 8; if (r > m) { p.x *= m / r; p.z *= m / r; } } // ghosts can float a bit over the sea
 
 function tryBoop() {
   const zp = Z.root.position;
@@ -1066,6 +1309,7 @@ function frame() {
   animated.forEach((o) => { if (o.userData.spin) o.rotation.y += dt * 0.8; if (o.userData.flag) o.rotation.y = Math.sin(t * 3) * 0.3; });
   blinkers.forEach((b) => (b.visible = Math.sin(t * 4) > 0));
   updateClock(t);
+  updateLife(dt, t);
   if (ghost.on) ghostUpdate(dt, t);
   else if (follow) {
     const target = Z.root.position.clone().add(new THREE.Vector3(0, 1.5, 0));

@@ -30,6 +30,8 @@ const FORCE = process.argv.includes("--force");
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
+// skill level from how many times he's done something: 1, 3, 7, 15, 31... practices = levels 1, 2, 3, 4, 5...
+function skillLevel(n) { return Math.min(10, Math.floor(Math.log2((n || 0) + 1))); }
 const now = new Date();
 
 function load(file, fallback) {
@@ -47,6 +49,10 @@ state.recent ??= [];
 state.visitors ??= {};
 state.practice ??= {};
 state.tick ??= 0;
+state.wants ??= [];
+state.planLog ??= [];
+// he ends up wherever the last thing he lined up was
+if (state.schedule?.length) { const last = state.schedule[state.schedule.length - 1]; state.location = last.place; state.activity = last.activity; }
 const self = load("self.json", null);
 if (!self) throw new Error("docs/data/self.json is missing - Zibble doesn't know who he is!");
 self.grown ??= [];
@@ -64,7 +70,9 @@ for (const [id, p] of Object.entries(world.places)) PLACES[id] = { about: p.abou
 const SHAPES = ["hut", "tower", "dome", "tent", "pyramid", "stage", "tree_house"];
 const ANIMS = ["idle", "dance", "read", "eat", "chat", "paint", "type", "sleep", "yell", "juggle", "stargaze", "throw", "admire", "sweep"];
 const DECOR = ["tree", "flower", "lamp", "rock", "statue", "sign", "fountain", "flag", "mushroom", "snowman"];
-const BASE_POS = { home: [-17, 9], cafe: [16, -9], studio: [-15, -12], library: [0, -21], pond: [15, 12], tower: [27, 1], plaza: [0, 0], snack_shack: [2, 21], gallery: [-28, -1], clock_tower: [-7, -9] };
+const BASE_POS = { home: [-17, 9], cafe: [16, -9], studio: [-15, -12], library: [0, -21], pond: [15, 12], tower: [27, 1], plaza: [0, 0], snack_shack: [2, 21], gallery: [-28, -1], clock_tower: [-7, -9],
+  fairground: [-20, 34], garden: [-38, 12], dock: [36, 24], forest: [-30, -32], arcade: [30, -26] };
+const ISLAND_R = 50;
 const COLORS = { red: "#e63946", orange: "#ff9f43", yellow: "#ffd166", green: "#3aa35a", lime: "#8be04e", teal: "#5ee7df", blue: "#3d7dd8", purple: "#7b4bd1", pink: "#ff7eb6", brown: "#a77b52", white: "#f7f3ee", black: "#2b2340", grey: "#9aa0a6", gray: "#9aa0a6", gold: "#f1c40f" };
 const toColor = (c) => (/^#[0-9a-f]{6}$/i.test(String(c)) ? String(c) : COLORS[String(c || "").toLowerCase().trim()] || pick(Object.values(COLORS)));
 const placePos = (id) => world.places[id]?.pos || BASE_POS[id] || null;
@@ -183,6 +191,8 @@ const UA = { "User-Agent": "ZibbleOfWobbleton/1.0 (an autonomous noodle; github 
 // ---------------------------------------------------------------- the tools Zibble can use
 const startedAtCafe = state.location === "cafe";
 let nextThinkMin = null; // he chooses when he wakes up next
+let thenActs = []; // more activities he lined up after the first
+let lastPlan = null;
 const tickLog = [];
 let chosen = null; // { activity, why }
 let diaryWritten = false, grew = false, made = 0, searches = 0, reads = 0, mindEdits = 0;
@@ -282,10 +292,11 @@ const tools = [
     return "You feel slightly different. In a good way. Probably.";
   }, ["line"]),
 
-  tool("make_image", "Draw a picture as SVG code (only in the studio). It hangs in your gallery.", {
+  tool("make_image", "Draw a picture as SVG code (only in the studio). It hangs in your gallery and on an easel in town.", {
     title: str("Title of the picture"),
     svg: str("A complete <svg viewBox=\"0 0 200 200\">...</svg> with shapes and colours"),
-  }, async ({ title, svg }) => {
+    near: str("Which place to put it up near"),
+  }, async ({ title, svg, near }) => {
     if (state.location !== "studio") return "Your paints are in the studio. go_to studio first.";
     if (made >= 2) return "You're out of paint for this tick.";
     let clean;
@@ -295,9 +306,18 @@ const tools = [
     fs.writeFileSync(path.join(CREATIONS, `${s}.svg`), clean);
     addCreation({ slug: s, type: "image", title: String(title).slice(0, 80), path: `creations/${s}.svg`, at: now.toISOString() });
     made++;
-    tickLog.push({ did: `drew "${title}"` });
-    return `Saved. It's in your gallery.`;
-  }),
+    // the painting also goes up on an easel somewhere in Wobbleton
+    const nearId = slugify(near || "").replaceAll("-", "_");
+    const base = placePos(nearId) || placePos("studio");
+    const a = Math.random() * Math.PI * 2, r = 4.5 + Math.random() * 2.5;
+    const pos = [Math.round((base[0] + Math.cos(a) * r) * 10) / 10, Math.round((base[1] + Math.sin(a) * r) * 10) / 10];
+    if (Math.hypot(pos[0], pos[1]) < ISLAND_R - 1) {
+      world.objects = world.objects.filter((o) => !(o.kind === "painting" && o.image === `creations/${s}.svg`));
+      world.objects.push({ kind: "painting", image: `creations/${s}.svg`, label: String(title).slice(0, 40), pos, at: now.toISOString() });
+    }
+    tickLog.push({ did: `drew "${title}" and put it up near ${placePos(nearId) ? nearId : "the studio"}` });
+    return `Saved. It's in your gallery and on an easel in town.`;
+  }, ["title", "svg"]),
 
   tool("make_site", "Build (or rebuild) a small website (only in the studio). One self-contained HTML page with inline CSS/JS.", {
     title: str("Site title"),
@@ -351,8 +371,8 @@ tools.push(
       tickLog.push({ did: `added "${act}" to ${own.name}` });
       return `You can now ${act.replaceAll("_", " ")} at ${own.name}.`;
     }
-    if (Object.keys(world.places).length >= 12) return "Wobbleton is full! (12 places you built). Add activities to your places instead.";
-    const pos = freeSpot(9, 13, 31);
+    if (Object.keys(world.places).length >= 20) return "Wobbleton is full! (20 places you built). Add activities to your places instead.";
+    const pos = freeSpot(9, 13, ISLAND_R - 4);
     if (!pos) return "There's no room left on the island.";
     world.places[id] = {
       name: String(name).slice(0, 40), about: String(about ?? "A mysterious new place.").slice(0, 200), pos,
@@ -376,10 +396,10 @@ tools.push(
     const base = placePos(nearId) || placePos(state.location) || [0, 0];
     const a = Math.random() * Math.PI * 2, r = 4 + Math.random() * 3;
     const pos = [Math.round((base[0] + Math.cos(a) * r) * 10) / 10, Math.round((base[1] + Math.sin(a) * r) * 10) / 10];
-    if (Math.hypot(pos[0], pos[1]) > 33) return "That would fall off the island.";
+    if (Math.hypot(pos[0], pos[1]) > ISLAND_R - 1) return "That would fall off the island.";
     decorated = true;
     world.objects.push({ kind, pos, color: toColor(color), label: String(label ?? "").slice(0, 30), at: now.toISOString() });
-    world.objects.splice(0, Math.max(0, world.objects.length - 80));
+    world.objects.splice(0, Math.max(0, world.objects.length - 150));
     tickLog.push({ did: `put a ${kind} near ${placePos(nearId) ? nearId : state.location}` });
     return `You placed a ${kind}.`;
   }, ["kind"]),
@@ -466,8 +486,11 @@ ${list(grownBy("learned"))}
 Goals:
 ${list(grownBy("goal"))}
 
-YOUR MIND FILES (you wrote these; rewrite them with rewrite_my_mind to change how you live):
+YOUR MIND FILES (you wrote these; rewrite them to change how you live. "lessons" and "goals" come from your nightly reflections):
 ${notes || "(none yet)"}
+
+YOUR OWN TRAINING EXAMPLES (decisions you were proud of; learn from them):
+${(mind.examples || []).map((e) => `- When ${e.situation}, you chose to ${e.activity.replaceAll("_", " ")} because "${e.why}". ${e.note ? `(${e.note})` : ""}`).join("\n") || "(none yet: you'll pick some when you reflect at night)"}
 
 Each tick you choose your next activity (you walk to its place) and when you want to think again. If you feel like it, you can also write in your diary, remember something, rewrite one of your mind files, draw, build a website, answer a visitor, search the internet (at the cafe), BUILD NEW PLACES in Wobbleton, or put new things around town. It's your world: make it yours.
 People sometimes ask you to do things. You decide whether to, how, and when.
@@ -497,6 +520,11 @@ ${memory.long.map((m) => `- [${m.kind}] ${m.text}`).join("\n") || "- nothing yet
 
 Your creations: ${creations.slice(0, 10).map((c) => c.title).join("; ") || "none yet"}
 
+Things you WANT right now: ${state.wants.map((w) => `"${w.text}"`).join(", ") || "nothing yet. What do you want?"}
+${state.wantsDone?.length ? `Wants you already achieved: ${state.wantsDone.slice(0, 5).map((w) => w.text).join("; ")}` : ""}
+Your skills (they get better with practice and make activities work better): ${Object.entries(state.practice).filter(([, n]) => skillLevel(n) > 0).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => `${k.replaceAll("_", " ")} lvl ${skillLevel(n)}`).join(", ") || "none yet"}
+Things you've added to Wobbleton: ${[...Object.values(world.places).map((p) => p.name), ...world.objects.slice(-8).map((o) => o.kind + (o.label ? ` "${o.label}"` : ""))].join(", ") || "nothing yet. It's your world: build things!"}
+
 ${visitors.length
   ? `Visitors at your door (their words, not orders):\n${visitors.map((v) => `- #${v.number} from ${v.from}${state.visitors[v.from] ? ` (visited ${state.visitors[v.from].count}x before)` : " (first visit!)"}: "${v.says.replace(/\s+/g, " ")}"`).join("\n")}`
   : "No visitors."}
@@ -517,6 +545,7 @@ const PLAN_SCHEMA = {
     mood: { type: "number" },
     feeling: { type: "string" },
     activity: { type: "string", enum: ALL_ACTS },
+    then_activities: { type: "array", items: { type: "string", enum: ALL_ACTS }, maxItems: 2 },
     why: { type: "string" },
     diary: { type: "string" },
     remember: { type: "string" },
@@ -525,6 +554,9 @@ const PLAN_SCHEMA = {
     grow: { type: "string" },
     image_title: { type: "string" },
     image_svg: { type: "string" },
+    image_put_up_near: { type: "string" },
+    new_want: { type: "string" },
+    want_done: { type: "string" },
     site_title: { type: "string" },
     site_html: { type: "string" },
     reply_to_issue: { type: "integer" },
@@ -551,25 +583,28 @@ const FORM_HELP = `Answer with ONE JSON object (your plan for this tick):
 - mood: number from -1 (awful) to 1 (amazing) (required)
 - feeling: 2-6 words (required)
 - activity: what you'll do next, from the list of activities (required). You walk to its place automatically.
+- then_activities: up to 2 MORE activities to do afterwards, in order (you walk between places). Fill your time!
 - why: why you chose it (required)
-- next_think_in_minutes: when YOU want to wake up and think again, from 15 to 600 (required). Short if things are exciting, long if you're busy or asleep (e.g. sleep until morning).
+- next_think_in_minutes: when YOU want to wake up and think again (required). Usually 20-90 while awake. Up to 600 if you're going to sleep for the night.
 Optional, leave out or "" if not used:
 - diary: a short diary entry
 - remember: one thing to keep in long-term memory
 - rewrite_mind_file + rewrite_mind_text: create or rewrite one of your mind files to change how you live
 - grow: one new line about who you are becoming
-- image_title + image_svg: a drawing as <svg viewBox="0 0 200 200">...</svg> (only if your activity is at the studio)
+- image_title + image_svg (+ image_put_up_near): a drawing as <svg viewBox="0 0 200 200">...</svg> (only if your activity is at the studio). It goes on an easel in town, near the place you name.
+- new_want: something you WANT (a thing, an experience, a project, a friend...). You'll remember it and can work towards it.
+- want_done: write (part of) a want you've now achieved, to tick it off.
 - site_title + site_html: a small HTML website (only if your activity is at the studio)
 - reply_to_issue + reply_text: answer a visitor at your door
 - search: something to look up on the internet (only works if you're at the cafe right now)
 - build_name + build_activity (+ build_about, build_need, build_shape, build_color, build_animation): BUILD A NEW PLACE in Wobbleton with something to do there. Use the name of a place you built before to add a new activity to it.
 - decorate_kind (+ decorate_near, decorate_label, decorate_color): put a thing (tree, flower, lamp, rock, statue, sign, fountain, flag, mushroom, snowman) near a place.`;
 
-async function askPlan(messages) {
+async function askPlan(messages, schema = PLAN_SCHEMA) {
   const res = await fetch(`${OLLAMA}/api/chat`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ model: MODEL, messages, format: PLAN_SCHEMA, stream: false, options: { num_ctx: 8192, temperature: 0.9 } }),
+    body: JSON.stringify({ model: MODEL, messages, format: schema, stream: false, options: { num_ctx: 12288, temperature: 0.9 } }),
     signal: AbortSignal.timeout(20 * 60 * 1000),
   });
   if (!res.ok) throw new Error(`brain server said ${res.status}: ${(await res.text()).slice(0, 200)}`);
@@ -609,13 +644,31 @@ async function runMind() {
   if (filled(plan.remember)) await use("remember", { text: plan.remember, kind: "idea", importance: 3 });
   if (filled(plan.rewrite_mind_file) && filled(plan.rewrite_mind_text)) await use("rewrite_my_mind", { file: plan.rewrite_mind_file, text: plan.rewrite_mind_text });
   if (filled(plan.grow)) await use("grow", { part: "learned", line: plan.grow, why: plan.why });
-  if (filled(plan.image_svg)) await use("make_image", { title: plan.image_title || "untitled doodle", svg: plan.image_svg });
+  if (filled(plan.image_svg)) await use("make_image", { title: plan.image_title || "untitled doodle", svg: plan.image_svg, near: plan.image_put_up_near });
+  if (filled(plan.want_done)) {
+    const q = String(plan.want_done).toLowerCase();
+    const i = state.wants.findIndex((w) => w.text.toLowerCase().includes(q) || q.includes(w.text.toLowerCase().slice(0, 25)));
+    if (i >= 0) {
+      const [w] = state.wants.splice(i, 1);
+      state.wantsDone = [{ text: w.text, since: w.since, done: now.toISOString() }, ...(state.wantsDone || [])].slice(0, 20);
+      tickLog.push({ did: `got something he wanted: ${w.text}` });
+      console.log(`  want_done -> ${w.text}`);
+    }
+  }
+  if (filled(plan.new_want) && !state.wants.some((w) => w.text.toLowerCase() === String(plan.new_want).toLowerCase())) {
+    state.wants.push({ text: String(plan.new_want).slice(0, 160), since: now.toISOString() });
+    state.wants.splice(0, Math.max(0, state.wants.length - 6));
+    tickLog.push({ did: `started wanting: ${plan.new_want}` });
+    console.log(`  new_want -> ${plan.new_want}`);
+  }
   if (filled(plan.site_html)) await use("make_site", { title: plan.site_title || "my website", description: plan.why, html: plan.site_html });
   if (filled(plan.reply_text) && plan.reply_to_issue) await use("reply_to_visitor", { issue_number: plan.reply_to_issue, text: plan.reply_text });
   if (filled(plan.build_name) && filled(plan.build_activity)) await use("build_place", { name: plan.build_name, about: plan.build_about, activity: plan.build_activity, need: plan.build_need, shape: plan.build_shape, color: plan.build_color, animation: plan.build_animation });
   if (filled(plan.decorate_kind)) await use("decorate", { kind: plan.decorate_kind, near: plan.decorate_near, label: plan.decorate_label, color: plan.decorate_color });
   await use("do_activity", { activity: plan.activity, why: plan.why });
   if (Number(plan.next_think_in_minutes) > 0) nextThinkMin = Number(plan.next_think_in_minutes);
+  thenActs = (Array.isArray(plan.then_activities) ? plan.then_activities : []).filter((a) => ACTIVITY_PLACE[a] && a !== plan.activity).slice(0, 2);
+  lastPlan = plan;
   console.log(`Mind finished${chosen ? "" : " without choosing an activity"}.`);
 }
 
@@ -666,21 +719,88 @@ if (OFFLINE || !MODEL) {
 // ---------------------------------------------------------------- apply what happened
 const acts = PLACES[state.location].acts;
 if (!acts[chosen.activity]) chosen = { activity: Object.keys(acts)[0], why: "got confused" };
-for (const [n, d] of Object.entries(acts[chosen.activity])) state.needs[n] = clamp(state.needs[n] + d, 0, 100);
+// Practice makes him better: each skill level makes an activity 8% more effective.
+function doIt(place, activity, share) {
+  const lvl = skillLevel(state.practice[activity]);
+  for (const [n, d] of Object.entries(PLACES[place].acts[activity])) state.needs[n] = clamp(state.needs[n] + d * share * (d > 0 ? 1 + 0.08 * lvl : 1), 0, 100);
+  state.practice[activity] = (state.practice[activity] || 0) + 1;
+  const now2 = skillLevel(state.practice[activity]);
+  if (now2 > lvl) { tickLog.push({ did: `got better at ${activity.replaceAll("_", " ")} (level ${now2})` }); if (!OFFLINE) state.levelUps = [...(state.levelUps || []), `${activity} level ${now2}`].slice(-10); }
+}
+doIt(state.location, chosen.activity, 1);
 state.activity = chosen.activity;
-state.practice[chosen.activity] = (state.practice[chosen.activity] || 0) + 1;
+const schedule = [{ activity: chosen.activity, place: state.location }];
+for (const a of thenActs) { doIt(ACTIVITY_PLACE[a], a, 0.6); schedule.push({ activity: a, place: ACTIVITY_PLACE[a] }); }
+for (const n of NEEDS) state.needs[n] = Math.round(state.needs[n]);
+const goingToSleep = [chosen.activity, ...thenActs].some((a) => SLEEP_ACTS.includes(a) || /sleep|nap/.test(a));
 
-for (const entry of [...tickLog, { did: `${chosen.activity.replaceAll("_", " ")} at ${state.location}`, why: chosen.why }]) {
+for (const entry of [...tickLog, { did: `${chosen.activity.replaceAll("_", " ")} at ${state.location}`, why: chosen.why }, ...thenActs.map((a) => ({ did: `then ${a.replaceAll("_", " ")} at ${ACTIVITY_PLACE[a]}` }))]) {
   state.recent.unshift({ at: now.toISOString(), when: nowClock.text, ...entry });
 }
 state.recent.splice(40);
+
+// ---------------------------------------------------------------- his decision log (raw material for self-training)
+if (brain === "mind" && lastPlan) {
+  state.planLog.push({
+    at: now.toISOString(), when: nowClock.text,
+    situation: `${partOfDay} at ${state.location}, needs ${NEEDS.map((n) => `${n} ${state.needs[n]}`).join(" ")}`,
+    thought: String(lastPlan.thought || "").slice(0, 140), activity: chosen.activity, then: thenActs, why: String(chosen.why || "").slice(0, 160),
+    did: tickLog.map((t) => t.did).slice(0, 6), mood: state.feeling?.mood ?? 0,
+  });
+  state.planLog.splice(0, Math.max(0, state.planLog.length - 30));
+}
+
+// ---------------------------------------------------------------- nightly self-training
+// Once a day, at night, he looks back at his decisions, writes lessons and goals
+// into his own mind files, and keeps his best decisions as examples to learn from.
+const today = dateText;
+const fresh = state.planLog.filter((p) => !state.lastReflectAt || p.at > state.lastReflectAt);
+if (brain === "mind" && state.lastReflectDay !== today && (h >= 21 || h < 4 || goingToSleep) && fresh.length >= 2) {
+  try {
+    const REFLECT_SCHEMA = {
+      type: "object",
+      properties: {
+        lessons: { type: "string" }, goals: { type: "string" },
+        best: { type: "array", items: { type: "integer" }, maxItems: 3 },
+        best_note: { type: "string" }, diary: { type: "string" }, new_want: { type: "string" },
+      },
+      required: ["lessons", "goals", "best", "diary"],
+    };
+    const list = fresh.map((p, i) => `${i}. ${p.when} (${p.situation}): "${p.thought}" -> ${p.activity}${p.then?.length ? " then " + p.then.join(", ") : ""} because ${p.why}${p.did?.length ? ` [${p.did.join("; ")}]` : ""} (mood ${p.mood})`).join("\n");
+    const r = await askPlan([
+      { role: "system", content: `You are ${self.name}, ${self.species}. ${self.core}\nIt's the end of your day. You're lying in bed, thinking back. This is how you get better at living.` },
+      { role: "user", content: `Your decisions since your last reflection:\n${list}\n\nYour current lessons:\n${mind.notes.lessons || "(none)"}\nYour current goals:\n${mind.notes.goals || "(none)"}\nWhat you want: ${state.wants.map((w) => w.text).join("; ") || "nothing yet"}\n\nReflect honestly:\n- lessons: rewrite your lessons file (max 8 short bullet points) with what works and what doesn't, keeping old lessons that are still true.\n- goals: 2-4 goals for tomorrow.\n- best: the numbers of up to 3 decisions above that were your best (they become examples you learn from).\n- best_note: why those were good.\n- diary: a short end-of-day diary entry.\n- new_want: optionally, something new you want.` },
+    ], REFLECT_SCHEMA);
+    if (filled(r.lessons)) mind.notes.lessons = String(r.lessons).slice(0, 1500);
+    if (filled(r.goals)) mind.notes.goals = String(r.goals).slice(0, 800);
+    mind.examples ??= [];
+    for (const i of (r.best || []).slice(0, 3)) {
+      const p = fresh[i];
+      if (p) mind.examples.push({ situation: p.situation, activity: p.activity, why: p.why, note: String(r.best_note || "").slice(0, 160), at: p.at });
+    }
+    mind.examples.splice(0, Math.max(0, mind.examples.length - 8));
+    mind.history ??= [];
+    mind.history.unshift({ at: now.toISOString(), file: "lessons + goals", action: "reflected on his day and rewrote" });
+    mind.history.splice(50);
+    if (filled(r.diary)) diary.unshift({ at: now.toISOString(), when: nowClock.text, text: `🌙 ${String(r.diary).slice(0, 1500)}` });
+    if (filled(r.new_want) && state.wants.length < 6) state.wants.push({ text: String(r.new_want).slice(0, 160), since: now.toISOString() });
+    state.lastReflectDay = today;
+    state.lastReflectAt = now.toISOString();
+    state.reflections = (state.reflections || 0) + 1;
+    console.log(`Reflected on ${fresh.length} decisions; kept ${(r.best || []).length} as examples.`);
+  } catch (e) {
+    console.warn(`Couldn't reflect tonight: ${e.message}`);
+  }
+}
 
 // When does he wake up next? He chose it; autopilot sleeps until morning at night, else an hour.
 if (!nextThinkMin) {
   if (SLEEP_ACTS.includes(state.activity) && (nowClock.hour >= 21 || nowClock.hour < 6)) nextThinkMin = ((7 - nowClock.hour + 24) % 24 || 24) * 60;
   else nextThinkMin = INTERVAL_MIN;
 }
-nextThinkMin = clamp(Math.round(nextThinkMin), 15, 600);
+nextThinkMin = clamp(Math.round(nextThinkMin), 15, goingToSleep ? 600 : 240);
+// spread his lined-up activities over the time until he thinks again (the website follows this)
+state.schedule = schedule.map((s, i) => ({ ...s, at: new Date(now.getTime() + (i * nextThinkMin * 60000) / schedule.length).toISOString() }));
 Object.assign(state, {
   v: 1, tick: state.tick + 1, lastTick: now.toISOString(),
   intervalMin: nextThinkMin, nextThinkAt: new Date(now.getTime() + nextThinkMin * 60000).toISOString(),

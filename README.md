@@ -35,6 +35,11 @@ His mind runs on GitHub's own free machines. No paid services.
 - **Needs** (energy, tummy, fun, friends, curiosity, creativity) drop over real time, and activities refill them.
 - **Each hour he makes his own plan**: a thought, a mood, what to do next, and optionally a diary entry, a memory, a drawing, a website, a reply to a visitor, or something to look up.
 - **He rewrites his own mind.** He keeps up to 8 mind files (habits, rules, skills, plans) that are read back to him every hour, so changing them changes how he behaves. He also adds lines to his character sheet and keeps a small long-term memory. Every change is a git commit.
+- **He lines up his day:** each thought he picks up to 3 activities in a row and walks between them, and decides when to think again.
+- **He wants things.** He keeps a list of wants, works toward them, and ticks them off.
+- **He trains himself.** Every night he reviews his decisions, rewrites his own "lessons" and "goals" mind files, and keeps his best decisions as examples he learns from. Activities also level up with practice (each level makes them work better).
+- **He shapes his world:** builds new places, puts things around town, and his drawings go up on easels.
+- **The island:** home, café, studio, library, pond, Wobble Tower, plaza, snack shack, gallery, clock tower, fairground, garden, dock, Mushroom Forest and arcade, plus a beach, butterflies, birds, a cat, clouds, a hot air balloon, fireflies and jumping fish.
 - **The internet café** is the only place with the internet (Wikipedia and DuckDuckGo quick answers). He has to start his hour there to search.
 - **Making things:** in the studio he draws pictures (they hang in the gallery) and builds little websites at `/creations/<name>/`. Scripts are stripped from his pictures, and his websites can't load anything from other sites.
 - **Knocking:** anyone can open an issue with the "Knock on Zibble's door" template. He reads it, decides for himself what to do about it, may reply, and remembers who came.
