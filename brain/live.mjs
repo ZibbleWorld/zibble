@@ -33,12 +33,16 @@ async function api(method, path, body) {
   });
   return res;
 }
+// A knock wakes him once. If he chooses not to answer, it doesn't keep waking him.
+const knocksSeen = new Set();
 async function knockWaiting() {
   if (DRY || !REPO || !TOKEN) return false;
   try {
-    const r = await api("GET", `/repos/${REPO}/issues?labels=visit&state=open&per_page=3`);
+    const r = await api("GET", `/repos/${REPO}/issues?labels=visit&state=open&per_page=10`);
     const j = await r.json();
-    return Array.isArray(j) && j.some((i) => !i.pull_request);
+    const fresh = (Array.isArray(j) ? j : []).filter((i) => !i.pull_request && !knocksSeen.has(i.number));
+    for (const i of fresh) knocksSeen.add(i.number);
+    return fresh.length > 0;
   } catch { return false; }
 }
 
@@ -92,9 +96,17 @@ while (Date.now() - START < SESSION_MS) {
 commit();
 push(true);
 if (!DRY && REPO && TOKEN) {
-  try {
-    const r = await api("POST", `/repos/${REPO}/actions/workflows/brain.yml/dispatches`, { ref: process.env.GITHUB_REF_NAME || "main" });
-    log(r.ok ? "handed over to the next session" : `couldn't start the next session (${r.status}); the 30-minute schedule will`);
-  } catch (e) { log(`couldn't start the next session (${e.message}); the schedule will`); }
+  let started = false;
+  for (let i = 0; i < 4 && !started; i++) {
+    try {
+      const r = await api("POST", `/repos/${REPO}/actions/workflows/brain.yml/dispatches`, { ref: process.env.GITHUB_REF_NAME || "main" });
+      started = r.ok;
+      if (!r.ok) log(`handover attempt ${i + 1} got ${r.status}`);
+    } catch (e) { log(`handover attempt ${i + 1} failed (${e.message})`); }
+    if (!started) await sleep(5000 * (i + 1));
+  }
+  // backup: GitHub's own command-line tool, which is on every runner
+  if (!started) started = spawnSync("gh", ["workflow", "run", "brain.yml", "--repo", REPO], { stdio: "inherit", env: { ...process.env, GH_TOKEN: TOKEN } }).status === 0;
+  log(started ? "handed over to the next session" : "couldn't start the next session; the 30-minute schedule will");
 }
 log(`session over after ${thoughts} thoughts in ${Math.round((Date.now() - START) / 60e3)} min`);

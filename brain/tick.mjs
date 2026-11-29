@@ -629,6 +629,7 @@ const isOpen = (j) => nowClock.hour >= j.open && nowClock.hour < j.close;
 function instincts() {
   const n = state.needs, out = [];
   const add = (score, act, why) => out.push({ score, act, why });
+  if (visitors.length) add(90, `reply to visitor #${visitors[0].number} (reply_to_issue: ${visitors[0].number} + reply_text)`, `${visitors[0].from} knocked on your door and is waiting for an answer`);
   if (n.thirst < 40) add(100 - n.thirst, "drink_water (pond, free)", `thirst is ${n.thirst}`);
   if (n.hunger < 40) add(100 - n.hunger, foodInBag().length ? "cook_and_eat (home)" : state.coins >= 5 ? "eat_snack or use_vending_machine" : "forage_mushrooms or go_fishing", `hunger is ${n.hunger}`);
   if (n.energy < 30) add(95 - n.energy, "nap (home)", `energy is ${n.energy}`);
