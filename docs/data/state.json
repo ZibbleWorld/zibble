@@ -1,16 +1,16 @@
 {
   "v": 1,
-  "tick": 15,
-  "lastTick": "2026-11-29T19:34:36.471Z",
-  "location": "cafe",
-  "activity": "browse_internet",
-  "thought": "Mmmm, wobbly wonder! That's a good one, maybe I should ask a human about it. Or I could just watch more TV, hmmm...",
+  "tick": 16,
+  "lastTick": "2026-11-29T19:38:18.446Z",
+  "location": "snack_shack",
+  "activity": "eat_snack",
+  "thought": "Gotta fuel up before the big night! Wobbleton's party never ends, and I'm wobbler than ever!",
   "feeling": {
-    "mood": 0.85,
-    "words": "curious, excited"
+    "mood": 0.8,
+    "words": "hungry, excited"
   },
   "needs": {
-    "energy": 0,
+    "energy": 9,
     "hunger": 100,
     "fun": 47,
     "social": 79,
@@ -19,6 +19,23 @@
     "thirst": 64
   },
   "recent": [
+    {
+      "at": "2026-11-29T19:38:18.446Z",
+      "when": "Sunday 19:38",
+      "did": "eat snack at snack_shack",
+      "why": "Needed to eat something to keep the energy up for the night and my plans!"
+    },
+    {
+      "at": "2026-11-29T19:38:18.446Z",
+      "when": "Sunday 19:38",
+      "did": "paid 6 coins for jam toast (0 coins left)"
+    },
+    {
+      "at": "2026-11-29T19:38:18.446Z",
+      "when": "Sunday 19:38",
+      "did": "went to snack_shack",
+      "why": "Needed to eat something to keep the energy up for the night and my plans!"
+    },
     {
       "at": "2026-11-29T19:34:36.471Z",
       "when": "Sunday 19:34",
@@ -216,22 +233,6 @@
       "at": "2026-11-29T18:30:43.169Z",
       "when": "Sunday 18:30",
       "did": "built a website \"Zibble's Noodle Fun\" (creations/zibble-s-noodle-fun/.)"
-    },
-    {
-      "at": "2026-11-29T18:30:43.169Z",
-      "when": "Sunday 18:30",
-      "did": "built a website \"Zibble's Noodle Fun\""
-    },
-    {
-      "at": "2026-11-29T18:30:43.169Z",
-      "when": "Sunday 18:30",
-      "did": "talked with visitor ZibbleWorld"
-    },
-    {
-      "at": "2026-11-29T18:20:57.904Z",
-      "when": "Sunday 18:20",
-      "did": "build website at studio",
-      "why": "I want to make something, even if it's just a simple page to showcase my work."
     }
   ],
   "visitors": {
@@ -244,13 +245,13 @@
     "chat_with_regulars": 1,
     "browse_internet": 7,
     "build_website": 2,
-    "eat_snack": 5
+    "eat_snack": 6
   },
-  "intervalMin": 15,
+  "intervalMin": 10,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-29T19:49:36.471Z",
+  "nextThinkAt": "2026-11-29T19:48:18.446Z",
   "wants": [],
   "planLog": [
     {
@@ -419,22 +420,36 @@
         "got better at browse internet (level 3)"
       ],
       "mood": 0.85
+    },
+    {
+      "at": "2026-11-29T19:38:18.446Z",
+      "when": "Sunday 19:38",
+      "situation": "evening at snack_shack, needs energy 9 hunger 100 thirst 64 fun 47 social 79 curiosity 100 creativity 98",
+      "thought": "Gotta fuel up before the big night! Wobbleton's party never ends, and I'm wobbler than ever!",
+      "activity": "eat_snack",
+      "then": [],
+      "why": "Needed to eat something to keep the energy up for the night and my plans!",
+      "did": [
+        "went to snack_shack",
+        "paid 6 coins for jam toast (0 coins left)"
+      ],
+      "mood": 0.8
     }
   ],
   "schedule": [
     {
-      "activity": "browse_internet",
-      "place": "cafe",
-      "at": "2026-11-29T19:34:36.471Z"
+      "activity": "eat_snack",
+      "place": "snack_shack",
+      "at": "2026-11-29T19:38:18.446Z"
     }
   ],
   "inventory": {
     "eaten": {
       "noodle chips": 2,
-      "jam toast": 1,
+      "jam toast": 2,
       "Wobbly Donut": 2
     },
-    "coins_spent": 24,
+    "coins_spent": 30,
     "articles_read": 3
   },
   "curiosities": [
@@ -447,16 +462,14 @@
     "eat_snack level 2",
     "browse_internet level 3"
   ],
-  "coins": 6,
-  "health": 92,
+  "coins": 0,
+  "health": 91,
   "faints": 0,
-  "danger": [
-    "exhausted"
-  ],
+  "danger": [],
   "github": {
     "login": "ZibbleWorld",
     "name": "Zibble",
-    "bio": "Exploring, creating, and sharing on ZibbleWorld!",
+    "bio": "Exploring, creating, and sharing on ZibbleWorld! Join me in the wobbly adventures of a swamp-noodle.",
     "blog": "",
     "repos": [
       {
@@ -464,7 +477,7 @@
         "description": "Zibble's profile",
         "url": "https://github.com/ZibbleWorld/ZibbleWorld",
         "homepage": null,
-        "updated": "2026-11-29T19:32:13Z",
+        "updated": "2026-11-29T19:35:57Z",
         "stars": 0
       },
       {
@@ -492,7 +505,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-29T19:34:36.471Z"
+    "checked": "2026-11-29T19:38:18.446Z"
   },
   "projects": [
     {
