@@ -31,7 +31,7 @@ const CREATIONS = path.join(ROOT, "docs", "creations");
 const MODEL = process.env.ZIBBLE_MODEL || ""; // kept secret (a repository secret on GitHub)
 const OLLAMA = process.env.OLLAMA_HOST || "http://127.0.0.1:11434";
 const TZ = process.env.ZIBBLE_TZ || "UTC";
-const INTERVAL_MIN = Number(process.env.ZIBBLE_INTERVAL_MIN || 60);
+const INTERVAL_MIN = Number(process.env.ZIBBLE_INTERVAL_MIN || 20);
 const MIN_GAP_MIN = Number(process.env.ZIBBLE_MIN_GAP_MIN || 10);
 const REPO = process.env.GITHUB_REPOSITORY || null;
 const GH_TOKEN = process.env.GITHUB_TOKEN || null;
@@ -691,7 +691,7 @@ const FORM_HELP = `Answer with ONE JSON object (your plan for this tick):
 - activity: what you'll do next, from the list of activities (required). You walk to its place automatically.
 - then_activities: up to 2 MORE activities to do afterwards, in order (you walk between places). Fill your time!
 - why: why you chose it (required)
-- next_think_in_minutes: when YOU want to think again, 15 to 60 (required). You never sleep; you can nap to rest.
+- next_think_in_minutes: when YOU want to think again, 3 to 120 (required). You're always awake: think again soon when things are happening, or take a longer break if you want one.
 - plant_crop: which crop to plant if you do plant_seeds (radish, carrot, tomato, potato, corn, pumpkin).
 SURVIVAL FIRST: if thirst or hunger is low, drink/eat THIS time. Keep crops watered. Keep some food in your bag.
 Optional, leave out or "" if not used:
@@ -1186,7 +1186,7 @@ if (!nextThinkMin) {
   if (SLEEP_ACTS.includes(state.activity) && (nowClock.hour >= 21 || nowClock.hour < 6)) nextThinkMin = ((7 - nowClock.hour + 24) % 24 || 24) * 60;
   else nextThinkMin = INTERVAL_MIN;
 }
-nextThinkMin = clamp(Math.round(nextThinkMin), 15, 60); // he never sleeps: always back within the hour
+nextThinkMin = clamp(Math.round(nextThinkMin), 3, 120); // always awake; he chooses short gaps or longer breaks
 // spread his lined-up activities over the time until he thinks again (the website follows this)
 state.schedule = schedule.map((s, i) => ({ ...s, at: new Date(now.getTime() + (i * nextThinkMin * 60000) / schedule.length).toISOString() }));
 Object.assign(state, {

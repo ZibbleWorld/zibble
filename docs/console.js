@@ -89,10 +89,12 @@ function liveTab() {
   else if (gh?.active) {
     const started = gh.active.run_started_at || gh.active.created_at;
     const cur = gh.steps?.find((x) => x.status === 'in_progress');
-    status = `<div class="big think">🧠 THINKING RIGHT NOW <span class="blink">●</span></div>
-      <div>woken by: ${esc(gh.active.event)} · running for ${fmtMs(Date.now() - new Date(started))}${cur ? ` · current step: <b>${esc(cur.name)}</b>` : ''}</div>
+    const next = s?.nextThinkAt ? new Date(s.nextThinkAt) : null;
+    status = `<div class="big think">🟢 AWAKE ON GITHUB <span class="blink">●</span></div>
+      <div>this session has been running ${fmtMs(Date.now() - new Date(started))}${cur ? ` · step: <b>${esc(cur.name)}</b>` : ''}</div>
+      <div>last thought ${ago(s?.lastTick)}${next ? ` · ${next > Date.now() ? `he'll think again in ${Math.max(1, Math.round((next - Date.now()) / 60000))} min (his choice)` : 'thinking about now'}` : ''}</div>
       ${gh.steps ? `<div class="steps">${gh.steps.filter((x) => !/^(Set up job|Complete job|Post )/.test(x.name)).map((x) => `<span class="st ${x.status === 'completed' ? (x.conclusion === 'success' ? 'ok' : x.conclusion === 'skipped' ? 'skip' : 'bad') : x.status === 'in_progress' ? 'now' : 'wait'}">${esc(x.name)}</span>`).join('')}</div>` : ''}
-      <div class="dim">Steps update every minute. The full trace appears here when he finishes.</div>`;
+      <div class="dim">He stays awake in sessions of ~5½ hours that hand over to the next. His saves reach this page every few minutes.</div>`;
   } else {
     const next = s?.nextThinkAt ? new Date(s.nextThinkAt) : null;
     const lastRun = gh?.runs?.[0];

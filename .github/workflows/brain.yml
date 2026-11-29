@@ -1,31 +1,33 @@
 name: Zibble's brain
 
+# Always awake: each session keeps his brain loaded for ~5.5 hours and he
+# thinks whenever he chooses inside it. At the end it starts the next session.
+# The schedule is a safety net that restarts him if a session ever dies.
 on:
   schedule:
-    - cron: "*/15 * * * *" # check every 15 min; he only thinks when HE chose to wake up
-  workflow_dispatch: # "Run workflow" button in the Actions tab: always wakes him
+    - cron: "*/30 * * * *"
+  workflow_dispatch: # also used by a finishing session to start the next one
   issues:
-    types: [opened] # someone knocked or asked him something
+    types: [opened] # a knock (the live session notices these within a minute anyway)
 
 permissions:
   contents: write # save his life (commit docs/data)
   issues: write # reply to visitors
+  actions: write # start his next session
 
 concurrency:
   group: zibble-brain
-  cancel-in-progress: false
+  cancel-in-progress: false # never interrupt him; a new session waits until the current one ends
 
 env:
-  # Which brain he thinks with is a repository secret, so it stays private
-  # (GitHub masks it in logs).
+  # Which brain he thinks with is a repository secret, so it stays private (masked in logs).
   ZIBBLE_MODEL: ${{ secrets.ZIBBLE_MODEL }}
 
 jobs:
-  tick:
-    # On issue events, only wake up for issues labelled "visit".
+  live:
     if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'visit')
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
 
@@ -33,43 +35,28 @@ jobs:
         with:
           node-version: 22
 
-      - name: Does he want to wake up?
-        id: due
-        run: node brain/due.mjs
-
-      - name: Remember his brain between runs
-        if: steps.due.outputs.due == 'true'
+      - name: Remember his brain between sessions
         uses: actions/cache@v4
         with:
           path: ~/.ollama/models
-          key: brain-${{ hashFiles('.github/workflows/brain.yml') }}-v1
+          key: brain-${{ hashFiles('.github/workflows/brain.yml') }}-v2
 
       - name: Wake up his brain
-        if: steps.due.outputs.due == 'true'
         run: |
           curl -fsSL https://ollama.com/install.sh | sh > /dev/null
           sudo systemctl stop ollama 2>/dev/null || true
-          OLLAMA_MODELS="$HOME/.ollama/models" nohup ollama serve > /tmp/brain.log 2>&1 &
+          OLLAMA_MODELS="$HOME/.ollama/models" OLLAMA_KEEP_ALIVE=-1 nohup ollama serve > /tmp/brain.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:11434/api/version > /dev/null && break; sleep 1; done
           ollama pull "$ZIBBLE_MODEL" > /dev/null 2>&1
 
-      - name: Think
-        if: steps.due.outputs.due == 'true'
-        # A manual "Run workflow" always wakes him; knocks respect a 10-minute gap.
-        run: node brain/tick.mjs ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # His hands on the ZibbleWorld account (optional; see README). Guarded in brain/github.mjs.
-          ZIBBLE_GITHUB_TOKEN: ${{ secrets.ZIBBLE_GITHUB_TOKEN }}
-          ZIBBLE_TZ: ${{ vars.ZIBBLE_TZ || 'UTC' }}
-
-      - name: Save what happened
-        if: steps.due.outputs.due == 'true'
+      - name: Live
         run: |
           git config user.name "zibble-brain[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs
-          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
-          git commit -m "Zibble: $(node -p "const s=require('./docs/data/state.json'); s.activity.replaceAll('_',' ') + ' at ' + s.location")"
-          git pull --rebase
-          git push
+          node brain/live.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # His hands on the ZibbleWorld account. Guarded in brain/github.mjs.
+          ZIBBLE_GITHUB_TOKEN: ${{ secrets.ZIBBLE_GITHUB_TOKEN }}
+          ZIBBLE_TZ: ${{ vars.ZIBBLE_TZ || 'UTC' }}
+          ZIBBLE_SESSION_MIN: "320"
