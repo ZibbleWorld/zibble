@@ -14,6 +14,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PLACES, NEEDS, DECAY_PER_HOUR, SLEEP_ACTS } from "./places.mjs";
+import { systemInfo, research, randomArticle, moonPhase, catchFish, forage, harvest, arcadeScore, weighted } from "./life.mjs";
+
+// ---------------------------------------------------------------- trace: a full record of this thought, for the debug console
+const T0 = Date.now();
+const trace = { at: new Date().toISOString(), system: systemInfo(), steps: [], llm: [] };
+function step(kind, text, data) {
+  trace.steps.push({ ms: Date.now() - T0, kind, text: String(text).slice(0, 700), ...(data !== undefined ? { data } : {}) });
+  console.log(`[${String((Date.now() - T0) / 1000).padStart(6)}s] ${kind.padEnd(8)} ${String(text).slice(0, 170)}`);
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = path.join(ROOT, "docs", "data");
@@ -60,6 +69,11 @@ const diary = load("diary.json", []);
 const memory = load("memory.json", { long: [] });
 const creations = load("creations.json", []);
 const mind = load("mind.json", { notes: {} }); // notes Zibble writes for himself and can rewrite
+// Everything he has really learned from reading, with sources.
+const knowledge = load("knowledge.json", { facts: [], reads: [] });
+knowledge.facts ??= []; knowledge.reads ??= [];
+state.inventory ??= {};
+state.curiosities ??= [];
 
 // Places and things Zibble has added to Wobbleton himself.
 const world = load("world.json", { places: {}, objects: [] });
@@ -505,7 +519,12 @@ You are at: ${state.location}. ${PLACES[state.location].about}
 Activities here: ${Object.keys(PLACES[state.location].acts).join(", ")}
 You were: ${state.activity.replaceAll("_", " ")}
 Needs (0 = desperate, 100 = fine): ${NEEDS.map((n) => `${n} ${state.needs[n]}`).join(", ")}${lowNeeds.length ? `\nYou REALLY need: ${lowNeeds.join(", ")}` : ""}
-${startedAtCafe ? 'You\'re sitting at a cafe computer RIGHT NOW. To actually look something up, put it in "search" (for example "search": "why do ducks quack"). You\'ll see the results before you finish your plan.' : "No internet here (only when a tick starts at the cafe)."}
+Research is REAL: browse_internet (cafe), study_something and read_book (library) make you actually read a real article and learn from it.
+
+Real facts you've learned from reading (with sources):
+${knowledge.facts.slice(-8).map((f) => `- ${f.fact} (from "${f.title}")`).join("\n") || "- nothing yet. Go read something!"}
+Things you're curious about: ${state.curiosities.join("; ") || "everything"}
+Your stuff: ${Object.entries(state.inventory).filter(([, v]) => typeof v === "number" || Object.keys(v || {}).length).map(([k, v]) => typeof v === "number" ? `${k.replaceAll("_", " ")}: ${v}` : `${k}: ${Object.entries(v).map(([n, c]) => `${c} ${n}`).join(", ")}`).join("; ") || "nothing yet"}
 
 All places:
 ${Object.entries(PLACES).map(([k, p]) => `- ${k}: ${Object.keys(p.acts).join(", ")}`).join("\n")}
@@ -559,7 +578,7 @@ const PLAN_SCHEMA = {
     site_html: { type: "string" },
     reply_to_issue: { type: "integer" },
     reply_text: { type: "string" },
-    search: { type: "string" },
+    research_topic: { type: "string" },
     next_think_in_minutes: { type: "integer" },
     build_name: { type: "string" },
     build_about: { type: "string" },
@@ -594,11 +613,13 @@ Optional, leave out or "" if not used:
 - want_done: write (part of) a want you've now achieved, to tick it off.
 - site_title + site_html: a small HTML website of your own (anywhere: you carry a laptop). Make it fun, with CSS and JavaScript if you like.
 - reply_to_issue + reply_text: answer a visitor at your door
-- search: something to look up on the internet (only works if you're at the cafe right now)
+- research_topic: what to really research if you browse_internet, study_something or read_book (you'll actually read a real article about it and remember what you learn). Leave empty to follow your curiosity.
 - build_name + build_activity (+ build_about, build_need, build_shape, build_color, build_animation): BUILD A NEW PLACE in Wobbleton with something to do there. Use the name of a place you built before to add a new activity to it.
 - decorate_kind (+ decorate_near, decorate_label, decorate_color): put a thing (tree, flower, lamp, rock, statue, sign, fountain, flag, mushroom, snowman) near a place.`;
 
-async function askPlan(messages, schema = PLAN_SCHEMA) {
+async function askPlan(messages, schema = PLAN_SCHEMA, purpose = "plan") {
+  const t = Date.now();
+  step("think", `asking his brain: ${purpose}`);
   const res = await fetch(`${OLLAMA}/api/chat`, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -606,8 +627,22 @@ async function askPlan(messages, schema = PLAN_SCHEMA) {
     signal: AbortSignal.timeout(20 * 60 * 1000),
   });
   if (!res.ok) throw new Error(`brain server said ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const content = (await res.json()).message?.content || "";
-  try { return JSON.parse(content); } catch { throw new Error(`brain wrote something that isn't a plan: ${content.slice(0, 120)}`); }
+  const body = await res.json();
+  const content = body.message?.content || "";
+  // real performance numbers from the brain server (durations are in nanoseconds)
+  const evalS = (body.eval_duration || 0) / 1e9, promptS = (body.prompt_eval_duration || 0) / 1e9;
+  const stat = {
+    purpose, ms: Date.now() - t,
+    tokensIn: body.prompt_eval_count || 0, tokensOut: body.eval_count || 0,
+    readTokPerSec: promptS ? +((body.prompt_eval_count || 0) / promptS).toFixed(1) : null,
+    writeTokPerSec: evalS ? +((body.eval_count || 0) / evalS).toFixed(1) : null,
+    loadMs: Math.round((body.load_duration || 0) / 1e6),
+    promptChars: messages.reduce((s, m) => s + String(m.content || "").length, 0),
+    response: content.slice(0, 4000),
+  };
+  trace.llm.push(stat);
+  step("thought", `${purpose}: ${stat.tokensIn} tokens read, ${stat.tokensOut} written in ${(stat.ms / 1000).toFixed(1)}s (${stat.writeTokPerSec ?? "?"} tok/s)`);
+  try { return JSON.parse(content); } catch { throw new Error(`brain wrote something that isn't valid: ${content.slice(0, 120)}`); }
 }
 
 const filled = (v) => v !== undefined && v !== null && String(v).trim() !== "";
@@ -616,7 +651,7 @@ async function use(name, args) {
   if (!t) return;
   let out;
   try { out = await t.run(args); } catch (e) { out = `failed: ${e.message}`; }
-  console.log(`  ${name}(${JSON.stringify(args).slice(0, 100)}) -> ${String(out).slice(0, 100)}`);
+  step("action", `${name}: ${String(out).slice(0, 300)}`, { args: JSON.stringify(args).slice(0, 600) });
   return out;
 }
 
@@ -625,15 +660,11 @@ async function runMind() {
     { role: "system", content: `${systemPrompt()}\n\n${FORM_HELP}` },
     { role: "user", content: situation },
   ];
-  let plan = await askPlan(messages);
-
-  // At the café he can look something up, then make his plan again with what he found.
-  if (startedAtCafe && filled(plan.search)) {
-    const found = await use("search_web", { query: plan.search });
-    messages.push({ role: "assistant", content: JSON.stringify(plan) });
-    messages.push({ role: "user", content: `You searched the internet for "${plan.search}" and found:\n${found}\n\nNow write your final plan for this tick (you might want to write a diary entry or remember something you learned).` });
-    plan = await askPlan(messages);
-  }
+  trace.seen = situation; // exactly what he was shown
+  trace.systemPromptChars = messages[0].content.length;
+  const plan = await askPlan(messages, PLAN_SCHEMA, "plan the next while");
+  trace.plan = plan;
+  step("plan", `decided: ${plan.activity}${plan.then_activities?.length ? " then " + plan.then_activities.join(", ") : ""}. "${plan.thought}"`);
 
   await use("think", { thought: plan.thought, mood: plan.mood, feeling: plan.feeling });
   const place = ACTIVITY_PLACE[plan.activity];
@@ -708,11 +739,176 @@ if (OFFLINE || !MODEL) {
   try {
     await runMind();
   } catch (e) {
-    console.warn(`The mind couldn't think this tick (${e.message}). Falling back to autopilot.`);
+    step("error", `the mind couldn't think (${e.message}); falling back to autopilot`);
     brain = "autopilot";
   }
-  if (!chosen) { autopilot(); brain += " + autopilot"; }
+  if (!chosen) { autopilot(); if (brain === "mind") brain = "mind + autopilot"; }
 }
+
+// ---------------------------------------------------------------- doing it FOR REAL
+// Every activity he chose runs real code and leaves proof. "real" = touched the
+// real internet or real files; "world" = changed real state inside Wobbleton.
+const thinking = brain === "mind";
+let brainBudget = 3; // extra brain calls allowed for activities this tick (reading, drawing, building)
+const proofs = [];
+const inv = state.inventory;
+const bump = (bag, item, n = 1) => { inv[bag] ??= {}; inv[bag][item] = (inv[bag][item] || 0) + n; };
+const count = (key, n = 1) => { inv[key] = (inv[key] || 0) + n; return inv[key]; };
+const FALLBACK_TOPICS = ["octopus", "volcano", "Saturn", "noodle", "duck", "bioluminescence", "pyramids", "sloth", "aurora", "honey bee", "black hole", "origami", "tardigrade", "jazz", "kiwi (bird)", "slime mold"];
+
+async function learnFrom(article, via) {
+  knowledge.reads.unshift({ title: article.title, url: article.url, via, at: now.toISOString() });
+  knowledge.reads.splice(100);
+  let facts = [], wonder = "";
+  if (thinking && brainBudget > 0) {
+    brainBudget--;
+    const r = await askPlan([
+      { role: "system", content: `You are ${self.name}, ${self.species}. You just read a real article. Only state facts that are actually in the text.` },
+      { role: "user", content: `Article: "${article.title}"\n\n${article.extract}\n\nWrite up to 3 short true facts you learned from it (in your own goofy voice, but accurate), one thing it makes you wonder about next, and your reaction.` },
+    ], { type: "object", properties: { facts: { type: "array", items: { type: "string" }, maxItems: 3 }, wonder: { type: "string" }, reaction: { type: "string" } }, required: ["facts", "wonder", "reaction"] }, `learn from "${article.title}"`);
+    facts = (r.facts || []).map(String).filter(Boolean).slice(0, 3);
+    wonder = String(r.wonder || "").slice(0, 120);
+    if (r.reaction) state.thought = String(r.reaction).slice(0, 160);
+  } else {
+    facts = [article.extract.split(/(?<=\.)\s/)[0].slice(0, 240)]; // no brain: keep the first sentence
+  }
+  for (const f of facts) knowledge.facts.push({ fact: f.slice(0, 300), title: article.title, url: article.url, at: now.toISOString() });
+  knowledge.facts.splice(0, Math.max(0, knowledge.facts.length - 300));
+  if (wonder && !state.curiosities.includes(wonder)) { state.curiosities.push(wonder); state.curiosities.splice(0, Math.max(0, state.curiosities.length - 8)); }
+  count("articles_read");
+  return `read "${article.title}" (${article.url}) and learned: ${facts[0] || "(nothing stuck)"}`;
+}
+
+function topicToResearch() {
+  if (filled(lastPlan?.research_topic)) return String(lastPlan.research_topic);
+  if (state.curiosities.length) return state.curiosities.shift();
+  if (state.wants.length) return pick(state.wants).text;
+  return pick(FALLBACK_TOPICS);
+}
+
+// a simple procedural doodle, for when there's no brain to draw with
+function proceduralDoodle() {
+  const col = () => pick(["#ff7eb6", "#ffd166", "#5ee7df", "#7b4bd1", "#3aa35a", "#e63946", "#ff9f43"]);
+  let shapes = "";
+  for (let i = 0; i < 9; i++) {
+    const x = Math.round(Math.random() * 200), y = Math.round(Math.random() * 200), r = Math.round(10 + Math.random() * 40);
+    shapes += Math.random() < 0.5 ? `<circle cx="${x}" cy="${y}" r="${r}" fill="${col()}" opacity="0.8"/>` : `<rect x="${x - r}" y="${y - r / 2}" width="${r * 2}" height="${r}" rx="8" fill="${col()}" opacity="0.8"/>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fffaf0"/>${shapes}</svg>`;
+}
+
+async function doReal(activity, place) {
+  const lvl = skillLevel(state.practice[activity]);
+  const ctx = `What you want: ${state.wants.map((w) => w.text).join("; ") || "nothing yet"}. Recently learned: ${knowledge.facts.slice(-3).map((f) => f.fact).join(" / ") || "nothing yet"}.`;
+  switch (activity) {
+    case "browse_internet":
+    case "study_something": {
+      const topic = topicToResearch();
+      step("internet", `researching "${topic}" on Wikipedia`);
+      const r = await research(topic);
+      if (!r.title) return { kind: "real", text: `searched the internet for "${topic}" but found nothing (tried: ${r.tried.join(", ")})` };
+      return { kind: "real", text: await learnFrom(r, activity) };
+    }
+    case "read_book": {
+      const topicGiven = filled(lastPlan?.research_topic);
+      step("internet", topicGiven ? `looking for a book about "${lastPlan.research_topic}"` : "pulling a random book off the shelf (random Wikipedia article)");
+      const a = topicGiven ? await research(lastPlan.research_topic) : await randomArticle();
+      if (!a?.title) return { kind: "real", text: "couldn't find a book (the library website didn't answer)" };
+      return { kind: "real", text: await learnFrom(a, activity) };
+    }
+    case "paint":
+    case "doodle": {
+      if (tickLog.some((t) => t.did.startsWith("drew"))) return { kind: "real", text: `painted "${creations.find((c) => c.type === "image")?.title}"` };
+      let title = "Doodle", svg = null;
+      if (thinking && brainBudget > 0) {
+        brainBudget--;
+        const r = await askPlan([
+          { role: "system", content: `You are ${self.name}, a goofy artist noodle. You draw with SVG code.` },
+          { role: "user", content: `${ctx}\nDraw a picture of something you care about right now. Reply with a title and a complete <svg viewBox="0 0 200 200"> with at least 8 shapes (circles, rects, paths, text) and bright colours. No scripts.` },
+        ], { type: "object", properties: { title: { type: "string" }, svg: { type: "string" } }, required: ["title", "svg"] }, "draw a picture");
+        title = r.title || title; svg = r.svg;
+      }
+      if (!svg) svg = proceduralDoodle();
+      const out = await use("make_image", { title, svg, near: place === "studio" ? "gallery" : place });
+      return { kind: "real", text: String(out).startsWith("Saved") ? `painted "${title}" (saved to creations/, on an easel in town)` : `tried to paint but: ${out}` };
+    }
+    case "build_website": {
+      if (tickLog.some((t) => t.did.startsWith("built a website"))) return { kind: "real", text: `built the website "${creations.find((c) => c.type === "site")?.title}"` };
+      if (!(thinking && brainBudget > 0)) return { kind: "real", text: "sat at the keyboard but had no brain power left to code" };
+      brainBudget--;
+      const r = await askPlan([
+        { role: "system", content: `You are ${self.name}, a goofy noodle who makes websites. You write complete, working, self-contained HTML pages with inline CSS and JavaScript (no external files or links).` },
+        { role: "user", content: `${ctx}\nMake a small fun website about something you love, learned or want. Make it look good, with colours and at least one interactive thing (a button that does something).` },
+      ], { type: "object", properties: { title: { type: "string" }, description: { type: "string" }, html: { type: "string" } }, required: ["title", "description", "html"] }, "build a website");
+      const out = await use("make_site", { title: r.title || "my website", description: r.description || "", html: r.html || "" });
+      return { kind: "real", text: String(out).startsWith("Live") ? `built a website "${r.title}" (${String(out).replace("Live at ", "")})` : `tried to build a website but: ${out}` };
+    }
+    case "tidy_up": {
+      const before = memory.long.length, seen = new Set();
+      memory.long = memory.long.filter((m) => { const k = m.text.toLowerCase().trim(); if (seen.has(k)) return false; seen.add(k); return true; });
+      while (memory.long.length > 25) memory.long.splice(memory.long.reduce((w, m, i, a) => (m.importance < a[w].importance ? i : w), 0), 1);
+      return { kind: "real", text: `tidied his memory: ${before} memories -> ${memory.long.length}` };
+    }
+    case "rearrange_gallery": {
+      const imgs = creations.filter((c) => c.type === "image");
+      if (imgs.length < 2) return { kind: "real", text: "rearranged his gallery (all one picture of it)" };
+      const first = creations.indexOf(imgs[0]); const [moved] = creations.splice(first, 1); creations.push(moved);
+      return { kind: "real", text: `rearranged the gallery: moved "${moved.title}" to the back` };
+    }
+    case "admire_my_work": {
+      const n = creations.length;
+      return { kind: "real", text: n ? `admired his ${n} creations; current favourite: "${pick(creations).title}"` : "admired the empty walls. Soon." };
+    }
+    case "stargaze":
+    case "watch_the_sea": {
+      const m = moonPhase(now);
+      state.sky = { moon: m, checked: now.toISOString() };
+      return { kind: "real", text: `looked at the sky: the real moon is ${m.lit}% lit (${m.name}, ${m.age} days old)` };
+    }
+    case "check_the_time": return { kind: "real", text: `checked the clock tower: it's really ${nowClock.text} (${TZ})` };
+    case "ring_the_bell": return { kind: "world", text: `rang the bell (ring #${count("bell_rings")})` };
+    case "go_fishing": { const f = catchFish(); if (!f.startsWith("nothing")) bump("fish", f); return { kind: "world", text: `went fishing and caught: ${f}` }; }
+    case "forage_mushrooms": { const f = forage(); bump("foraged", f); return { kind: "world", text: `foraged a ${f}` }; }
+    case "pick_vegetables": { const v = harvest(); bump("vegetables", v); return { kind: "world", text: `picked a ${v} from the garden` }; }
+    case "water_plants": return { kind: "world", text: `watered the garden (watering #${count("garden_waterings")})` };
+    case "play_video_games": {
+      const s = arcadeScore(lvl), best = inv.arcade_high_score || 0;
+      if (s > best) inv.arcade_high_score = s;
+      return { kind: "world", text: `played Blip Blop and scored ${s}${s > best ? " (NEW HIGH SCORE!)" : ` (high score ${best})`}` };
+    }
+    case "challenge_the_claw_machine": {
+      if (Math.random() < 0.08 + 0.02 * lvl) { const p = weighted([["plush duck", 5], ["rubber snail", 3], ["tiny hat", 2], ["glow stick", 4]]); bump("prizes", p); return { kind: "world", text: `beat the claw machine and won a ${p}!` }; }
+      return { kind: "world", text: `lost to the claw machine (attempt #${count("claw_attempts")})` };
+    }
+    case "yell_into_the_void": {
+      const y = String(state.thought || "HELLO VOID").slice(0, 120);
+      state.voidLog = [{ at: now.toISOString(), text: y }, ...(state.voidLog || [])].slice(0, 30);
+      return { kind: "world", text: `yelled "${y}" into the void` };
+    }
+    case "skip_stones": { const n = 1 + Math.floor(Math.random() * (4 + lvl)); if (n > (inv.best_stone_skips || 0)) inv.best_stone_skips = n; return { kind: "world", text: `skipped a stone ${n} times` }; }
+    case "ride_ferris_wheel": return { kind: "world", text: `rode the ferris wheel (ride #${count("ferris_rides")})` };
+    case "eat_snack": case "eat_weird_snack": case "eat_cotton_candy": case "drink_fizzy_soda": {
+      const food = activity === "eat_weird_snack" ? pick(["pickle donut", "spicy jelly", "cheese cloud", "seaweed lolly"]) : activity === "eat_cotton_candy" ? "cotton candy" : activity === "drink_fizzy_soda" ? "fizzy soda" : pick(["Wobbly Donut", "noodle chips", "jam toast"]);
+      bump("eaten", food); return { kind: "world", text: `had a ${food}` };
+    }
+    case "sleep": case "nap": return { kind: "world", text: `${activity === "sleep" ? "slept" : "napped"} (energy refills; he reflects on his day at night)` };
+    default: {
+      const own = world.places[place];
+      return { kind: "world", text: own ? `did "${activity.replaceAll("_", " ")}" at ${own.name}, a place he built himself` : `${activity.replaceAll("_", " ")} at ${place}` };
+    }
+  }
+}
+
+for (const a of [chosen.activity, ...thenActs]) {
+  const where = ACTIVITY_PLACE[a] || state.location;
+  try {
+    const p = await doReal(a, where);
+    if (p) { proofs.push({ activity: a, place: where, ...p }); step(p.kind === "real" ? "REAL" : "world", `${a}: ${p.text}`); tickLog.push({ did: p.text }); }
+  } catch (e) {
+    step("error", `${a} failed: ${e.message}`);
+  }
+}
+trace.proofs = proofs;
 
 // ---------------------------------------------------------------- apply what happened
 const acts = PLACES[state.location].acts;
@@ -768,7 +964,7 @@ if (brain === "mind" && state.lastReflectDay !== today && (h >= 21 || h < 4 || g
     const r = await askPlan([
       { role: "system", content: `You are ${self.name}, ${self.species}. ${self.core}\nIt's the end of your day. You're lying in bed, thinking back. This is how you get better at living.` },
       { role: "user", content: `Your decisions since your last reflection:\n${list}\n\nYour current lessons:\n${mind.notes.lessons || "(none)"}\nYour current goals:\n${mind.notes.goals || "(none)"}\nWhat you want: ${state.wants.map((w) => w.text).join("; ") || "nothing yet"}\n\nReflect honestly:\n- lessons: rewrite your lessons file (max 8 short bullet points) with what works and what doesn't, keeping old lessons that are still true.\n- goals: 2-4 goals for tomorrow.\n- best: the numbers of up to 3 decisions above that were your best (they become examples you learn from).\n- best_note: why those were good.\n- diary: a short end-of-day diary entry.\n- new_want: optionally, something new you want.` },
-    ], REFLECT_SCHEMA);
+    ], REFLECT_SCHEMA, "nightly reflection");
     if (filled(r.lessons)) mind.notes.lessons = String(r.lessons).slice(0, 1500);
     if (filled(r.goals)) mind.notes.goals = String(r.goals).slice(0, 800);
     mind.examples ??= [];
@@ -785,9 +981,9 @@ if (brain === "mind" && state.lastReflectDay !== today && (h >= 21 || h < 4 || g
     state.lastReflectDay = today;
     state.lastReflectAt = now.toISOString();
     state.reflections = (state.reflections || 0) + 1;
-    console.log(`Reflected on ${fresh.length} decisions; kept ${(r.best || []).length} as examples.`);
+    step("reflect", `reflected on ${fresh.length} decisions, rewrote lessons + goals, kept ${(r.best || []).length} as training examples`, { lessons: mind.notes.lessons, goals: mind.notes.goals });
   } catch (e) {
-    console.warn(`Couldn't reflect tonight: ${e.message}`);
+    step("error", `couldn't reflect tonight: ${e.message}`);
   }
 }
 
@@ -806,6 +1002,36 @@ Object.assign(state, {
 });
 delete state.brain; // what he thinks with stays private
 
+// ---------------------------------------------------------------- telemetry for the debug console
+if (thinking) {
+  try {
+    const ps = await (await fetch(`${OLLAMA}/api/ps`, { signal: AbortSignal.timeout(3000) })).json();
+    const m = ps.models?.[0]; // (the model's name is deliberately not recorded)
+    if (m) { trace.system.brainRamGB = +(m.size / 1e9).toFixed(1); trace.system.brainOnGpuGB = +((m.size_vram || 0) / 1e9).toFixed(1); }
+  } catch {}
+}
+const endSys = systemInfo();
+Object.assign(trace.system, { loadEnd: endSys.load, ramFreeGBEnd: endSys.ramFreeGB, cpuSecondsUsedByBody: +((process.cpuUsage().user + process.cpuUsage().system) / 1e6).toFixed(2) });
+trace.totalMs = Date.now() - T0;
+trace.brain = brain;
+trace.result = { activity: chosen.activity, place: state.location, then: thenActs, thought: state.thought, feeling: state.feeling, nextThinkMin };
+const tokIn = trace.llm.reduce((s, l) => s + l.tokensIn, 0), tokOut = trace.llm.reduce((s, l) => s + l.tokensOut, 0);
+const rates = trace.llm.map((l) => l.writeTokPerSec).filter(Boolean);
+const telemetry = load("telemetry.json", { runs: [] });
+telemetry.runs.push({
+  at: now.toISOString(), ms: trace.totalMs, brain, llmCalls: trace.llm.length, tokensIn: tokIn, tokensOut: tokOut,
+  tokPerSec: rates.length ? +(rates.reduce((a, b) => a + b, 0) / rates.length).toFixed(1) : null,
+  thinkMs: trace.llm.reduce((s, l) => s + l.ms, 0), load1: endSys.load[0], cores: endSys.cores, ramFreeGB: endSys.ramFreeGB,
+  brainRamGB: trace.system.brainRamGB ?? null, activity: chosen.activity, real: proofs.filter((p) => p.kind === "real").length, world: proofs.filter((p) => p.kind === "world").length,
+});
+telemetry.runs.splice(0, Math.max(0, telemetry.runs.length - 200));
+step("done", `thought finished in ${(trace.totalMs / 1000).toFixed(1)}s`);
+save("telemetry.json", telemetry);
+save("trace.json", trace);
+const traceHistory = load("traces.json", []);
+traceHistory.unshift(trace); traceHistory.splice(6);
+save("traces.json", traceHistory);
+save("knowledge.json", knowledge);
 save("state.json", state);
 save("self.json", self);
 save("diary.json", diary);

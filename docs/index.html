@@ -55,6 +55,45 @@ body.ghosting #ghostHud{display:block}
 body.ghosting.touch #walkBtn{display:block}
 body.ghosting canvas{cursor:crosshair}
 .ask textarea{width:100%;min-height:70px;font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px}
+#dbg{display:none;position:fixed;left:14px;top:14px;bottom:14px;width:min(640px,calc(100vw - 28px));background:rgba(8,10,18,.93);color:#cfe9d6;border:1px solid #2c3b33;border-radius:12px;font:12.5px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace;z-index:20;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+body.debugging #dbg{display:flex}
+body.debugging #title,body.debugging #controls{visibility:hidden}
+body.debugging #dbgBtn{visibility:visible}
+.dbgHead{padding:10px 12px;border-bottom:1px solid #2c3b33;display:flex;gap:8px;align-items:center;color:#7dff9b}
+.dbgHead button{margin-left:auto;background:#1b2420;color:#cfe9d6;border-color:#2c3b33;padding:2px 9px}
+#dbgTabs{display:flex;gap:4px;padding:8px 10px;flex-wrap:wrap;border-bottom:1px solid #2c3b33}
+#dbgTabs button{background:#131a17;color:#9fc7ab;border:1px solid #2c3b33;border-radius:6px;padding:3px 9px;font:inherit}
+#dbgTabs button.on{background:#7dff9b;color:#0a120d}
+#dbgBody{overflow:auto;padding:10px 14px;flex:1}
+#dbg h3{color:#7dff9b;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:14px 0 6px}
+#dbg a{color:#8fd0ff}
+#dbg pre{white-space:pre-wrap;background:#0f1512;border:1px solid #23302a;border-radius:6px;padding:8px;max-height:320px;overflow:auto}
+#dbg .dim{color:#6f8f7b}
+#dbg .warn{color:#ffd166}
+#dbg table{border-collapse:collapse;width:100%}
+#dbg .kv td{padding:2px 6px;border-bottom:1px solid #1b2420;vertical-align:top}
+#dbg .kv td:first-child{color:#6f8f7b;width:38%}
+#dbg .grid th,#dbg .grid td{padding:3px 5px;border-bottom:1px solid #1b2420;text-align:left;font-size:11.5px}
+#dbg .grid th{color:#6f8f7b}
+.mbar{display:inline-block;width:90px;height:7px;background:#1b2420;border-radius:4px;vertical-align:middle;margin-left:6px;overflow:hidden}
+.mbar span{display:block;height:100%}
+#dbg .big{font-size:16px;font-weight:700}
+#dbg .think{color:#ff7eb6}
+#dbg .idle{color:#8fd0ff}
+#dbg .blink{animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.1}}
+#dbg .steps{margin:6px 0;display:flex;flex-wrap:wrap;gap:4px}
+#dbg .st{padding:1px 7px;border-radius:5px;border:1px solid #2c3b33}
+#dbg .st.ok{background:#173a22;color:#7dff9b}#dbg .st.now{background:#3a1733;color:#ff7eb6}#dbg .st.wait{color:#6f8f7b}#dbg .st.skip{color:#6f8f7b;text-decoration:line-through}#dbg .st.bad{background:#3a1717;color:#ff6b6b}
+#dbg .step{padding:2px 0;border-bottom:1px dotted #1b2420}
+#dbg .step .ms{color:#6f8f7b;display:inline-block;width:72px}
+#dbg .step .kind{display:inline-block;width:64px;color:#ffd166}
+#dbg .k-REAL .kind{color:#7dff9b;font-weight:700}#dbg .k-error .kind{color:#ff6b6b}#dbg .k-internet .kind{color:#8fd0ff}
+#dbg .badge{font-size:10.5px;padding:0 6px;border-radius:4px}
+#dbg .badge.real{background:#7dff9b;color:#0a120d}#dbg .badge.world{background:#3d4a7a;color:#fff}
+#dbg .proof,#dbg .fact{padding:3px 0}
+#dbg .chart{width:100%;height:120px;background:#0f1512;border-radius:6px}
+#dbg details{margin:6px 0}#dbg summary{cursor:pointer;color:#9fc7ab}
 @media (max-width:820px){#panel{top:auto;left:10px;right:10px;width:auto;max-height:46vh}#title h1{font-size:20px}#controls{bottom:auto;top:70px}}
 </style>
 <script type="importmap">
@@ -75,7 +114,13 @@ body.ghosting canvas{cursor:crosshair}
   <button id="ghostBtn">👻 Walk around as a ghost</button>
   <button id="follow">Follow Zibble</button>
   <button id="overview">Whole town</button>
+  <button id="dbgBtn" title="Debug console (shortcut: ` key)">🛠 Debug console</button>
 </div>
+<section id="dbg">
+  <div class="dbgHead"><b>🛠 ZIBBLE DEBUG CONSOLE</b><span class="dim"> everything, for real</span><button id="dbgClose">✕</button></div>
+  <div id="dbgTabs"></div>
+  <div id="dbgBody"></div>
+</section>
 <div id="ghostHud">
   <b>👻 You're an invisible ghost.</b> Zibble can't see you, but he can feel you.<br>
   <span class="keys">WASD / arrows</span> move · <span class="keys">mouse</span> look (click to grab it, Esc to let go) · <span class="keys">Shift</span> float faster · <span class="keys">E</span> or click him to boop
@@ -109,5 +154,6 @@ body.ghosting canvas{cursor:crosshair}
   </div>
 </aside>
 <script type="module" src="world.js"></script>
+<script type="module" src="console.js"></script>
 </body>
 </html>

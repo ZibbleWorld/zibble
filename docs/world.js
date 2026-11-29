@@ -1324,7 +1324,7 @@ function frame() {
 }
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
-window.wobbleton = { camera, controls, Z, z, setActivity, setBubble, ghost, setGhost }; // handy in the browser console
+window.wobbleton = { camera, controls, renderer, scene, Z, z, setActivity, setBubble, ghost, setGhost }; // handy in the browser console
 
 applyTime();
 refresh();
