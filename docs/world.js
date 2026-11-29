@@ -1271,12 +1271,14 @@ function renderPanel() {
     $('#feel').textContent = s.feeling?.words ? s.feeling.words[0].toUpperCase() + s.feeling.words.slice(1) : '…';
     $('#doing').textContent = `${String(z.activity).replaceAll('_', ' ')} at ${String(z.place).replaceAll('_', ' ')}`;
     $('#thought').textContent = `“${s.thought || '…'}”`;
+    const mono = s.monologue?.[0];
+    $('#mono').innerHTML = mono ? `<b>Inner monologue:</b> ${esc(mono.text)}${mono.focus ? `<br><b>Thinking about next:</b> ${esc(mono.focus)}` : ''}` : '';
     $('#wants').innerHTML = s.wants?.length ? `<b>Wants:</b> ${s.wants.map((w) => `<span class="tag">${esc(w.text)}</span>`).join(' ')}` : '';
     const upcoming = (s.schedule || []).filter((x) => new Date(x.at).getTime() > Date.now());
     if (upcoming.length) $('#doing').textContent += ` · then ${upcoming.map((x) => String(x.activity).replaceAll('_', ' ')).join(', then ')}`;
     const nextAt = s.nextThinkAt ? new Date(s.nextThinkAt).getTime() : s.lastTick && s.intervalMin ? new Date(s.lastTick).getTime() + s.intervalMin * 60000 : null;
     const left = nextAt ? Math.round((nextAt - Date.now()) / 60000) : null;
-    const nextTxt = left === null ? '' : left <= 0 ? ' · about to wake up and think' : left < 90 ? ` · he wants to think again in ~${left} min` : ` · he wants to think again in ~${Math.round(left / 60)} h`;
+    const nextTxt = s.onBreak && left > 0 ? ` · taking a ${left}-min break from thinking (his choice)` : ' · 💭 thinking continuously';
     $('#meta').textContent = `Last thought ${ago(s.lastTick)}${nextTxt}${DEMO ? ' · DEMO MODE' : ''}`;
     $('#coins').textContent = `🪙 ${s.coins ?? 0} coins${s.faints ? ` · fainted ${s.faints}×` : ''}${s.danger?.length ? ` · ⚠️ ${s.danger.join(', ')}!` : ''}`;
     for (const [k] of NEED_INFO) { const v = Math.round((k === 'health' ? s.health ?? 100 : s.needs?.[k]) ?? 0); $(`#b-${k}`).style.width = v + '%'; $(`#n-${k}`).textContent = v; }

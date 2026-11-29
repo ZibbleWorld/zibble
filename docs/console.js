@@ -92,7 +92,7 @@ function liveTab() {
     const next = s?.nextThinkAt ? new Date(s.nextThinkAt) : null;
     status = `<div class="big think">🟢 AWAKE ON GITHUB <span class="blink">●</span></div>
       <div>this session has been running ${fmtMs(Date.now() - new Date(started))}${cur ? ` · step: <b>${esc(cur.name)}</b>` : ''}</div>
-      <div>last thought ${ago(s?.lastTick)}${next ? ` · ${next > Date.now() ? `he'll think again in ${Math.max(1, Math.round((next - Date.now()) / 60000))} min (his choice)` : 'thinking about now'}` : ''}</div>
+      <div>last thought finished ${ago(s?.lastTick)} · ${s?.onBreak && next > Date.now() ? `on a ${Math.max(1, Math.round((next - Date.now()) / 60000))}-min break (his choice)` : 'thinking continuously'}</div>
       ${gh.steps ? `<div class="steps">${gh.steps.filter((x) => !/^(Set up job|Complete job|Post )/.test(x.name)).map((x) => `<span class="st ${x.status === 'completed' ? (x.conclusion === 'success' ? 'ok' : x.conclusion === 'skipped' ? 'skip' : 'bad') : x.status === 'in_progress' ? 'now' : 'wait'}">${esc(x.name)}</span>`).join('')}</div>` : ''}
       <div class="dim">He stays awake in sessions of ~5½ hours that hand over to the next. His saves reach this page every few minutes.</div>`;
   } else {
@@ -107,6 +107,7 @@ function liveTab() {
     <h3>Right now in Wobbleton</h3>
     ${kv([
       ['thought', `“${esc(s?.thought)}”`],
+      ['inner monologue', (s?.monologue || []).slice(0, 4).map((m, i) => `${i ? '<span class="dim">' : ''}${esc(m.text)}${m.focus ? ` <i>→ next: ${esc(m.focus)}</i>` : ''}${i ? '</span>' : ''}`).join('<br><br>') || 'none yet'],
       ['feeling', `${esc(s?.feeling?.words)} (mood ${s?.feeling?.mood ?? '?'})`],
       ['plan', (s?.schedule || []).map((x) => `${new Date(x.at) <= Date.now() ? '▶' : '·'} ${esc(x.activity)} @ ${esc(x.place)} (${new Date(x.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`).join('<br>') || esc(s?.activity)],
       ['health', `${s?.health ?? '?'} ${bar(s?.health ?? 0, 100, (s?.health ?? 0) < 40 ? '#ff6b6b' : '#ff7eb6')}${s?.danger?.length ? ` <span class="warn">DANGER: ${esc(s.danger.join(', '))}</span>` : ''}`],

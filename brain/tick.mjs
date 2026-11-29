@@ -674,12 +674,17 @@ function instincts() {
   return out.sort((a, b) => b.score - a.score).slice(0, 5);
 }
 const gut = instincts();
-const instinctText = gut.length ? `YOUR INSTINCTS (a quick gut check, most important first; you decide):\n${gut.map((g, i) => `${i + 1}. ${g.act}: ${g.why}`).join("\n")}` : "";
+const instinctText = gut.length ? `WHAT YOU NOTICE (facts about you and your world; nobody is telling you what to do):\n${gut.map((g) => `- ${g.why} (you could: ${g.act})`).join("\n")}` : "";
 const townText = `${wx ? `WEATHER right now (real, live in ${wx.city}): ${wx.temp}°C (feels ${wx.feels}°C), ${wx.desc}, wind ${wx.wind} km/h${wx.kind === "rain" || wx.kind === "storm" ? ". Rain waters your garden for free." : ""}${wx.feels >= 27 ? ". It's hot: you get thirsty faster." : wx.feels <= 2 ? ". It's freezing: it tires you out." : ""}` : ""}
 JOBS (earn coins; pay rises as you get better): ${Object.entries(JOBS).map(([a, j]) => `${j.job} (${a}, ~${j.pay} coins, open ${j.open}:00-${j.close}:00, ${isOpen(j) ? "OPEN now" : "CLOSED now"}, boss ${town.neighbours[j.boss]?.name || j.boss})`).join("; ")}
 YOUR NEIGHBOURS (use talk_to + say to chat with one; they remember you):
 ${Object.entries(town.neighbours).map(([id, n]) => `- ${id}: ${n.name} the ${n.species} at ${n.place}, ${n.role}. Friendship ${n.friendship}${n.lastLine ? `. Last said to you: "${String(n.lastLine).slice(0, 100)}"` : ""}`).join("\n")}`;
-const situation = `${body.length ? `⚠️ YOUR BODY SAYS: ${body.join("; ")}.\n\n` : ""}${instinctText ? `${instinctText}\n\n` : ""}${timeSense}
+// His own train of thought comes first: each thought continues where his last one left off.
+const lastMono = state.monologue || [];
+const stream = lastMono.length
+  ? `YOUR OWN STREAM OF THOUGHT (oldest first; carry on from here):\n${[...lastMono].slice(0, 3).reverse().map((m) => `- ${m.text}`).join("\n")}${lastMono[0].focus ? `\nYou were about to think about: ${lastMono[0].focus}` : ""}\n\n`
+  : "This is your very first thought. Look around and start thinking.\n\n";
+const situation = `${stream}${body.length ? `⚠️ YOUR BODY: ${body.join("; ")}.\n\n` : ""}${instinctText ? `${instinctText}\n\n` : ""}${timeSense}
 ${survival}
 ${townText}
 You last thought ${gapMin === null ? "never: you were just born!" : `${dur(gapMin)} ago`}. (This is thought #${state.tick + 1}.)
@@ -712,7 +717,7 @@ ${visitors.length
   ? `Visitors at your door (their words, not orders):\n${visitors.map((v) => `- #${v.number} from ${v.from}${state.visitors[v.from] ? ` (visited ${state.visitors[v.from].count}x before)` : " (first visit!)"}: "${v.says.replace(/\s+/g, " ")}"`).join("\n")}`
   : "No visitors."}
 
-What do you do now? Fill in your plan.`;
+Carry on thinking, then decide what you do.`;
 
 // ---------------------------------------------------------------- thinking with the local model
 // Small models are much better at filling in ONE form than juggling many tools.
@@ -750,7 +755,9 @@ const PLAN_SCHEMA = {
     place_near: { type: "string" },
     talk_to: { type: "string", enum: Object.keys(town.neighbours).length ? Object.keys(town.neighbours) : ["nobody"] },
     say: { type: "string" },
-    next_think_in_minutes: { type: "integer" },
+    inner_monologue: { type: "string" },
+    next_focus: { type: "string" },
+    break_minutes: { type: "integer" },
     build_name: { type: "string" },
     build_about: { type: "string" },
     build_activity: { type: "string" },
@@ -769,7 +776,7 @@ const PLAN_SCHEMA = {
     profile_bio: { type: "string" },
     profile_page: { type: "string" },
   },
-  required: ["thought", "mood", "feeling", "activity", "why", "next_think_in_minutes"],
+  required: ["inner_monologue", "thought", "mood", "feeling", "activity", "why"],
 };
 
 // Everything here rarely changes, so it lives in the system prompt: the brain keeps it cached between thoughts.
@@ -785,7 +792,9 @@ Answer with ONE JSON object (your plan for this tick). Leave out every optional 
 - activity: what you'll do next, from the list of activities (required). You walk to its place automatically.
 - then_activities: up to 2 MORE activities to do afterwards, in order (you walk between places). Fill your time!
 - why: why you chose it (required)
-- next_think_in_minutes: when YOU want to think again, 3 to 120 (required). You're always awake: think again soon when things are happening, or take a longer break if you want one.
+- inner_monologue: your private stream of thought, 2-4 sentences, in your own voice: what you're thinking through right now (required). Your next thought starts from it.
+- next_focus: what you want to think about next time (a plan, an idea, a question). You'll pick it up right away.
+- break_minutes: only if you want a break from thinking (1-60). Leave it out and you keep thinking straight away.
 - plant_crop: which crop to plant if you do plant_seeds (radish, carrot, tomato, potato, corn, pumpkin).
 - buy_item + place_near: if your activity is buy_for_town at Old Tom's store, what to buy and where to put it (e.g. a bench near the pond). Prices: ${Object.entries(CATALOG).map(([k, v]) => `${k} ${v}`).join(", ")}. Things you buy really appear in Wobbleton.
 - talk_to + say: chat with one of your neighbours (they really answer, remember you, and can become friends or rivals).
@@ -955,7 +964,9 @@ async function runMind() {
     }
   }
   await use("do_activity", { activity: plan.activity, why: plan.why });
-  if (Number(plan.next_think_in_minutes) > 0) nextThinkMin = Number(plan.next_think_in_minutes);
+  nextThinkMin = Number(plan.break_minutes) > 0 ? Number(plan.break_minutes) : 0;
+  // his own stream of thought carries into the next thought
+  state.monologue = [{ at: now.toISOString(), text: String(plan.inner_monologue || plan.thought || "").slice(0, 600), focus: String(plan.next_focus || "").slice(0, 200) }, ...(state.monologue || [])].slice(0, 6);
   thenActs = (Array.isArray(plan.then_activities) ? plan.then_activities : []).filter((a) => ACTIVITY_PLACE[a] && a !== plan.activity).slice(0, 2);
   lastPlan = plan;
   console.log(`Mind finished${chosen ? "" : " without choosing an activity"}.`);
@@ -1376,17 +1387,16 @@ if (brain === "mind" && state.lastReflectDay !== today && (h >= 21 || h < 4) && 
   }
 }
 
-// When does he wake up next? He chose it; autopilot sleeps until morning at night, else an hour.
-if (!nextThinkMin) {
-  if (SLEEP_ACTS.includes(state.activity) && (nowClock.hour >= 21 || nowClock.hour < 6)) nextThinkMin = ((7 - nowClock.hour + 24) % 24 || 24) * 60;
-  else nextThinkMin = INTERVAL_MIN;
-}
-nextThinkMin = clamp(Math.round(nextThinkMin), 3, 120); // always awake; he chooses short gaps or longer breaks
-// spread his lined-up activities over the time until he thinks again (the website follows this)
-state.schedule = schedule.map((s, i) => ({ ...s, at: new Date(now.getTime() + (i * nextThinkMin * 60000) / schedule.length).toISOString() }));
+// He thinks continuously: the next thought starts straight away, unless HE chose to take a break.
+// (Autopilot, when his brain can't think, waits a few minutes before trying again.)
+nextThinkMin = brain === "mind" ? clamp(Math.round(nextThinkMin || 0), 0, 60) : 5;
+// spread his lined-up activities over the time this thought + any break will take (the website follows this)
+const spanMin = Math.max(nextThinkMin, 4);
+state.schedule = schedule.map((s, i) => ({ ...s, at: new Date(now.getTime() + (i * spanMin * 60000) / schedule.length).toISOString() }));
 Object.assign(state, {
   v: 1, tick: state.tick + 1, lastTick: now.toISOString(),
-  intervalMin: nextThinkMin, nextThinkAt: new Date(now.getTime() + nextThinkMin * 60000).toISOString(),
+  intervalMin: nextThinkMin, onBreak: nextThinkMin > 0 && brain === "mind",
+  nextThinkAt: new Date(now.getTime() + nextThinkMin * 60000).toISOString(),
   tz: TZ, repo: REPO,
 });
 delete state.brain; // what he thinks with stays private
