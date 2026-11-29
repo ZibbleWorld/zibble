@@ -1,24 +1,55 @@
 {
   "v": 1,
-  "tick": 9,
-  "lastTick": "2026-11-29T19:04:36.973Z",
+  "tick": 10,
+  "lastTick": "2026-11-29T19:11:58.713Z",
   "location": "snack_shack",
   "activity": "eat_snack",
-  "thought": "I should get some energy before I fly off to the cafe and learn something new.",
+  "thought": "Today is going to be a snack-filled adventure!",
   "feeling": {
     "mood": 0.8,
-    "words": "energized, excited"
+    "words": "energetic, curious"
   },
   "needs": {
     "energy": 0,
     "hunger": 100,
-    "fun": 49,
+    "fun": 48,
     "social": 79,
     "curiosity": 96,
     "creativity": 98,
-    "thirst": 68
+    "thirst": 67
   },
   "recent": [
+    {
+      "at": "2026-11-29T19:11:58.713Z",
+      "when": "Sunday 19:11",
+      "did": "eat snack at snack_shack",
+      "why": "I need more energy to explore and learn."
+    },
+    {
+      "at": "2026-11-29T19:11:58.713Z",
+      "when": "Sunday 19:11",
+      "did": "got better at eat snack (level 2)"
+    },
+    {
+      "at": "2026-11-29T19:11:58.713Z",
+      "when": "Sunday 19:11",
+      "did": "paid 6 coins for jam toast (18 coins left)"
+    },
+    {
+      "at": "2026-11-29T19:11:58.713Z",
+      "when": "Sunday 19:11",
+      "did": "rewrote his GitHub profile page (https://github.com/ZibbleWorld/ZibbleWorld/blob/main/README.md)"
+    },
+    {
+      "at": "2026-11-29T19:11:58.713Z",
+      "when": "Sunday 19:11",
+      "did": "changed his GitHub bio to \"Exploring, creating, and sharing on ZibbleWorld!\""
+    },
+    {
+      "at": "2026-11-29T19:11:58.713Z",
+      "when": "Sunday 19:11",
+      "did": "created his project ibble-s-noodle-fun: wrote index.html (https://github.com/ZibbleWorld/ibble-s-noodle-fun/blob/main/index.html)"
+    },
     {
       "at": "2026-11-29T19:04:36.973Z",
       "when": "Sunday 19:04",
@@ -161,13 +192,13 @@
     "chat_with_regulars": 1,
     "browse_internet": 4,
     "build_website": 2,
-    "eat_snack": 2
+    "eat_snack": 3
   },
-  "intervalMin": 10,
+  "intervalMin": 30,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-29T19:14:36.973Z",
+  "nextThinkAt": "2026-11-29T19:41:58.713Z",
   "wants": [],
   "planLog": [
     {
@@ -243,28 +274,47 @@
         "paid 6 coins for noodle chips (24 coins left)"
       ],
       "mood": 0.8
+    },
+    {
+      "at": "2026-11-29T19:11:58.713Z",
+      "when": "Sunday 19:11",
+      "situation": "evening at snack_shack, needs energy 0 hunger 100 thirst 67 fun 48 social 79 curiosity 96 creativity 98",
+      "thought": "Today is going to be a snack-filled adventure!",
+      "activity": "eat_snack",
+      "then": [],
+      "why": "I need more energy to explore and learn.",
+      "did": [
+        "created his project ibble-s-noodle-fun: wrote index.html (https://github.com/ZibbleWorld/ibble-s-noodle-fun/blob/main/index.html)",
+        "changed his GitHub bio to \"Exploring, creating, and sharing on ZibbleWorld!\"",
+        "rewrote his GitHub profile page (https://github.com/ZibbleWorld/ZibbleWorld/blob/main/README.md)",
+        "paid 6 coins for jam toast (18 coins left)",
+        "got better at eat snack (level 2)"
+      ],
+      "mood": 0.8
     }
   ],
   "schedule": [
     {
       "activity": "eat_snack",
       "place": "snack_shack",
-      "at": "2026-11-29T19:04:36.973Z"
+      "at": "2026-11-29T19:11:58.713Z"
     }
   ],
   "inventory": {
     "eaten": {
-      "noodle chips": 2
+      "noodle chips": 2,
+      "jam toast": 1
     },
-    "coins_spent": 6
+    "coins_spent": 12
   },
   "curiosities": [],
   "levelUps": [
     "build_website level 1",
-    "eat_snack level 1"
+    "eat_snack level 1",
+    "eat_snack level 2"
   ],
-  "coins": 24,
-  "health": 97,
+  "coins": 18,
+  "health": 96,
   "faints": 0,
   "danger": [
     "exhausted"
@@ -276,17 +326,39 @@
     "blog": "",
     "repos": [
       {
+        "name": "zibble-s-noodle-fun",
+        "description": null,
+        "url": "https://github.com/ZibbleWorld/zibble-s-noodle-fun",
+        "homepage": "https://zibbleworld.github.io/zibble-s-noodle-fun/",
+        "updated": "2026-11-29T19:09:28Z",
+        "stars": 0
+      },
+      {
+        "name": "ZibbleWorld",
+        "description": "Zibble's profile",
+        "url": "https://github.com/ZibbleWorld/ZibbleWorld",
+        "homepage": null,
+        "updated": "2026-11-29T19:09:33Z",
+        "stars": 0
+      },
+      {
         "name": "zibble",
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-29T19:02:42Z",
+        "updated": "2026-11-29T19:09:35Z",
         "stars": 0
       }
     ],
-    "checked": "2026-11-29T19:04:36.973Z"
+    "checked": "2026-11-29T19:11:58.713Z"
   },
   "projects": [
+    {
+      "repo": "ibble-s-noodle-fun",
+      "url": "https://github.com/ZibbleWorld/ibble-s-noodle-fun",
+      "site": "https://zibbleworld.github.io/ibble-s-noodle-fun/",
+      "at": "2026-11-29T19:11:58.713Z"
+    },
     {
       "repo": "zibble-s-noodle-fun",
       "url": "https://github.com/ZibbleWorld/zibble-s-noodle-fun",
