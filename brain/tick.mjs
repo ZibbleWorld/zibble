@@ -625,9 +625,7 @@ const survival = `STAYING ALIVE (this is real: neglect it and you faint):
 Health: ${state.health}/100${state.danger.length ? ` - DANGER, you are ${state.danger.join(" and ")}!` : ""}${fainted ? "\nYOU JUST FAINTED from not looking after yourself. You woke up at home." : ""}
 Coins: ${state.coins}. Prices: ${Object.entries(PRICES).map(([a, p]) => `${a.replaceAll("_", " ")} ${p}`).join(", ")}. Free: drink_water at the pond.
 Food in your bag (cook_and_eat at home to eat it): ${foodInBag().map((f) => `${f.n} ${f.item}`).join(", ") || "NOTHING"}
-Garden: ${world.garden.plots.map(plotText).join("; ")}
-Crops you can plant (plant_seeds at the garden, free seeds): ${Object.entries(CROPS).map(([k, v]) => `${k} (${v.hours}h, fills ${v.food}, sells ${v.sell})`).join(", ")}
-Ways to get food: grow crops, fish at the dock, forage in the forest, or buy with coins. Earn coins by selling food at the market (sell_at_market).`;
+Garden: ${world.garden.plots.map(plotText).join("; ")}`;
 // What his body is screaming about, put first so he can't miss it.
 const body = [
   state.needs.energy < 20 && `you are EXHAUSTED (energy ${state.needs.energy}): nap at home now, or you will faint`,
@@ -696,8 +694,6 @@ ${knowledge.facts.slice(-5).map((f) => `- ${f.fact.slice(0, 160)}`).join("\n") |
 Things you're curious about: ${state.curiosities.slice(-3).join("; ") || "everything"}
 Your stuff: ${Object.entries(state.inventory).filter(([, v]) => typeof v === "number" || Object.keys(v || {}).length).map(([k, v]) => typeof v === "number" ? `${k.replaceAll("_", " ")}: ${v}` : `${k}: ${Object.entries(v).map(([n, c]) => `${c} ${n}`).join(", ")}`).join("; ") || "nothing yet"}
 
-All places:
-${Object.entries(PLACES).map(([k, p]) => `- ${k}: ${Object.keys(p.acts).join(", ")}`).join("\n")}
 
 Recently:
 ${recentLines || "- nothing yet"}
@@ -776,7 +772,13 @@ const PLAN_SCHEMA = {
   required: ["thought", "mood", "feeling", "activity", "why", "next_think_in_minutes"],
 };
 
-const FORM_HELP = `Answer with ONE JSON object (your plan for this tick). Leave out every optional field you are not using - shorter answers make you think faster:
+// Everything here rarely changes, so it lives in the system prompt: the brain keeps it cached between thoughts.
+const FORM_HELP = `WOBBLETON (places and what you can do there):
+${Object.entries(PLACES).map(([k, p]) => `- ${k}: ${Object.keys(p.acts).join(", ")}`).join("\n")}
+Crops (plant_seeds at the garden, free seeds): ${Object.entries(CROPS).map(([k, v]) => `${k} (${v.hours}h, fills ${v.food}, sells ${v.sell})`).join(", ")}
+Ways to get food: grow crops, fish at the dock, forage in the forest, or buy with coins. Earn coins with jobs or by selling food at the market.
+
+Answer with ONE JSON object (your plan for this tick). Leave out every optional field you are not using - shorter answers make you think faster:
 - thought: one short funny sentence that floats above your head (required)
 - mood: number from -1 (awful) to 1 (amazing) (required)
 - feeling: 2-6 words (required)
@@ -815,9 +817,8 @@ async function askPlan(messages, schema = PLAN_SCHEMA, purpose = "plan") {
     method: "POST",
     headers: { "content-type": "application/json" },
     // cap how much he writes per answer so a huge website can't stall him for half an hour
-    // num_thread: use every core GitHub gives him (it only used about half by default)
     // stream: the answer starts arriving right away, so long thoughts can't hit Node's 5-minute "no reply" limit
-    body: JSON.stringify({ model: FAST_MODEL && /^(talk|learn)/.test(purpose) ? FAST_MODEL : MODEL, messages, format: schema, stream: true, options: { num_ctx: 8192, num_thread: trace.system.cores || 4, temperature: 0.8, num_predict: /website/.test(purpose) ? 3000 : /learn/.test(purpose) ? 500 : /reflection/.test(purpose) ? 900 : 2200 } }),
+    body: JSON.stringify({ model: FAST_MODEL && /^(talk|learn)/.test(purpose) ? FAST_MODEL : MODEL, messages, format: schema, stream: true, options: { num_ctx: 8192, temperature: 0.8, num_predict: /website/.test(purpose) ? 3000 : /learn/.test(purpose) ? 500 : /reflection/.test(purpose) ? 900 : 2200 } }),
     signal: AbortSignal.timeout(25 * 60 * 1000),
   });
   if (!res.ok) throw new Error(`brain server said ${res.status}: ${(await res.text()).slice(0, 200)}`);
