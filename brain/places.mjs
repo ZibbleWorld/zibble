@@ -88,6 +88,7 @@ export const PLACES = {
       people_watch: { social: 15, curiosity: 10 },
       juggle: { fun: 20, creativity: 5 },
       use_vending_machine: { hunger: 25, thirst: 25, energy: 6 },
+      build_something_new: { creativity: 30, fun: 10, energy: -10 }, // he designs and builds a new place/decorations for Wobbleton
     },
   },
   snack_shack: {

@@ -29,7 +29,8 @@ function step(kind, text, data) {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = path.join(ROOT, "docs", "data");
 const CREATIONS = path.join(ROOT, "docs", "creations");
-const MODEL = process.env.ZIBBLE_MODEL || ""; // kept secret (a repository secret on GitHub)
+const MODEL = process.env.ZIBBLE_MODEL || ""; // his big, wise brain (kept secret: a repository secret on GitHub)
+const FAST_MODEL = process.env.ZIBBLE_FAST_MODEL || ""; // optional quick brain for chats and reading (also a secret)
 const OLLAMA = process.env.OLLAMA_HOST || "http://127.0.0.1:11434";
 const TZ = process.env.ZIBBLE_TZ || "UTC";
 const INTERVAL_MIN = Number(process.env.ZIBBLE_INTERVAL_MIN || 20);
@@ -473,7 +474,7 @@ tools.push(
       if (Object.keys(own.acts).length >= 4) return `${id} is full of things to do already.`;
       own.acts[act] = eff; own.anims[act] = anim;
       PLACES[id].acts[act] = eff;
-      tickLog.push({ did: `added "${act}" to ${own.name}` });
+      tickLog.push({ did: `added "${act}" to ${own.name}` }); state.lastBuildAt = now.toISOString();
       return `You can now ${act.replaceAll("_", " ")} at ${own.name}.`;
     }
     if (Object.keys(world.places).length >= 20) return "Wobbleton is full! (20 places you built). Add activities to your places instead.";
@@ -485,7 +486,7 @@ tools.push(
       acts: { [act]: eff }, anims: { [act]: anim }, builtAt: now.toISOString(),
     };
     PLACES[id] = { about: world.places[id].about, acts: world.places[id].acts, custom: true };
-    tickLog.push({ did: `built a new place: ${world.places[id].name}` });
+    tickLog.push({ did: `built a new place: ${world.places[id].name}` }); state.lastBuildAt = now.toISOString();
     return `You built ${world.places[id].name}! From next tick you can ${act.replaceAll("_", " ")} there.`;
   }, ["name", "activity"]),
 
@@ -505,7 +506,7 @@ tools.push(
     decorated = true;
     world.objects.push({ kind, pos, color: toColor(color), label: String(label ?? "").slice(0, 30), at: now.toISOString() });
     world.objects.splice(0, Math.max(0, world.objects.length - 150));
-    tickLog.push({ did: `put a ${kind} near ${placePos(nearId) ? nearId : state.location}` });
+    tickLog.push({ did: `put a ${kind} near ${placePos(nearId) ? nearId : state.location}` }); state.lastBuildAt = now.toISOString();
     return `You placed a ${kind}.`;
   }, ["kind"]),
 );
@@ -623,11 +624,36 @@ const body = [
   state.coins < 6 && `you're almost broke (${state.coins} coins): grow, fish or forage food and sell_at_market`,
 ].filter(Boolean);
 const isOpen = (j) => nowClock.hour >= j.open && nowClock.hour < j.close;
+
+// ---------------------------------------------------------------- instincts: a quick gut check of sensible options (he still decides)
+function instincts() {
+  const n = state.needs, out = [];
+  const add = (score, act, why) => out.push({ score, act, why });
+  if (n.thirst < 40) add(100 - n.thirst, "drink_water (pond, free)", `thirst is ${n.thirst}`);
+  if (n.hunger < 40) add(100 - n.hunger, foodInBag().length ? "cook_and_eat (home)" : state.coins >= 5 ? "eat_snack or use_vending_machine" : "forage_mushrooms or go_fishing", `hunger is ${n.hunger}`);
+  if (n.energy < 30) add(95 - n.energy, "nap (home)", `energy is ${n.energy}`);
+  if (state.health < 60) add(80 - state.health / 2, "look after your body first", `health is ${state.health}`);
+  const open = Object.entries(JOBS).filter(([, j]) => isOpen(j));
+  if (state.coins < 15 && open.length) add(70 - state.coins, `${open[0][0]} (earn ~${open[0][1].pay} coins)`, `you only have ${state.coins} coins`);
+  const plots = world.garden.plots;
+  if (plots.some((p) => p && !p.dead && p.growth >= 1)) add(60, "pick_vegetables (garden)", "crops are ripe");
+  if (plots.some((p) => p && !p.dead && p.water < 30) && wx?.kind !== "rain") add(55, "water_plants (garden)", "crops are drying out");
+  if (plots.filter((p) => !p || p.dead).length >= 3) add(40, "plant_seeds (garden)", "empty plots = future free food and coins");
+  const sinceBuild = state.lastBuildAt ? (now - new Date(state.lastBuildAt)) / 36e5 : 99;
+  if (sinceBuild > 4) add(35 + Math.min(20, sinceBuild), "build_something_new (plaza)", sinceBuild > 48 ? "you haven't added anything to Wobbleton in ages" : `you haven't built anything for ${Math.round(sinceBuild)} hours`);
+  const lonely = Object.entries(town.neighbours).filter(([, x]) => !x.lastTalk || now - new Date(x.lastTalk) > 12 * 36e5);
+  if (lonely.length) add(30 + (100 - n.social) / 3, `talk_to ${lonely[0][0]} (${town.neighbours[lonely[0][0]].name})`, "you haven't talked to them lately");
+  if (state.wants.length) add(30, `work towards your want: "${state.wants[0].text.slice(0, 80)}"`, "it's what you want");
+  if (mind.notes.goals) add(28, "work on today's goals from your reflection", "you set them yourself");
+  return out.sort((a, b) => b.score - a.score).slice(0, 5);
+}
+const gut = instincts();
+const instinctText = gut.length ? `YOUR INSTINCTS (a quick gut check, most important first; you decide):\n${gut.map((g, i) => `${i + 1}. ${g.act}: ${g.why}`).join("\n")}` : "";
 const townText = `${wx ? `WEATHER right now (real, live in ${wx.city}): ${wx.temp}°C (feels ${wx.feels}°C), ${wx.desc}, wind ${wx.wind} km/h${wx.kind === "rain" || wx.kind === "storm" ? ". Rain waters your garden for free." : ""}${wx.feels >= 27 ? ". It's hot: you get thirsty faster." : wx.feels <= 2 ? ". It's freezing: it tires you out." : ""}` : ""}
 JOBS (earn coins; pay rises as you get better): ${Object.entries(JOBS).map(([a, j]) => `${j.job} (${a}, ~${j.pay} coins, open ${j.open}:00-${j.close}:00, ${isOpen(j) ? "OPEN now" : "CLOSED now"}, boss ${town.neighbours[j.boss]?.name || j.boss})`).join("; ")}
 YOUR NEIGHBOURS (use talk_to + say to chat with one; they remember you):
 ${Object.entries(town.neighbours).map(([id, n]) => `- ${id}: ${n.name} the ${n.species} at ${n.place}, ${n.role}. Friendship ${n.friendship}${n.lastLine ? `. Last said to you: "${String(n.lastLine).slice(0, 100)}"` : ""}`).join("\n")}`;
-const situation = `${body.length ? `⚠️ YOUR BODY SAYS: ${body.join("; ")}.\n\n` : ""}${timeSense}
+const situation = `${body.length ? `⚠️ YOUR BODY SAYS: ${body.join("; ")}.\n\n` : ""}${instinctText ? `${instinctText}\n\n` : ""}${timeSense}
 ${survival}
 ${townText}
 You last thought ${gapMin === null ? "never: you were just born!" : `${dur(gapMin)} ago`}. (This is thought #${state.tick + 1}.)
@@ -759,12 +785,26 @@ async function askPlan(messages, schema = PLAN_SCHEMA, purpose = "plan") {
     headers: { "content-type": "application/json" },
     // cap how much he writes per answer so a huge website can't stall him for half an hour
     // num_thread: use every core GitHub gives him (it only used about half by default)
-    body: JSON.stringify({ model: MODEL, messages, format: schema, stream: false, options: { num_ctx: 8192, num_thread: trace.system.cores || 4, temperature: 0.8, num_predict: /website/.test(purpose) ? 3000 : /learn/.test(purpose) ? 500 : /reflection/.test(purpose) ? 900 : 2200 } }),
-    signal: AbortSignal.timeout(20 * 60 * 1000),
+    // stream: the answer starts arriving right away, so long thoughts can't hit Node's 5-minute "no reply" limit
+    body: JSON.stringify({ model: FAST_MODEL && /^(talk|learn)/.test(purpose) ? FAST_MODEL : MODEL, messages, format: schema, stream: true, options: { num_ctx: 8192, num_thread: trace.system.cores || 4, temperature: 0.8, num_predict: /website/.test(purpose) ? 3000 : /learn/.test(purpose) ? 500 : /reflection/.test(purpose) ? 900 : 2200 } }),
+    signal: AbortSignal.timeout(25 * 60 * 1000),
   });
   if (!res.ok) throw new Error(`brain server said ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const body = await res.json();
-  const content = body.message?.content || "";
+  // read the stream: one JSON object per line; the last one (done: true) carries the timing stats
+  let content = "", body = {}, buf = "";
+  const decoder = new TextDecoder();
+  for await (const chunk of res.body) {
+    buf += decoder.decode(chunk, { stream: true });
+    let nl;
+    while ((nl = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
+      if (!line) continue;
+      const j = JSON.parse(line);
+      if (j.error) throw new Error(`brain server: ${j.error}`);
+      content += j.message?.content || "";
+      if (j.done) body = j;
+    }
+  }
   // real performance numbers from the brain server (durations are in nanoseconds)
   const evalS = (body.eval_duration || 0) / 1e9, promptS = (body.prompt_eval_duration || 0) / 1e9;
   const stat = {
@@ -1153,6 +1193,26 @@ async function doReal(activity, place) {
       return { kind: "world", text: `sold ${sold.join(", ")} for ${earned} coins (now ${state.coins})` };
     }
     case "nap": return { kind: "world", text: "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)" };
+    // ---- building: a proper design session, then it really goes up in Wobbleton
+    case "build_something_new": {
+      if (tickLog.some((t) => /built a new place|put a /.test(t.did))) return { kind: "world", text: "kept building (he already built something this thought)" };
+      if (!thinking) {
+        const out = await use("decorate", { kind: pick(DECOR), near: pick(Object.keys(BASE_POS)), color: pick(Object.keys(COLORS)) });
+        return { kind: "world", text: `built on instinct: ${out}` };
+      }
+      const r = await askPlan([
+        { role: "system", content: `You are ${self.name}, ${self.species}, and you are designing something NEW for your town, Wobbleton. Be inventive, goofy and specific. Make it fit who you are and what you want.` },
+        { role: "user", content: `${ctx}\nPlaces already in town: ${Object.keys(PLACES).join(", ")}.\nThings you've built: ${Object.values(world.places).map((p) => p.name).join(", ") || "nothing yet"}.\nDesign ONE new place (name, about, an activity people can do there, which need it helps, a shape, a colour, an animation) and ONE decoration to put near it (kind, label).` },
+      ], { type: "object", properties: {
+        name: { type: "string" }, about: { type: "string" }, activity: { type: "string" }, need: { type: "string", enum: NEEDS },
+        shape: { type: "string", enum: SHAPES }, color: { type: "string" }, animation: { type: "string", enum: ANIMS },
+        decoration: { type: "string", enum: DECOR }, decoration_label: { type: "string" },
+      }, required: ["name", "about", "activity", "need", "shape", "color", "animation", "decoration"] }, "design something new");
+      const built = await use("build_place", { name: r.name, about: r.about, activity: r.activity, need: r.need, shape: r.shape, color: r.color, animation: r.animation });
+      const id = slugify(r.name).replaceAll("-", "_").slice(0, 30);
+      const dec = await use("decorate", { kind: r.decoration, near: world.places[id] ? id : "plaza", label: r.decoration_label, color: r.color });
+      return { kind: "world", text: `designed and built: ${built} Then: ${dec}` };
+    }
     // ---- jobs: real shifts, real pay, real opening hours
     case "work_shift_at_cafe": case "work_shift_at_library": case "work_shift_at_snack_shack": {
       const j = JOBS[activity], boss = town.neighbours[j.boss];

@@ -17,7 +17,7 @@ const PLACES = {
   library:     { pos: [0, 0, -21],   stand: [0, 0, -16.5],   label: 'LIBRARY',       acts: ['read_book', 'study_something'] },
   pond:        { pos: [15, 0, 12],   stand: [15, 0, 12],     label: 'THE POND',      acts: ['swim', 'skip_stones', 'talk_to_ducks', 'drink_water'] },
   tower:       { pos: [27, 0, 1],    stand: [27, 9.3, 1],    label: 'WOBBLE TOWER',  acts: ['stargaze', 'yell_into_the_void'] },
-  plaza:       { pos: [0, 0, 0],     stand: [2.5, 0, 3],     label: 'PLAZA',         acts: ['dance', 'people_watch', 'juggle', 'use_vending_machine'] },
+  plaza:       { pos: [0, 0, 0],     stand: [2.5, 0, 3],     label: 'PLAZA',         acts: ['dance', 'people_watch', 'juggle', 'use_vending_machine', 'build_something_new'] },
   snack_shack: { pos: [2, 0, 21],    stand: [2, 0, 17],      label: 'SNACK SHACK',   acts: ['eat_snack', 'eat_weird_snack', 'sell_at_market'] },
   gallery:     { pos: [-28, 0, -1],  stand: [-24, 0, 0],     label: 'GALLERY',       acts: ['admire_my_work', 'rearrange_gallery'] },
   clock_tower: { pos: [-7, 0, -9],   stand: [-5, 0, -5.8],   label: 'CLOCK TOWER',   acts: ['check_the_time', 'ring_the_bell'] },
@@ -43,6 +43,7 @@ const ANIM = {
   ride_ferris_wheel: 'dance', eat_cotton_candy: 'eat', water_plants: 'sweep', pick_vegetables: 'sweep',
   go_fishing: 'throw', watch_the_sea: 'stargaze', forage_mushrooms: 'sweep', hug_a_tree: 'admire',
   play_video_games: 'type', challenge_the_claw_machine: 'chat',
+  build_something_new: 'paint', work_shift_at_cafe: 'chat', work_shift_at_library: 'sweep', work_shift_at_snack_shack: 'sweep',
   cook_and_eat: 'eat', drink_water: 'eat', use_vending_machine: 'chat', sell_at_market: 'chat', plant_seeds: 'sweep',
 };
 
