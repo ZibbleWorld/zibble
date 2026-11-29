@@ -1061,7 +1061,7 @@ async function doReal(activity, place) {
         if (!state.inventory[f.bag][f.item]) delete state.inventory[f.bag][f.item];
       }
       count("meals_cooked");
-      return { kind: "world", text: `cooked and ate ${ate.join(", ")} (+${filled} hunger)`, effects: { hunger: filled, fun: 5 } };
+      return { kind: "world", text: `cooked and ate ${ate.join(", ")} (+${filled} hunger)`, effects: { hunger: filled, fun: 5, energy: Math.min(20, Math.round(filled / 4)) } }; // a proper meal perks him up
     }
     case "sell_at_market": {
       // sells everything except his 4 most filling food items (he keeps those to eat)

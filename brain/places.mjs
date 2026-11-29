@@ -28,7 +28,7 @@ export const PLACES = {
   home: {
     about: "Your lopsided mushroom house. A comfy chair, a kettle, a little kitchen, and a pile of socks of unknown origin.",
     acts: {
-      nap: { energy: 25 },
+      nap: { energy: 40 },
       cook_and_eat: {}, // eats food from his bag; how much it fills him depends on the food
       tidy_up: { creativity: 5, fun: -5 },
     },
@@ -78,14 +78,14 @@ export const PLACES = {
       dance: { fun: 35, energy: -15 },
       people_watch: { social: 15, curiosity: 10 },
       juggle: { fun: 20, creativity: 5 },
-      use_vending_machine: { hunger: 25, thirst: 25 },
+      use_vending_machine: { hunger: 25, thirst: 25, energy: 6 },
     },
   },
   snack_shack: {
     about: "The Snack Shack, home of the Wobbly Donut. Snack 6 coins, weird snack 5 coins. Its market stall buys your crops, fish and mushrooms.",
     acts: {
-      eat_snack: { hunger: 50 },
-      eat_weird_snack: { hunger: 35, fun: 15 },
+      eat_snack: { hunger: 50, energy: 8 },
+      eat_weird_snack: { hunger: 35, fun: 15, energy: 6 },
       sell_at_market: { social: 10 }, // sells produce from his bag for coins
     },
   },
@@ -100,7 +100,7 @@ export const PLACES = {
     about: "The Wobbleton fairground, with a squeaky ferris wheel and a cotton candy cart.",
     acts: {
       ride_ferris_wheel: { fun: 40, energy: -5 },
-      eat_cotton_candy: { hunger: 15, fun: 15 },
+      eat_cotton_candy: { hunger: 15, fun: 15, energy: 10 },
     },
   },
   garden: {
