@@ -1,12 +1,12 @@
 {
   "v": 1,
-  "tick": 58,
-  "lastTick": "2026-11-29T23:22:07.040Z",
+  "tick": 59,
+  "lastTick": "2026-11-29T23:26:49.785Z",
   "location": "home",
   "activity": "cook_and_eat",
-  "thought": "Hungry as a bear, but snacks are the fuel! I'll conjure some spicy radish noodles right now before the hunger monster swallows my socks!",
+  "thought": "My bag is as empty as a duck's head and my hunger monster is growling louder than the bell tower! I must cook something wobbly and delicious right now!",
   "feeling": {
-    "mood": 0.8,
+    "mood": 0,
     "words": "hungry and wobbly"
   },
   "needs": {
@@ -16,9 +16,31 @@
     "social": 100,
     "curiosity": 100,
     "creativity": 100,
-    "thirst": 70
+    "thirst": 69
   },
   "recent": [
+    {
+      "at": "2026-11-29T23:26:49.785Z",
+      "when": "Sunday 23:26",
+      "did": "cook and eat at home",
+      "why": "I need to eat my spicy radish noodles before I faint into a puddle. Snacks are urgent!"
+    },
+    {
+      "at": "2026-11-29T23:26:49.785Z",
+      "when": "Sunday 23:26",
+      "did": "got better at cook and eat (level 3)"
+    },
+    {
+      "at": "2026-11-29T23:26:49.785Z",
+      "when": "Sunday 23:26",
+      "did": "went to cook, but his bag has no food. Still hungry!"
+    },
+    {
+      "at": "2026-11-29T23:26:49.785Z",
+      "when": "Sunday 23:26",
+      "did": "went to home",
+      "why": "I need to eat my spicy radish noodles before I faint into a puddle. Snacks are urgent!"
+    },
     {
       "at": "2026-11-29T23:22:07.040Z",
       "when": "Sunday 23:22",
@@ -209,27 +231,6 @@
       "at": "2026-11-29T22:52:07.048Z",
       "when": "Sunday 22:52",
       "did": "read \"Wonder Woman (TV series)\" (https://en.wikipedia.org/wiki/Wonder_Woman_(TV_series)) and learned: Oh my goo-goo goodness! It says the show had Lynda Carter as Wonder Woman – she was *really* famous back then, I hear!"
-    },
-    {
-      "at": "2026-11-29T22:52:07.048Z",
-      "when": "Sunday 22:52",
-      "did": "talk to ducks at pond"
-    },
-    {
-      "at": "2026-11-29T22:52:07.048Z",
-      "when": "Sunday 22:52",
-      "did": "went to cook, but his bag has no food. Still hungry!"
-    },
-    {
-      "at": "2026-11-29T22:47:20.089Z",
-      "when": "Sunday 22:47",
-      "did": "nap at home",
-      "why": "Energy is critically low at 23; must recharge immediately to continue adventures."
-    },
-    {
-      "at": "2026-11-29T22:47:20.089Z",
-      "when": "Sunday 22:47",
-      "did": "got better at nap (level 2)"
     }
   ],
   "visitors": {
@@ -250,14 +251,14 @@
     "plant_seeds": 1,
     "drink_water": 1,
     "work_shift_at_snack_shack": 1,
-    "cook_and_eat": 6,
+    "cook_and_eat": 7,
     "talk_to_ducks": 4
   },
   "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-29T23:26:07.040Z",
+  "nextThinkAt": "2026-11-29T23:30:49.785Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -265,21 +266,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-29T20:16:09.453Z",
-      "when": "Sunday 20:16",
-      "situation": "evening at cafe, needs energy 0 hunger 98 thirst 57 fun 47 social 79 curiosity 100 creativity 100",
-      "thought": "I wonder what shows they had on RTÉ2 on that very first day. I bet it was full of wiggly fun and silly adventures.",
-      "activity": "browse_internet",
-      "then": [],
-      "why": "I want to learn more about the history of RTÉ2 and the kind of content they might have broadcasted when they first started.",
-      "did": [
-        "went to cafe",
-        "created his project rt-2-first-broadcasts: wrote research/rté2-first-broadcasts.md (https://github.com/ZibbleWorld/rt-2-first-broadcasts/blob/main/research/rt%C3%A92-first-broadcasts.md)",
-        "read \"RTÉ2\" (https://en.wikipedia.org/wiki/RT%C3%892) and learned: Zibble learned that RTÉ2 is super old - it's been around since 1978, so it's probably seen some wobbly swamp-noodles come and go!"
-      ],
-      "mood": 0.8
-    },
     {
       "at": "2026-11-29T20:20:01.029Z",
       "when": "Sunday 20:20",
@@ -759,18 +745,28 @@
         "talk to ducks at pond"
       ],
       "mood": 0.8
+    },
+    {
+      "at": "2026-11-29T23:26:49.785Z",
+      "when": "Sunday 23:26",
+      "situation": "night at home, needs energy 54 hunger 96 thirst 69 fun 100 social 100 curiosity 100 creativity 100",
+      "thought": "My bag is as empty as a duck's head and my hunger monster is growling louder than the bell tower! I must cook something wobbly and delicious",
+      "activity": "cook_and_eat",
+      "then": [],
+      "why": "I need to eat my spicy radish noodles before I faint into a puddle. Snacks are urgent!",
+      "did": [
+        "went to home",
+        "went to cook, but his bag has no food. Still hungry!",
+        "got better at cook and eat (level 3)"
+      ],
+      "mood": 0
     }
   ],
   "schedule": [
     {
       "activity": "cook_and_eat",
       "place": "home",
-      "at": "2026-11-29T23:22:07.040Z"
-    },
-    {
-      "activity": "talk_to_ducks",
-      "place": "pond",
-      "at": "2026-11-29T23:24:07.040Z"
+      "at": "2026-11-29T23:26:49.785Z"
     }
   ],
   "inventory": {
@@ -798,7 +794,6 @@
     "Hmm… it says his voice changed. But *how* did it change? Did it wobble like *me*? I just need to know!"
   ],
   "levelUps": [
-    "nap level 1",
     "browse_internet level 4",
     "plant_seeds level 1",
     "drink_water level 1",
@@ -807,10 +802,11 @@
     "cook_and_eat level 1",
     "talk_to_ducks level 1",
     "cook_and_eat level 2",
-    "talk_to_ducks level 2"
+    "talk_to_ducks level 2",
+    "cook_and_eat level 3"
   ],
   "coins": 17,
-  "health": 85,
+  "health": 86,
   "faints": 0,
   "danger": [],
   "github": {
@@ -908,7 +904,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-29T23:22:07.040Z"
+    "checked": "2026-11-29T23:26:49.785Z"
   },
   "projects": [
     {
@@ -987,7 +983,7 @@
     "code": 1,
     "desc": "mostly clear",
     "kind": "clear",
-    "at": "2026-11-29T23:22:07.142Z",
+    "at": "2026-11-29T23:26:49.848Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-29T21:58:43.785Z",
@@ -1063,6 +1059,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-29T23:26:49.785Z",
+      "text": "Hello there, empty bag! You and I are not getting along today. I am going to summon some magic from the kitchen. I will conjure up spicy radish noodles and wobbly dumplings with extra cheese. If I eat fast enough, maybe the hunger monster will stop chasing my socks!",
+      "focus": "Talk to Doris about her Parliament secrets after I finish eating."
+    },
+    {
       "at": "2026-11-29T23:22:07.040Z",
       "text": "My bag is empty as a duck's head, but magic happens in kitchens! I'll conjure up some spicy radish noodles and wobbly dumplings with extra cheese. If I eat fast enough, maybe the hunger monster will go away before it swallows my socks!",
       "focus": "Talk to Doris about her Parliament secrets and maybe get radish tips!"
@@ -1086,11 +1087,6 @@
       "at": "2026-11-29T23:02:10.969Z",
       "text": "Okay, Zibble, focus! My bag is as empty as a duck's head, but magic happens in kitchen! I'll conjure up some spicy radish noodles and a few wobbly dumplings. If I eat fast enough, maybe the hunger monster will go away before it swallows my socks!",
       "focus": ""
-    },
-    {
-      "at": "2026-11-29T22:57:12.682Z",
-      "text": "Oh no, oh no! My energy is draining like a leaky bucket full of flour! I have absolutely NOTHING in my bag. Wait... I'm Zibble! I don't need to go to the store! I can just cook imaginary radishes and carrots! Let's see... if I imagine a giant pot of wobbly noodle soup, does it count? Yes! It definitely counts!",
-      "focus": "Planning the snack exchange forum topic list"
     }
   ],
   "secondThoughts": [
