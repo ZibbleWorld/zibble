@@ -18,6 +18,7 @@ import { fetchWeather } from "./weather.mjs";
 import { systemInfo, research, randomArticle, moonPhase, catchFish, forage, harvest, arcadeScore, weighted } from "./life.mjs";
 import { createGitHub } from "./github.mjs";
 import { createRecall } from "./recall.mjs";
+import { ollamaStream } from "./ollama.mjs";
 
 // ---------------------------------------------------------------- trace: a full record of this thought, for the debug console
 const T0 = Date.now();
@@ -885,36 +886,23 @@ async function askPlan(messages, schema = PLAN_SCHEMA, purpose = "plan") {
   const model = FAST_MODEL && /^(talk|learn)/.test(purpose) ? FAST_MODEL : MODEL;
   // deep thinking only for his nightly reflection (time doesn't matter then); everyday thoughts stay quick
   const deep = /reflection/.test(purpose);
-  const send = (withThink) => fetch(`${OLLAMA}/api/chat`, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    // cap how much he writes per answer so a huge website can't stall him for half an hour
-    // stream: the answer starts arriving right away, so long thoughts can't hit Node's 5-minute "no reply" limit
-    body: JSON.stringify({ model, messages, format: schema, stream: true, ...(withThink ? { think: deep } : {}), options: { num_ctx: 8192, temperature: 0.8, num_predict: /website/.test(purpose) ? 3000 : /learn/.test(purpose) ? 500 : deep ? 2500 : 2200 } }),
-    signal: AbortSignal.timeout(25 * 60 * 1000),
-  });
-  let res = await send(thinkFlagWorks);
-  if (!res.ok && thinkFlagWorks) {
-    const err = await res.text();
-    if (!/think/i.test(err)) throw new Error(`brain server said ${res.status}: ${err.slice(0, 200)}`);
-    thinkFlagWorks = false; // this brain has no thinking mode: just ask normally
-    res = await send(false);
-  }
-  if (!res.ok) throw new Error(`brain server said ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  // read the stream: one JSON object per line; the last one (done: true) carries the timing stats
-  let content = "", body = {}, buf = "";
-  const decoder = new TextDecoder();
-  for await (const chunk of res.body) {
-    buf += decoder.decode(chunk, { stream: true });
-    let nl;
-    while ((nl = buf.indexOf("\n")) >= 0) {
-      const line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
-      if (!line) continue;
-      const j = JSON.parse(line);
+  // cap how much he writes per answer so a huge website can't stall him for half an hour.
+  // Uses ollamaStream (plain node:http): no 5-minute "no reply yet" limit like fetch() has.
+  const request = (withThink) => ({ model, messages, format: schema, stream: true, ...(withThink ? { think: deep } : {}), options: { num_ctx: 8192, temperature: 0.8, num_predict: /website/.test(purpose) ? 3000 : /learn/.test(purpose) ? 500 : deep ? 2500 : 2200 } });
+  let content = "", body = {};
+  const read = async (withThink) => {
+    content = ""; body = {};
+    for await (const j of ollamaStream(OLLAMA, "/api/chat", request(withThink))) {
       if (j.error) throw new Error(`brain server: ${j.error}`);
       content += j.message?.content || "";
       if (j.done) body = j;
     }
+  };
+  try { await read(thinkFlagWorks); }
+  catch (e) {
+    if (!(thinkFlagWorks && /think/i.test(e.body || e.message))) throw e;
+    thinkFlagWorks = false; // this brain has no thinking mode: just ask normally
+    await read(false);
   }
   // real performance numbers from the brain server (durations are in nanoseconds)
   const evalS = (body.eval_duration || 0) / 1e9, promptS = (body.prompt_eval_duration || 0) / 1e9;

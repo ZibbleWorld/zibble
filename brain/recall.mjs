@@ -8,6 +8,7 @@
 // If the embedding model isn't available it falls back to simple word overlap.
 import fs from "node:fs";
 import { createHash } from "node:crypto";
+import { ollamaJSON } from "./ollama.mjs";
 
 const STOP = new Set("the a an and or but of to in on at for with is are was were be been it its i you he she they we my me his her their this that these those so as by from about into just very really not no do did have has had will would can could".split(" "));
 const words = (t) => String(t).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
@@ -23,13 +24,7 @@ export function createRecall({ ollama, model = "nomic-embed-text", cacheFile = "
     const todo = [...new Set(texts.filter((t) => !cache[key(pre + t)]))];
     for (let i = 0; i < todo.length; i += 48) {
       const batch = todo.slice(i, i + 48);
-      const res = await fetch(`${ollama}/api/embed`, {
-        method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ model, input: batch.map((t) => pre + t.slice(0, 1500)) }),
-        signal: AbortSignal.timeout(120000),
-      });
-      if (!res.ok) throw new Error(`embedding server said ${res.status}`);
-      const { embeddings } = await res.json();
+      const { embeddings } = await ollamaJSON(ollama, "/api/embed", { model, input: batch.map((t) => pre + t.slice(0, 1500)) }, { timeoutMs: 5 * 60e3 });
       batch.forEach((t, j) => (cache[key(pre + t)] = embeddings[j]));
     }
     return texts.map((t) => cache[key(pre + t)]);

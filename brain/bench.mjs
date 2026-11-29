@@ -4,6 +4,7 @@
 // measures load time, reading speed, writing speed, total time, and whether the
 // answer is a valid plan. Usage: node brain/bench.mjs model1 model2 ...
 import fs from "node:fs";
+import { ollamaStream } from "./ollama.mjs";
 
 const OLLAMA = process.env.OLLAMA_HOST || "http://127.0.0.1:11434";
 const { system, user, schema } = JSON.parse(fs.readFileSync(process.env.PROMPT_OUT || "/tmp/zibble-prompt.json", "utf8"));
@@ -12,24 +13,11 @@ const results = [];
 
 async function chat(model, messages, format, extra = {}) {
   const t = Date.now();
-  const res = await fetch(`${OLLAMA}/api/chat`, {
-    method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ model, messages, format, stream: true, options: { num_ctx: 8192, temperature: 0.8, num_predict: 900 }, ...extra }),
-  });
-  if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
-  let content = "", last = {}, buf = "";
-  const dec = new TextDecoder();
-  for await (const chunk of res.body) {
-    buf += dec.decode(chunk, { stream: true });
-    let i;
-    while ((i = buf.indexOf("\n")) >= 0) {
-      const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
-      if (!line) continue;
-      const j = JSON.parse(line);
-      if (j.error) throw new Error(j.error);
-      content += j.message?.content || "";
-      if (j.done) last = j;
-    }
+  let content = "", last = {};
+  for await (const j of ollamaStream(OLLAMA, "/api/chat", { model, messages, format, stream: true, options: { num_ctx: 8192, temperature: 0.8, num_predict: 900 }, ...extra })) {
+    if (j.error) throw new Error(j.error);
+    content += j.message?.content || "";
+    if (j.done) last = j;
   }
   return { ms: Date.now() - t, content, last };
 }
