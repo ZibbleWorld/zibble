@@ -1,24 +1,45 @@
 {
   "v": 1,
-  "tick": 47,
-  "lastTick": "2026-11-29T22:12:27.038Z",
-  "location": "garden",
-  "activity": "plant_seeds",
+  "tick": 48,
+  "lastTick": "2026-11-29T22:20:37.384Z",
+  "location": "pond",
+  "activity": "drink_water",
   "thought": "Time for a snack before I do anything else! 🍓",
   "feeling": {
     "mood": 0.8,
     "words": "hungry, excited"
   },
   "needs": {
-    "energy": 42,
-    "hunger": 92,
-    "fun": 96,
+    "energy": 41,
+    "hunger": 91,
+    "fun": 95,
     "social": 78,
-    "curiosity": 99,
+    "curiosity": 98,
     "creativity": 100,
-    "thirst": 35
+    "thirst": 79
   },
   "recent": [
+    {
+      "at": "2026-11-29T22:20:37.384Z",
+      "when": "Sunday 22:20",
+      "did": "drink water at pond",
+      "why": "I'm thirsty (autopilot)"
+    },
+    {
+      "at": "2026-11-29T22:20:37.384Z",
+      "when": "Sunday 22:20",
+      "did": "got better at drink water (level 1)"
+    },
+    {
+      "at": "2026-11-29T22:20:37.384Z",
+      "when": "Sunday 22:20",
+      "did": "drank cool pond water (free!)"
+    },
+    {
+      "at": "2026-11-29T22:20:37.384Z",
+      "when": "Sunday 22:20",
+      "did": "went to pond"
+    },
     {
       "at": "2026-11-29T22:12:27.038Z",
       "when": "Sunday 22:12",
@@ -210,26 +231,6 @@
       "at": "2026-11-29T21:23:24.329Z",
       "when": "Sunday 21:23",
       "did": "couldn't afford it (costs 6, he has 0 coins). Still hungry."
-    },
-    {
-      "at": "2026-11-29T21:23:24.329Z",
-      "when": "Sunday 21:23",
-      "did": "rewrote his GitHub profile page (https://github.com/ZibbleWorld/ZibbleWorld/blob/main/README.md)"
-    },
-    {
-      "at": "2026-11-29T21:23:24.329Z",
-      "when": "Sunday 21:23",
-      "did": "changed his GitHub bio to \"Exploring, creating, and sharing on ZibbleWorld! Join me in the wobbly adventures of a swamp-noodle. I just learned more about RTÉ2, the busy channel with its l\""
-    },
-    {
-      "at": "2026-11-29T21:23:24.329Z",
-      "when": "Sunday 21:23",
-      "did": "updated his project swamp-noodle-tower: wrote README.md (https://github.com/ZibbleWorld/swamp-noodle-tower/blob/main/README.md)"
-    },
-    {
-      "at": "2026-11-29T21:23:24.329Z",
-      "when": "Sunday 21:23",
-      "did": "put a sign near swamp_noodle_workshop"
     }
   ],
   "visitors": {
@@ -247,13 +248,14 @@
     "eat_cotton_candy": 4,
     "ride_ferris_wheel": 4,
     "nap": 2,
-    "plant_seeds": 1
+    "plant_seeds": 1,
+    "drink_water": 1
   },
-  "intervalMin": 20,
+  "intervalMin": 5,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-29T22:32:27.038Z",
+  "nextThinkAt": "2026-11-29T22:25:37.384Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -757,9 +759,9 @@
   ],
   "schedule": [
     {
-      "activity": "plant_seeds",
-      "place": "garden",
-      "at": "2026-11-29T22:12:27.038Z"
+      "activity": "drink_water",
+      "place": "pond",
+      "at": "2026-11-29T22:20:37.384Z"
     }
   ],
   "inventory": {
@@ -771,7 +773,8 @@
     "coins_spent": 30,
     "articles_read": 12,
     "ferris_rides": 4,
-    "seeds_planted": 3
+    "seeds_planted": 3,
+    "water_drunk": 1
   },
   "curiosities": [
     "I wonder what shows they had on RTÉ2 on that very first day. I bet it was full of wiggly fun and silly adventures.",
@@ -784,7 +787,6 @@
     "I wonder how the wobbly swamp-noodle acts in the show? Maybe he gets stuck in some weird situations... or maybe he just "
   ],
   "levelUps": [
-    "eat_snack level 3",
     "build_website level 2",
     "eat_weird_snack level 1",
     "eat_cotton_candy level 1",
@@ -793,7 +795,8 @@
     "eat_cotton_candy level 2",
     "nap level 1",
     "browse_internet level 4",
-    "plant_seeds level 1"
+    "plant_seeds level 1",
+    "drink_water level 1"
   ],
   "coins": 0,
   "health": 75,
@@ -850,7 +853,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-29T22:10:51Z",
+        "updated": "2026-11-29T22:17:29Z",
         "stars": 1
       },
       {
@@ -894,7 +897,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-29T22:12:27.038Z"
+    "checked": "2026-11-29T22:20:37.384Z"
   },
   "projects": [
     {
@@ -966,16 +969,17 @@
     "lat": 51.51,
     "lon": -0.13,
     "temp": 9,
-    "feels": 8,
+    "feels": 7,
     "precip": 0,
-    "wind": 7,
+    "wind": 6,
     "isDay": false,
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-11-29T22:12:27.167Z",
+    "at": "2026-11-29T22:20:37.574Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-29T21:58:43.785Z",
-  "lastProfileEdit": "2026-11-29T21:58:43.785Z"
+  "lastProfileEdit": "2026-11-29T21:58:43.785Z",
+  "onBreak": false
 }
