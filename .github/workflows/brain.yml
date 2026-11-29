@@ -59,6 +59,8 @@ jobs:
         run: node brain/tick.mjs ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # His hands on the ZibbleWorld account (optional; see README). Guarded in brain/github.mjs.
+          ZIBBLE_GITHUB_TOKEN: ${{ secrets.ZIBBLE_GITHUB_TOKEN }}
           ZIBBLE_TZ: ${{ vars.ZIBBLE_TZ || 'UTC' }}
 
       - name: Save what happened

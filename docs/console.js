@@ -171,7 +171,11 @@ function statsTab() {
   const bags = Object.entries(inv).filter(([, v]) => v && typeof v === 'object').map(([k, v]) => [k.replaceAll('_', ' '), Object.entries(v).map(([n, c]) => `${c}× ${esc(n)}`).join(', ')]);
   const nums = Object.entries(inv).filter(([, v]) => typeof v === 'number').map(([k, v]) => [k.replaceAll('_', ' '), v.toLocaleString()]);
   const skills = Object.entries(s.practice || {}).sort((a, b) => b[1] - a[1]).map(([k, n]) => [k.replaceAll('_', ' '), `lvl ${lvl(n)} (${n}× practised)`]);
-  return `<h3>His stuff</h3>${kv([...nums, ...bags]) || '<p>empty</p>'}
+  const g = s.github;
+  const ghHtml = g ? `${kv([['account', `<a href="https://github.com/${esc(g.login)}" target="_blank" rel="noopener">github.com/${esc(g.login)}</a>`], ['bio', esc(g.bio || '(empty)')], ['checked', ago(g.checked)]])}
+    ${(g.repos || []).map((r) => `<div>📦 <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>${r.homepage ? ` · <a href="${esc(r.homepage)}" target="_blank" rel="noopener">website</a>` : ''} <span class="dim">${esc(r.description || '')} · updated ${ago(r.updated)}</span></div>`).join('')}` : '<p>Not connected yet (needs the ZIBBLE_GITHUB_TOKEN secret).</p>';
+  return `<h3>His GitHub account (he controls it)</h3>${ghHtml}
+    <h3>His stuff</h3>${kv([...nums, ...bags]) || '<p>empty</p>'}
     <h3>Skills</h3>${kv(skills)}
     <h3>Yelled into the void</h3>${(s.voidLog || []).slice(0, 10).map((v) => `<div>📢 “${esc(v.text)}” <span class="dim">${ago(v.at)}</span></div>`).join('') || '<p>silence</p>'}
     <h3>Life so far</h3>${kv([['thoughts', s.tick], ['born', s.bornAt ? new Date(s.bornAt).toLocaleString() : '?'], ['nightly reflections', s.reflections || 0], ['wants achieved', (s.wantsDone || []).length], ['visitors met', Object.keys(s.visitors || {}).length]])}`;

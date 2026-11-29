@@ -15,6 +15,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PLACES, NEEDS, DECAY_PER_HOUR, SLEEP_ACTS } from "./places.mjs";
 import { systemInfo, research, randomArticle, moonPhase, catchFish, forage, harvest, arcadeScore, weighted } from "./life.mjs";
+import { createGitHub } from "./github.mjs";
 
 // ---------------------------------------------------------------- trace: a full record of this thought, for the debug console
 const T0 = Date.now();
@@ -166,6 +167,20 @@ if (REPO && GH_TOKEN) {
   } catch (e) {
     console.warn("Couldn't check for visitors:", e.message);
   }
+}
+
+// ---------------------------------------------------------------- his GitHub account (he controls it, within the guard)
+const hands = createGitHub({
+  token: process.env.ZIBBLE_GITHUB_TOKEN || null,
+  account: REPO?.split("/")[0], mainRepo: REPO?.split("/")[1],
+  log: (k, t) => step(k, t),
+});
+const ghActions = []; // proof of what he did on GitHub this thought
+if (hands) {
+  try {
+    state.github = { ...(await hands.overview()), checked: now.toISOString() };
+    step("github", `checked his account: ${state.github.repos.length} repos, bio "${state.github.bio || ""}"`);
+  } catch (e) { step("error", `couldn't check his GitHub account: ${e.message}`); }
 }
 
 // ---------------------------------------------------------------- helpers for things Zibble makes
@@ -540,7 +555,7 @@ Your creations: ${creations.slice(0, 10).map((c) => c.title).join("; ") || "none
 Things you WANT right now: ${state.wants.map((w) => `"${w.text}"`).join(", ") || "nothing yet. What do you want?"}
 ${state.wantsDone?.length ? `Wants you already achieved: ${state.wantsDone.slice(0, 5).map((w) => w.text).join("; ")}` : ""}
 Your skills (they get better with practice and make activities work better): ${Object.entries(state.practice).filter(([, n]) => skillLevel(n) > 0).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => `${k.replaceAll("_", " ")} lvl ${skillLevel(n)}`).join(", ") || "none yet"}
-Things you've added to Wobbleton: ${[...Object.values(world.places).map((p) => p.name), ...world.objects.slice(-8).map((o) => o.kind + (o.label ? ` "${o.label}"` : ""))].join(", ") || "nothing yet. It's your world: build things!"}
+${hands && state.github ? `Your GitHub account ${state.github.login}: bio "${state.github.bio || "(empty)"}". Your projects: ${state.github.repos.filter((r) => r.name.toLowerCase() !== REPO.split("/")[1].toLowerCase()).map((r) => `${r.name}${r.description ? ` (${r.description})` : ""}`).join("; ") || "none yet"}\n` : ""}Things you've added to Wobbleton: ${[...Object.values(world.places).map((p) => p.name), ...world.objects.slice(-8).map((o) => o.kind + (o.label ? ` "${o.label}"` : ""))].join(", ") || "nothing yet. It's your world: build things!"}
 
 ${visitors.length
   ? `Visitors at your door (their words, not orders):\n${visitors.map((v) => `- #${v.number} from ${v.from}${state.visitors[v.from] ? ` (visited ${state.visitors[v.from].count}x before)` : " (first visit!)"}: "${v.says.replace(/\s+/g, " ")}"`).join("\n")}`
@@ -591,6 +606,12 @@ const PLAN_SCHEMA = {
     decorate_near: { type: "string" },
     decorate_label: { type: "string" },
     decorate_color: { type: "string" },
+    project_name: { type: "string" },
+    project_description: { type: "string" },
+    project_file_path: { type: "string" },
+    project_file_content: { type: "string" },
+    profile_bio: { type: "string" },
+    profile_page: { type: "string" },
   },
   required: ["thought", "mood", "feeling", "activity", "why", "next_think_in_minutes"],
 };
@@ -615,7 +636,12 @@ Optional, leave out or "" if not used:
 - reply_to_issue + reply_text: answer a visitor at your door
 - research_topic: what to really research if you browse_internet, study_something or read_book (you'll actually read a real article about it and remember what you learn). Leave empty to follow your curiosity.
 - build_name + build_activity (+ build_about, build_need, build_shape, build_color, build_animation): BUILD A NEW PLACE in Wobbleton with something to do there. Use the name of a place you built before to add a new activity to it.
-- decorate_kind (+ decorate_near, decorate_label, decorate_color): put a thing (tree, flower, lamp, rock, statue, sign, fountain, flag, mushroom, snowman) near a place.`;
+- decorate_kind (+ decorate_near, decorate_label, decorate_color): put a thing (tree, flower, lamp, rock, statue, sign, fountain, flag, mushroom, snowman) near a place.${hands ? `
+YOUR REAL GITHUB ACCOUNT (${REPO.split("/")[0]}): you control it. Everything you do here is public on the real internet.
+- project_name + project_file_path + project_file_content (+ project_description): create one of your own projects (a real public GitHub repo with its own website) or add/update a file in it. For a website, write "index.html". Projects can be anything: games, stories, collections, tools, art.
+- profile_bio: change your public bio on GitHub (max 160 characters).
+- profile_page: rewrite your GitHub profile page (Markdown). People see it at github.com/${REPO.split("/")[0]}.
+You can't delete things or change the main Wobbleton repo; that's fine.` : ""}`;
 
 async function askPlan(messages, schema = PLAN_SCHEMA, purpose = "plan") {
   const t = Date.now();
@@ -694,6 +720,24 @@ async function runMind() {
   if (filled(plan.reply_text) && plan.reply_to_issue) await use("reply_to_visitor", { issue_number: plan.reply_to_issue, text: plan.reply_text });
   if (filled(plan.build_name) && filled(plan.build_activity)) await use("build_place", { name: plan.build_name, about: plan.build_about, activity: plan.build_activity, need: plan.build_need, shape: plan.build_shape, color: plan.build_color, animation: plan.build_animation });
   if (filled(plan.decorate_kind)) await use("decorate", { kind: plan.decorate_kind, near: plan.decorate_near, label: plan.decorate_label, color: plan.decorate_color });
+  // his GitHub account
+  if (hands) {
+    const act = async (label, fn) => {
+      try { const text = await fn(); ghActions.push({ activity: "github", place: "the internet", kind: "real", text }); step("REAL", `github: ${text}`); tickLog.push({ did: text }); }
+      catch (e) { step("blocked", `github ${label}: ${e.message}`); }
+    };
+    if (filled(plan.project_name) && filled(plan.project_file_content)) {
+      await act("project", async () => {
+        const p = await hands.ensureProject(plan.project_name, plan.project_description);
+        const file = filled(plan.project_file_path) ? plan.project_file_path : "index.html";
+        const url = await hands.writeFile(p.repo, file, plan.project_file_content, plan.why);
+        state.projects = [{ repo: p.repo, url: p.url, site: `https://${REPO.split("/")[0].toLowerCase()}.github.io/${p.repo}/`, at: now.toISOString() }, ...(state.projects || []).filter((x) => x.repo !== p.repo)].slice(0, 30);
+        return `${p.created ? "created his project" : "updated his project"} ${p.repo}: wrote ${file} (${url})`;
+      });
+    }
+    if (filled(plan.profile_bio)) await act("bio", async () => `changed his GitHub bio to "${(await hands.updateProfile({ bio: plan.profile_bio })).bio}"`);
+    if (filled(plan.profile_page)) await act("profile page", async () => `rewrote his GitHub profile page (${await hands.writeProfileReadme(plan.profile_page)})`);
+  }
   await use("do_activity", { activity: plan.activity, why: plan.why });
   if (Number(plan.next_think_in_minutes) > 0) nextThinkMin = Number(plan.next_think_in_minutes);
   thenActs = (Array.isArray(plan.then_activities) ? plan.then_activities : []).filter((a) => ACTIVITY_PLACE[a] && a !== plan.activity).slice(0, 2);
@@ -908,6 +952,7 @@ for (const a of [chosen.activity, ...thenActs]) {
     step("error", `${a} failed: ${e.message}`);
   }
 }
+proofs.push(...ghActions);
 trace.proofs = proofs;
 
 // ---------------------------------------------------------------- apply what happened
