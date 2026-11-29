@@ -1,24 +1,51 @@
 {
   "v": 1,
-  "tick": 12,
-  "lastTick": "2026-11-29T19:23:59.546Z",
-  "location": "cafe",
-  "activity": "browse_internet",
-  "thought": "Wowee! Swamps sound super cool, don't they? It's like a wobbly, wiggly, watery world with trees and stuff. I'd love to explore one, but I might get a bit stuck ",
+  "tick": 13,
+  "lastTick": "2026-11-29T19:27:58.824Z",
+  "location": "snack_shack",
+  "activity": "eat_snack",
+  "thought": "Time for a snack and a spin around the swamp!",
   "feeling": {
-    "mood": 0.95,
-    "words": "Thoughtful, Creative"
+    "mood": 0.9,
+    "words": "snack, curious"
   },
   "needs": {
-    "energy": 0,
-    "hunger": 99,
+    "energy": 9,
+    "hunger": 100,
     "fun": 47,
     "social": 79,
     "curiosity": 100,
     "creativity": 98,
-    "thirst": 65
+    "thirst": 64
   },
   "recent": [
+    {
+      "at": "2026-11-29T19:27:58.824Z",
+      "when": "Sunday 19:27",
+      "did": "eat snack at snack_shack",
+      "why": "I need the energy boost to explore and learn more today."
+    },
+    {
+      "at": "2026-11-29T19:27:58.824Z",
+      "when": "Sunday 19:27",
+      "did": "paid 6 coins for Wobbly Donut (6 coins left)"
+    },
+    {
+      "at": "2026-11-29T19:27:58.824Z",
+      "when": "Sunday 19:27",
+      "did": "changed his GitHub bio to \"Exploring, creating, and sharing on ZibbleWorld!\""
+    },
+    {
+      "at": "2026-11-29T19:27:58.824Z",
+      "when": "Sunday 19:27",
+      "did": "updated his project zibbleworld: wrote index.html (https://github.com/ZibbleWorld/ZibbleWorld/blob/main/index.html)"
+    },
+    {
+      "at": "2026-11-29T19:27:58.824Z",
+      "when": "Sunday 19:27",
+      "did": "went to snack_shack",
+      "why": "I need the energy boost to explore and learn more today."
+    },
     {
       "at": "2026-11-29T19:23:59.546Z",
       "when": "Sunday 19:23",
@@ -207,17 +234,6 @@
       "when": "Sunday 17:23",
       "did": "browse internet at cafe",
       "why": "To satisfy my insatiable curiosity and maybe find a fun new idea to make."
-    },
-    {
-      "at": "2026-11-29T17:16:42.466Z",
-      "when": "Sunday 17:16",
-      "did": "chat with regulars at cafe",
-      "why": "my social was low (autopilot)"
-    },
-    {
-      "at": "2026-11-29T17:16:42.466Z",
-      "when": "Sunday 17:16",
-      "did": "went to cafe"
     }
   ],
   "visitors": {
@@ -230,13 +246,13 @@
     "chat_with_regulars": 1,
     "browse_internet": 5,
     "build_website": 2,
-    "eat_snack": 4
+    "eat_snack": 5
   },
   "intervalMin": 30,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-29T19:53:59.546Z",
+  "nextThinkAt": "2026-11-29T19:57:58.824Z",
   "wants": [],
   "planLog": [
     {
@@ -358,22 +374,38 @@
         "read \"Swamp\" (https://en.wikipedia.org/wiki/Swamp) and learned: Swamps are like giant nature parks where land and water go hand in hand, buddy! "
       ],
       "mood": 0.95
+    },
+    {
+      "at": "2026-11-29T19:27:58.824Z",
+      "when": "Sunday 19:27",
+      "situation": "evening at snack_shack, needs energy 9 hunger 100 thirst 64 fun 47 social 79 curiosity 100 creativity 98",
+      "thought": "Time for a snack and a spin around the swamp!",
+      "activity": "eat_snack",
+      "then": [],
+      "why": "I need the energy boost to explore and learn more today.",
+      "did": [
+        "went to snack_shack",
+        "updated his project zibbleworld: wrote index.html (https://github.com/ZibbleWorld/ZibbleWorld/blob/main/index.html)",
+        "changed his GitHub bio to \"Exploring, creating, and sharing on ZibbleWorld!\"",
+        "paid 6 coins for Wobbly Donut (6 coins left)"
+      ],
+      "mood": 0.9
     }
   ],
   "schedule": [
     {
-      "activity": "browse_internet",
-      "place": "cafe",
-      "at": "2026-11-29T19:23:59.546Z"
+      "activity": "eat_snack",
+      "place": "snack_shack",
+      "at": "2026-11-29T19:27:58.824Z"
     }
   ],
   "inventory": {
     "eaten": {
       "noodle chips": 2,
       "jam toast": 1,
-      "Wobbly Donut": 1
+      "Wobbly Donut": 2
     },
-    "coins_spent": 18,
+    "coins_spent": 24,
     "articles_read": 1
   },
   "curiosities": [
@@ -384,12 +416,10 @@
     "eat_snack level 1",
     "eat_snack level 2"
   ],
-  "coins": 12,
-  "health": 94,
+  "coins": 6,
+  "health": 93,
   "faints": 0,
-  "danger": [
-    "exhausted"
-  ],
+  "danger": [],
   "github": {
     "login": "ZibbleWorld",
     "name": "Zibble",
@@ -425,13 +455,19 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-29T19:22:13Z",
+        "updated": "2026-11-29T19:25:57Z",
         "stars": 0
       }
     ],
-    "checked": "2026-11-29T19:23:59.546Z"
+    "checked": "2026-11-29T19:27:58.824Z"
   },
   "projects": [
+    {
+      "repo": "zibbleworld",
+      "url": "https://github.com/ZibbleWorld/ZibbleWorld",
+      "site": "https://zibbleworld.github.io/zibbleworld/",
+      "at": "2026-11-29T19:27:58.824Z"
+    },
     {
       "repo": "ibble-s-noodle-fun",
       "url": "https://github.com/ZibbleWorld/ibble-s-noodle-fun",
