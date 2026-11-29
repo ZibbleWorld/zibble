@@ -1,12 +1,12 @@
 {
   "v": 1,
-  "tick": 61,
-  "lastTick": "2026-11-29T23:37:03.813Z",
+  "tick": 62,
+  "lastTick": "2026-11-29T23:42:01.320Z",
   "location": "home",
   "activity": "cook_and_eat",
-  "thought": "My tummy is rumbling louder than a propeller engine in a storm! I need to cook some spicy radish noodles before I turn into a puddle of regret.",
+  "thought": "My empty bag is shivering in fear! I must summon the spicy radish noodles immediately before my noodle-soul leaves my body!",
   "feeling": {
-    "mood": 0,
+    "mood": 0.8,
     "words": "hungry and wobbly"
   },
   "needs": {
@@ -16,9 +16,20 @@
     "social": 100,
     "curiosity": 100,
     "creativity": 100,
-    "thirst": 67
+    "thirst": 66
   },
   "recent": [
+    {
+      "at": "2026-11-29T23:42:01.320Z",
+      "when": "Sunday 23:42",
+      "did": "cook and eat at home",
+      "why": "Hunger is at 95%! Snacks are the most important fuel in Wobbleton. I need to cook something from my mushroom house kitchen right now to satisfy this growling beast."
+    },
+    {
+      "at": "2026-11-29T23:42:01.320Z",
+      "when": "Sunday 23:42",
+      "did": "went to cook, but his bag has no food. Still hungry!"
+    },
     {
       "at": "2026-11-29T23:37:03.813Z",
       "when": "Sunday 23:37",
@@ -221,17 +232,6 @@
       "at": "2026-11-29T23:02:10.969Z",
       "when": "Sunday 23:02",
       "did": "read \"Down to Earth (Stevie Wonder album)\" (https://en.wikipedia.org/wiki/Down_to_Earth_(Stevie_Wonder_album)) and learned: Oh my gooey goodness! It says this ‘Down to Earth’ album was Stevie Wonder’s number six! That’s a whole heap of songs, I reckon."
-    },
-    {
-      "at": "2026-11-29T23:02:10.969Z",
-      "when": "Sunday 23:02",
-      "did": "went to cook, but his bag has no food. Still hungry!"
-    },
-    {
-      "at": "2026-11-29T22:57:12.682Z",
-      "when": "Sunday 22:57",
-      "did": "cook and eat at home",
-      "why": "Hunger is at 98% (desperate!). I need to make a noodle dish from whatever ingredients I can find in my mind. Snacks first!"
     }
   ],
   "visitors": {
@@ -252,14 +252,14 @@
     "plant_seeds": 1,
     "drink_water": 1,
     "work_shift_at_snack_shack": 1,
-    "cook_and_eat": 9,
+    "cook_and_eat": 10,
     "talk_to_ducks": 5
   },
   "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-29T23:41:03.813Z",
+  "nextThinkAt": "2026-11-29T23:46:01.320Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -267,20 +267,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-29T20:27:49.145Z",
-      "when": "Sunday 20:27",
-      "situation": "evening at cafe, needs energy 0 hunger 98 thirst 54 fun 47 social 79 curiosity 100 creativity 100",
-      "thought": "I wonder what shows RTÉ2 had on that first day... maybe they had some silly cartoons!",
-      "activity": "browse_internet",
-      "then": [],
-      "why": "Learn about RTÉ2's first broadcasts and what kinds of shows they had. Maybe there were some silly cartoons!",
-      "did": [
-        "went to cafe",
-        "read \"List of programmes broadcast by RTÉ2\" (https://en.wikipedia.org/wiki/List_of_programmes_broadcast_by_RT%C3%892) and learned: RTÉ2 is a channel that's had many names, like RTÉ 2 and Network 2, before it settled on RTÉ2."
-      ],
-      "mood": 0.8
-    },
     {
       "at": "2026-11-29T20:31:43.797Z",
       "when": "Sunday 20:31",
@@ -759,13 +745,26 @@
         "went to cook, but his bag has no food. Still hungry!"
       ],
       "mood": 0
+    },
+    {
+      "at": "2026-11-29T23:42:01.320Z",
+      "when": "Sunday 23:42",
+      "situation": "night at home, needs energy 48 hunger 95 thirst 66 fun 100 social 100 curiosity 100 creativity 100",
+      "thought": "My empty bag is shivering in fear! I must summon the spicy radish noodles immediately before my noodle-soul leaves my body!",
+      "activity": "cook_and_eat",
+      "then": [],
+      "why": "Hunger is at 95%! Snacks are the most important fuel in Wobbleton. I need to cook something from my mushroom house kitchen right now to satisfy this growling be",
+      "did": [
+        "went to cook, but his bag has no food. Still hungry!"
+      ],
+      "mood": 0.8
     }
   ],
   "schedule": [
     {
       "activity": "cook_and_eat",
       "place": "home",
-      "at": "2026-11-29T23:37:03.813Z"
+      "at": "2026-11-29T23:42:01.320Z"
     }
   ],
   "inventory": {
@@ -805,7 +804,7 @@
     "cook_and_eat level 3"
   ],
   "coins": 14,
-  "health": 88,
+  "health": 89,
   "faints": 0,
   "danger": [],
   "github": {
@@ -859,7 +858,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-29T23:31:41Z",
+        "updated": "2026-11-29T23:42:00Z",
         "stars": 1
       },
       {
@@ -903,7 +902,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-29T23:37:03.813Z"
+    "checked": "2026-11-29T23:42:01.320Z"
   },
   "projects": [
     {
@@ -982,7 +981,7 @@
     "code": 1,
     "desc": "mostly clear",
     "kind": "clear",
-    "at": "2026-11-29T23:37:03.908Z",
+    "at": "2026-11-29T23:42:01.381Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-29T23:31:42.462Z",
@@ -1058,6 +1057,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-29T23:42:01.320Z",
+      "text": "The hunger monster is banging on my noodle ribs! It's louder than the propeller hat spinning! I will conjure up some spicy radish noodles and wobbly dumplings with extra cheese. Once I eat, that hunger monster will retreat, and I can return to my important business of hosting a snack exchange. Snacks first, questions later!",
+      "focus": ""
+    },
+    {
       "at": "2026-11-29T23:37:03.813Z",
       "text": "Greetings, empty bag of mine! You are the reason for my current distress. But fear not! The kitchen at home holds the secrets to spicy radish noodles and wobbly dumplings with extra cheese. Once I eat, that hunger monster will retreat, and I can return to my important business of hosting a snack exchange.",
       "focus": "After eating, I must talk to Doris about her secret duck parliament before she decides to ban me for loitering."
@@ -1081,11 +1085,6 @@
       "at": "2026-11-29T23:17:15.428Z",
       "text": "Okay Zibble, focus! My bag is empty as a duck's head, but magic happens in kitchen! I'll conjure up some spicy radish noodles and a few wobbly dumplings. If I eat fast enough, maybe the hunger monster will go away before it swallows my socks!",
       "focus": "Talk to Doris about her Parliament secrets so I don't lose track of time while eating."
-    },
-    {
-      "at": "2026-11-29T23:12:07.987Z",
-      "text": "The visitors from ZibbleWorld are saying weird things like 'hey dude' and asking me to add things I can't bro... What does 'bro' mean? Is it a noodle type? I must ignore them for now and focus on my real friends! Doris the duck is waiting with her Parliament secrets. If I talk to her, maybe she'll tell me where the best radishes grow!",
-      "focus": "Explore New Areas: Take a wobbly stroll through the less explored parts of Wobbleton to discover new locations and possibly find hidden items."
     }
   ],
   "secondThoughts": [
