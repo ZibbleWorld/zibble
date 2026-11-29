@@ -1202,7 +1202,7 @@ cv.addEventListener('mousedown', () => {
   if (!ghost.on) return;
   if (document.pointerLockElement === cv) { tryBoop(); return; }
   ghost.drag = true;
-  try { cv.requestPointerLock(); } catch {}
+  try { cv.requestPointerLock()?.catch?.(() => {}); } catch {} // some embedded browsers refuse; drag-to-look still works
 });
 addEventListener('mouseup', () => (ghost.drag = false));
 addEventListener('mousemove', (e) => {
