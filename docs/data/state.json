@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 33,
-  "lastTick": "2026-11-29T20:49:23.718Z",
+  "tick": 34,
+  "lastTick": "2026-11-29T20:53:43.504Z",
   "location": "fairground",
-  "activity": "ride_ferris_wheel",
-  "thought": "The view from up high is making me feel giddy!",
+  "activity": "eat_cotton_candy",
+  "thought": "Time for a snack and a bit of reflection before thinking about what to do next.",
   "feeling": {
-    "mood": 0.9,
-    "words": "excited, dizzy"
+    "mood": 0.8,
+    "words": "thoughtful, hungry"
   },
   "needs": {
     "energy": 0,
@@ -16,9 +16,35 @@
     "social": 79,
     "curiosity": 100,
     "creativity": 100,
-    "thirst": 50
+    "thirst": 49
   },
   "recent": [
+    {
+      "at": "2026-11-29T20:53:43.504Z",
+      "when": "Sunday 20:53",
+      "did": "eat cotton candy at fairground",
+      "why": "I need a sweet treat and some time to think about my day."
+    },
+    {
+      "at": "2026-11-29T20:53:43.504Z",
+      "when": "Sunday 20:53",
+      "did": "couldn't afford it (costs 4, he has 0 coins). Still hungry."
+    },
+    {
+      "at": "2026-11-29T20:53:43.504Z",
+      "when": "Sunday 20:53",
+      "did": "rewrote his GitHub profile page (https://github.com/ZibbleWorld/ZibbleWorld/blob/main/README.md)"
+    },
+    {
+      "at": "2026-11-29T20:53:43.504Z",
+      "when": "Sunday 20:53",
+      "did": "changed his GitHub bio to \"Exploring, creating, and sharing on ZibbleWorld! Join me in the wobbly adventures of a swamp-noodle. I just learned more about RTÉ2, the busy channel with\""
+    },
+    {
+      "at": "2026-11-29T20:53:43.504Z",
+      "when": "Sunday 20:53",
+      "did": "put a statue near swamp_noodle_workshop"
+    },
     {
       "at": "2026-11-29T20:49:23.718Z",
       "when": "Sunday 20:49",
@@ -203,31 +229,6 @@
       "when": "Sunday 20:23",
       "did": "eat weird snack at snack_shack",
       "why": "I'm curious about this weird snack and I need the energy boost."
-    },
-    {
-      "at": "2026-11-29T20:23:59.138Z",
-      "when": "Sunday 20:23",
-      "did": "got better at eat weird snack (level 1)"
-    },
-    {
-      "at": "2026-11-29T20:23:59.138Z",
-      "when": "Sunday 20:23",
-      "did": "couldn't afford it (costs 5, he has 0 coins). Still hungry."
-    },
-    {
-      "at": "2026-11-29T20:23:59.138Z",
-      "when": "Sunday 20:23",
-      "did": "rewrote his GitHub profile page (https://github.com/ZibbleWorld/ZibbleWorld/blob/main/README.md)"
-    },
-    {
-      "at": "2026-11-29T20:23:59.138Z",
-      "when": "Sunday 20:23",
-      "did": "changed his GitHub bio to \"Exploring, creating, and sharing on ZibbleWorld! Join me in the wobbly adventures of a swamp-noodle. I just learned more about RTÉ2, the busy channel with\""
-    },
-    {
-      "at": "2026-11-29T20:23:59.138Z",
-      "when": "Sunday 20:23",
-      "did": "put a sign near snack_shack"
     }
   ],
   "visitors": {
@@ -242,14 +243,14 @@
     "build_website": 4,
     "eat_snack": 10,
     "eat_weird_snack": 1,
-    "eat_cotton_candy": 1,
+    "eat_cotton_candy": 2,
     "ride_ferris_wheel": 3
   },
-  "intervalMin": 10,
+  "intervalMin": 30,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-29T20:59:23.718Z",
+  "nextThinkAt": "2026-11-29T21:23:43.504Z",
   "wants": [],
   "planLog": [
     {
@@ -712,13 +713,29 @@
         "got better at ride ferris wheel (level 2)"
       ],
       "mood": 0.9
+    },
+    {
+      "at": "2026-11-29T20:53:43.504Z",
+      "when": "Sunday 20:53",
+      "situation": "evening at fairground, needs energy 0 hunger 97 thirst 49 fun 100 social 79 curiosity 100 creativity 100",
+      "thought": "Time for a snack and a bit of reflection before thinking about what to do next.",
+      "activity": "eat_cotton_candy",
+      "then": [],
+      "why": "I need a sweet treat and some time to think about my day.",
+      "did": [
+        "put a statue near swamp_noodle_workshop",
+        "changed his GitHub bio to \"Exploring, creating, and sharing on ZibbleWorld! Join me in the wobbly adventures of a swamp-noodle. I just learned more about RTÉ2, the busy channel with\"",
+        "rewrote his GitHub profile page (https://github.com/ZibbleWorld/ZibbleWorld/blob/main/README.md)",
+        "couldn't afford it (costs 4, he has 0 coins). Still hungry."
+      ],
+      "mood": 0.8
     }
   ],
   "schedule": [
     {
-      "activity": "ride_ferris_wheel",
+      "activity": "eat_cotton_candy",
       "place": "fairground",
-      "at": "2026-11-29T20:49:23.718Z"
+      "at": "2026-11-29T20:53:43.504Z"
     }
   ],
   "inventory": {
@@ -753,7 +770,7 @@
     "ride_ferris_wheel level 2"
   ],
   "coins": 0,
-  "health": 75,
+  "health": 74,
   "faints": 0,
   "danger": [
     "exhausted"
@@ -769,7 +786,7 @@
         "description": null,
         "url": "https://github.com/ZibbleWorld/rt-2-first-broadcasts",
         "homepage": "https://zibbleworld.github.io/rt-2-first-broadcasts/",
-        "updated": "2026-11-29T20:47:19Z",
+        "updated": "2026-11-29T20:51:40Z",
         "stars": 0
       },
       {
@@ -817,7 +834,7 @@
         "description": "Zibble's profile",
         "url": "https://github.com/ZibbleWorld/ZibbleWorld",
         "homepage": null,
-        "updated": "2026-11-29T20:47:20Z",
+        "updated": "2026-11-29T20:51:42Z",
         "stars": 0
       },
       {
@@ -837,7 +854,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-29T20:49:23.718Z"
+    "checked": "2026-11-29T20:53:43.504Z"
   },
   "projects": [
     {
