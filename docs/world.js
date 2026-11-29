@@ -20,6 +20,7 @@ const PLACES = {
   plaza:       { pos: [0, 0, 0],     stand: [2.5, 0, 3],     label: 'PLAZA',         acts: ['dance', 'people_watch', 'juggle', 'use_vending_machine', 'build_something_new'] },
   snack_shack: { pos: [2, 0, 21],    stand: [2, 0, 17],      label: 'SNACK SHACK',   acts: ['eat_snack', 'eat_weird_snack', 'sell_at_market'] },
   gallery:     { pos: [-28, 0, -1],  stand: [-24, 0, 0],     label: 'GALLERY',       acts: ['admire_my_work', 'rearrange_gallery'] },
+  store:       { pos: [-9, 0, 22],   stand: [-7.6, 0, 18.1], label: "OLD TOM'S STORE", acts: ['buy_for_town', 'browse_the_shelves'] },
   clock_tower: { pos: [-7, 0, -9],   stand: [-5, 0, -5.8],   label: 'CLOCK TOWER',   acts: ['check_the_time', 'ring_the_bell'] },
   fairground:  { pos: [-20, 0, 34],  stand: [-17.7, 0, 30.1], label: 'FAIRGROUND',   acts: ['ride_ferris_wheel', 'eat_cotton_candy'] },
   garden:      { pos: [-38, 0, 12],  stand: [-33.7, 0, 10.6], label: 'GARDEN',       acts: ['plant_seeds', 'water_plants', 'pick_vegetables'] },
@@ -43,7 +44,7 @@ const ANIM = {
   ride_ferris_wheel: 'dance', eat_cotton_candy: 'eat', water_plants: 'sweep', pick_vegetables: 'sweep',
   go_fishing: 'throw', watch_the_sea: 'stargaze', forage_mushrooms: 'sweep', hug_a_tree: 'admire',
   play_video_games: 'type', challenge_the_claw_machine: 'chat',
-  build_something_new: 'paint', work_shift_at_cafe: 'chat', work_shift_at_library: 'sweep', work_shift_at_snack_shack: 'sweep',
+  buy_for_town: 'chat', browse_the_shelves: 'admire', build_something_new: 'paint', work_shift_at_cafe: 'chat', work_shift_at_library: 'sweep', work_shift_at_snack_shack: 'sweep',
   cook_and_eat: 'eat', drink_water: 'eat', use_vending_machine: 'chat', sell_at_market: 'chat', plant_seeds: 'sweep',
 };
 
@@ -332,6 +333,20 @@ function buildClockTower() {
   return g;
 }
 
+// ---- Old Tom's General Store
+function buildStore() {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.BoxGeometry(6, 3.4, 4.6), toon('#c98b52'), 0, 1.7, 0));
+  const roof = mesh(new THREE.CylinderGeometry(0.01, 4.3, 2, 4, 1), toon('#3aa35a'), 0, 4.4, 0); roof.rotation.y = Math.PI / 4; roof.scale.z = 0.8; g.add(roof);
+  for (let i = 0; i < 6; i++) g.add(mesh(new THREE.BoxGeometry(1.05, 0.25, 0.9), toon(i % 2 ? '#ffffff' : '#e63946'), -2.6 + i * 1.05, 3.1, 2.65)); // striped awning
+  g.add(mesh(new THREE.BoxGeometry(1.2, 2.1, 0.2), toon('#6b4a2e'), 0, 1.05, 2.35));
+  for (const x of [-2, 2]) g.add(mesh(new THREE.PlaneGeometry(1.4, 1.1), glowMat('#fff3c4', '#ffd98a'), x, 1.8, 2.32));
+  g.add(mesh(new THREE.BoxGeometry(1.4, 0.5, 0.6), toon('#a77b52'), 2.6, 0.25, 3.2)); // crate of goods
+  g.add(mesh(new THREE.SphereGeometry(0.2, 8, 6), toon('#ff7eb6'), 2.4, 0.65, 3.2));
+  g.add(mesh(new THREE.SphereGeometry(0.2, 8, 6), toon('#ffd166'), 2.8, 0.65, 3.2));
+  return g;
+}
+
 // ---- vending machines around town (the plaza one is where he buys)
 function buildVending(color) {
   const g = new THREE.Group();
@@ -429,7 +444,7 @@ function buildArcade() {
   return g;
 }
 
-const BUILDERS = { fairground: buildFairground, garden: buildGarden, dock: buildDock, forest: buildForest, arcade: buildArcade, clock_tower: buildClockTower, home: buildHome, cafe: buildCafe, studio: buildStudio, library: buildLibrary, tower: buildTower, pond: buildPond, plaza: buildPlaza, snack_shack: buildSnack, gallery: buildGallery };
+const BUILDERS = { store: buildStore, fairground: buildFairground, garden: buildGarden, dock: buildDock, forest: buildForest, arcade: buildArcade, clock_tower: buildClockTower, home: buildHome, cafe: buildCafe, studio: buildStudio, library: buildLibrary, tower: buildTower, pond: buildPond, plaza: buildPlaza, snack_shack: buildSnack, gallery: buildGallery };
 const animated = [];
 for (const [k, p] of Object.entries(PLACES)) {
   const b = BUILDERS[k]();
@@ -437,7 +452,7 @@ for (const [k, p] of Object.entries(PLACES)) {
   if (k !== 'pond' && k !== 'plaza' && k !== 'tower') b.lookAt(0, 0, 0); // fronts face the plaza
   scene.add(b);
   b.traverse((o) => { if (o.userData.flag || o.userData.spin) animated.push(o); });
-  const top = { home: 6.2, cafe: 7, studio: 7, library: 5.8, tower: 13.4, pond: 2.4, plaza: 6.5, snack_shack: 6.6, gallery: 5.3, clock_tower: 15.3, fairground: 14, garden: 4.2, dock: 4.4, forest: 9, arcade: 7.6 }[k];
+  const top = { home: 6.2, cafe: 7, studio: 7, library: 5.8, tower: 13.4, pond: 2.4, plaza: 6.5, snack_shack: 6.6, gallery: 5.3, clock_tower: 15.3, store: 6.4, fairground: 14, garden: 4.2, dock: 4.4, forest: 9, arcade: 7.6 }[k];
   const l = label(p.label, 1.1);
   l.position.set(p.pos[0], top, p.pos[2]);
   scene.add(l);
@@ -556,6 +571,49 @@ function buildObject(o) {
       if (o.label) { const b = signBoard(o.label, 'rgba(255,250,235,.95)'); b.scale.setScalar(0.35); b.position.set(0, 0.95, 0.12); g.add(b); }
       break;
     }
+    case 'bench': {
+      const wood = toon('#a0764c');
+      g.add(mesh(new THREE.BoxGeometry(2.4, 0.15, 0.7), wood, 0, 0.6, 0));
+      g.add(mesh(new THREE.BoxGeometry(2.4, 0.6, 0.12), wood, 0, 1.05, -0.3));
+      for (const x of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(0.12, 0.6, 0.6), toon('#2b2340'), x, 0.3, 0));
+      break;
+    }
+    case 'picnic_table': {
+      const wood = toon('#c98b52');
+      g.add(mesh(new THREE.BoxGeometry(2.4, 0.15, 1.1), wood, 0, 1, 0));
+      for (const z of [-0.95, 0.95]) g.add(mesh(new THREE.BoxGeometry(2.4, 0.12, 0.4), wood, 0, 0.55, z));
+      for (const x of [-0.9, 0.9]) { const l = mesh(new THREE.BoxGeometry(0.12, 1, 2.2), wood, x, 0.5, 0); g.add(l); }
+      g.add(mesh(new THREE.SphereGeometry(0.15, 8, 6), toon('#e63946'), 0.3, 1.15, 0.1));
+      break;
+    }
+    case 'swing': {
+      const frame = toon('#7a4a24');
+      for (const x of [-1.2, 1.2]) { const a = mesh(new THREE.CylinderGeometry(0.08, 0.08, 3), frame, x, 1.5, 0); g.add(a); }
+      const top = mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.5), frame, 0, 3, 0); top.rotation.z = Math.PI / 2; g.add(top);
+      const seat = new THREE.Group(); seat.position.y = 3;
+      for (const x of [-0.35, 0.35]) seat.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 2.2), toon('#ddd'), x, -1.1, 0));
+      seat.add(mesh(new THREE.BoxGeometry(0.9, 0.08, 0.4), toon(c), 0, -2.2, 0));
+      seat.userData.swing = true; g.add(seat);
+      break;
+    }
+    case 'birdhouse': {
+      g.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 2), toon('#7a4a24'), 0, 1, 0));
+      g.add(mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), toon(c), 0, 2.3, 0));
+      const r = mesh(new THREE.ConeGeometry(0.55, 0.4, 4), toon('#e63946'), 0, 2.8, 0); r.rotation.y = Math.PI / 4; g.add(r);
+      g.add(mesh(new THREE.CircleGeometry(0.1, 10), basic('#111'), 0, 2.35, 0.31));
+      break;
+    }
+    case 'campfire': {
+      for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; g.add(mesh(new THREE.SphereGeometry(0.22, 6, 5), toon('#9aa0a6'), Math.cos(a) * 0.7, 0.12, Math.sin(a) * 0.7)); }
+      for (let i = 0; i < 3; i++) { const l = mesh(new THREE.CylinderGeometry(0.07, 0.07, 1), toon('#7a4a24'), 0, 0.15, 0); l.rotation.set(Math.PI / 2, i, 0); g.add(l); }
+      const fire = mesh(new THREE.ConeGeometry(0.35, 0.9, 8), glowMat('#ff9f1c', '#ffcc33'), 0, 0.6, 0); fire.userData.flicker = true; g.add(fire);
+      break;
+    }
+    case 'telescope': {
+      for (let i = 0; i < 3; i++) { const l = mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.6), toon('#2b2340'), Math.cos(i * 2.1) * 0.3, 0.75, Math.sin(i * 2.1) * 0.3); l.rotation.z = Math.cos(i * 2.1) * 0.3; l.rotation.x = Math.sin(i * 2.1) * 0.3; g.add(l); }
+      const tube = mesh(new THREE.CylinderGeometry(0.13, 0.2, 1.4, 12), toon('#c0c0c8'), 0, 1.75, 0.2); tube.rotation.x = -0.9; g.add(tube);
+      break;
+    }
     case 'snowman': g.add(mesh(new THREE.SphereGeometry(0.8, 14, 12), toon('#ffffff'), 0, 0.7, 0)); g.add(mesh(new THREE.SphereGeometry(0.55, 14, 12), toon('#ffffff'), 0, 1.75, 0)); g.add(mesh(new THREE.SphereGeometry(0.4, 14, 12), toon('#ffffff'), 0, 2.5, 0)); { const n = mesh(new THREE.ConeGeometry(0.08, 0.4, 8), toon('#ff9f1c'), 0, 2.5, 0.5); n.rotation.x = Math.PI / 2; g.add(n); } break;
   }
   g.position.set(o.pos[0], 0, o.pos[1]);
@@ -608,7 +666,7 @@ function syncWorld(w) {
       }
     }
   }
-  customGroup.traverse((o) => { if (o.userData.flag && !animated.includes(o)) animated.push(o); });
+  customGroup.traverse((o) => { if ((o.userData.flag || o.userData.swing || o.userData.flicker) && !animated.includes(o)) animated.push(o); });
 }
 
 // ------------------------------------------------------------------ wildlife and ambient life
@@ -778,7 +836,17 @@ function buildToad() {
   g.add(mesh(new THREE.SphereGeometry(0.36, 12, 10), toon('#ffffff'), 0, 1.72, 0.05));
   return g;
 }
-for (const [id, make, place, side] of [['mabel', buildCapybara, 'cafe', -1], ['hoot', buildOwl, 'library', 1], ['biscuit', buildToad, 'snack_shack', 1]]) {
+function buildTortoise() {
+  const g = new THREE.Group();
+  const shell = mesh(new THREE.SphereGeometry(0.8, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), toon('#5a7a3a'), 0, 0.35, 0); shell.scale.set(1, 0.85, 1.15); g.add(shell);
+  for (let i = 0; i < 5; i++) g.add(mesh(new THREE.CircleGeometry(0.16, 6), toon('#7a9a4a'), Math.cos(i * 1.25) * 0.45, 0.85, Math.sin(i * 1.25) * 0.45).rotateX(-Math.PI / 2));
+  g.add(mesh(new THREE.SphereGeometry(0.3, 12, 10), toon('#9bb07a'), 0, 0.55, 1.0));
+  for (const x of [-0.12, 0.12]) g.add(mesh(new THREE.SphereGeometry(0.05, 6, 6), basic('#111'), x, 0.64, 1.25));
+  g.add(mesh(new THREE.TorusGeometry(0.1, 0.02, 6, 12), toon('#c0c0c8'), -0.12, 0.64, 1.27)); // monocle
+  for (const [x, z] of [[-0.55, 0.5], [0.55, 0.5], [-0.55, -0.5], [0.55, -0.5]]) g.add(mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.35), toon('#9bb07a'), x, 0.17, z));
+  return g;
+}
+for (const [id, make, place, side] of [['mabel', buildCapybara, 'cafe', -1], ['hoot', buildOwl, 'library', 1], ['biscuit', buildToad, 'snack_shack', 1], ['tom', buildTortoise, 'store', 1]]) {
   const m = make(); m.position.copy(npcSpot(place, side)); m.lookAt(0, 0, 0); scene.add(m); npcModels[id] = m;
 }
 // Doris is the duck with the crown; Pip is the town cat; Gerald is the garden scarecrow
@@ -1450,7 +1518,7 @@ function frame() {
   const t = clock.elapsedTime;
   update(dt, t);
   ducks.forEach(({ d, r, sp, ph }) => { const a = t * sp + ph; d.position.set(Math.cos(a) * r, Math.sin(t * 2 + ph) * 0.05, Math.sin(a) * r); d.rotation.y = -a; });
-  animated.forEach((o) => { if (o.userData.spin) o.rotation.y += dt * 0.8; if (o.userData.flag) o.rotation.y = Math.sin(t * 3) * 0.3; });
+  animated.forEach((o) => { if (o.userData.spin) o.rotation.y += dt * 0.8; if (o.userData.flag) o.rotation.y = Math.sin(t * 3) * 0.3; if (o.userData.swing) o.rotation.x = Math.sin(t * 1.6) * 0.45; if (o.userData.flicker) o.scale.set(1 + Math.sin(t * 17) * 0.08, 1 + Math.sin(t * 13) * 0.18, 1); });
   blinkers.forEach((b) => (b.visible = Math.sin(t * 4) > 0));
   updateClock(t);
   updateLife(dt, t);

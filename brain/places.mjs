@@ -24,6 +24,14 @@ export const CROPS = {
 };
 export const PLOTS = 6;
 
+// Old Tom's General Store: things Zibble can buy and place anywhere in Wobbleton (prices in coins).
+export const CATALOG = {
+  rock: 2, flower: 3, mushroom: 4, flag: 5, sign: 5, tree: 6, snowman: 6, lamp: 8,
+  birdhouse: 10, campfire: 10, bench: 12, picnic_table: 15, swing: 18, telescope: 25, statue: 30, fountain: 40,
+};
+// Building a whole new place needs materials.
+export const BUILD_COST = 25;
+
 // Jobs: a shift pays real coins (more as he gets better at it), but only while the place is open (Wobbleton time).
 export const JOBS = {
   work_shift_at_cafe: { job: "barista", boss: "mabel", pay: 14, open: 7, close: 22 },
@@ -141,6 +149,13 @@ export const PLACES = {
     acts: {
       play_video_games: { fun: 40, energy: -10 },
       challenge_the_claw_machine: { fun: 25, social: 5 },
+    },
+  },
+  store: {
+    about: "Old Tom's General Store. A creaky shop full of things for your town: benches, lamps, swings, statues, fountains...",
+    acts: {
+      buy_for_town: { creativity: 15, fun: 10 }, // buys an item from the catalog and puts it up somewhere in Wobbleton
+      browse_the_shelves: { curiosity: 10, fun: 5 },
     },
   },
   gallery: {

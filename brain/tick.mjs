@@ -13,7 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PLACES, NEEDS, DECAY_PER_HOUR, SLEEP_ACTS, PRICES, CROPS, PLOTS, JOBS } from "./places.mjs";
+import { PLACES, NEEDS, DECAY_PER_HOUR, SLEEP_ACTS, PRICES, CROPS, PLOTS, JOBS, CATALOG, BUILD_COST } from "./places.mjs";
 import { fetchWeather } from "./weather.mjs";
 import { systemInfo, research, randomArticle, moonPhase, catchFish, forage, harvest, arcadeScore, weighted } from "./life.mjs";
 import { createGitHub } from "./github.mjs";
@@ -81,6 +81,14 @@ state.curiosities ??= [];
 const town = load("town.json", { neighbours: {} });
 town.neighbours ??= {};
 town.log ??= [];
+// new neighbours move in here (added once; after that they live in town.json like everyone else)
+town.neighbours.tom ??= {
+  name: "Old Tom", species: "tortoise", place: "store",
+  role: "owner of the General Store (sells benches, lamps, swings, statues and more for the town)",
+  personality: "Ancient, unhurried and kind. Remembers every customer and every item ever sold. Gives little discounts to people who listen to his stories.",
+  voice: "Slow and warm, full of rambling stories that start with 'Back in my day...'",
+  friendship: 5, memories: [], lastLine: null, lastTalk: null,
+};
 
 // Places and things Zibble has added to Wobbleton himself.
 const world = load("world.json", { places: {}, objects: [] });
@@ -90,8 +98,8 @@ for (const [id, p] of Object.entries(world.places)) PLACES[id] = { about: p.abou
 
 const SHAPES = ["hut", "tower", "dome", "tent", "pyramid", "stage", "tree_house"];
 const ANIMS = ["idle", "dance", "read", "eat", "chat", "paint", "type", "sleep", "yell", "juggle", "stargaze", "throw", "admire", "sweep"];
-const DECOR = ["tree", "flower", "lamp", "rock", "statue", "sign", "fountain", "flag", "mushroom", "snowman"];
-const BASE_POS = { home: [-17, 9], cafe: [16, -9], studio: [-15, -12], library: [0, -21], pond: [15, 12], tower: [27, 1], plaza: [0, 0], snack_shack: [2, 21], gallery: [-28, -1], clock_tower: [-7, -9],
+const DECOR = Object.keys(CATALOG); // everything Old Tom sells
+const BASE_POS = { store: [-9, 22], home: [-17, 9], cafe: [16, -9], studio: [-15, -12], library: [0, -21], pond: [15, 12], tower: [27, 1], plaza: [0, 0], snack_shack: [2, 21], gallery: [-28, -1], clock_tower: [-7, -9],
   fairground: [-20, 34], garden: [-38, 12], dock: [36, 24], forest: [-30, -32], arcade: [30, -26] };
 const ISLAND_R = 50;
 const COLORS = { red: "#e63946", orange: "#ff9f43", yellow: "#ffd166", green: "#3aa35a", lime: "#8be04e", teal: "#5ee7df", blue: "#3d7dd8", purple: "#7b4bd1", pink: "#ff7eb6", brown: "#a77b52", white: "#f7f3ee", black: "#2b2340", grey: "#9aa0a6", gray: "#9aa0a6", gold: "#f1c40f" };
@@ -478,8 +486,10 @@ tools.push(
       return `You can now ${act.replaceAll("_", " ")} at ${own.name}.`;
     }
     if (Object.keys(world.places).length >= 20) return "Wobbleton is full! (20 places you built). Add activities to your places instead.";
+    if (state.coins < BUILD_COST) { built = false; return `Building a new place needs ${BUILD_COST} coins of materials (you have ${state.coins}). Work a shift or sell crops first.`; }
     const pos = freeSpot(9, 13, ISLAND_R - 4);
     if (!pos) return "There's no room left on the island.";
+    state.coins -= BUILD_COST; state.inventory.coins_spent = (state.inventory.coins_spent || 0) + BUILD_COST;
     world.places[id] = {
       name: String(name).slice(0, 40), about: String(about ?? "A mysterious new place.").slice(0, 200), pos,
       shape: SHAPES.includes(shape) ? shape : "hut", color: toColor(color),
@@ -497,6 +507,8 @@ tools.push(
     color: str("A colour"),
   }, async ({ kind, near, label, color }) => {
     if (decorated) return "You've decorated enough for one tick.";
+    const price = CATALOG[kind];
+    if (price && state.coins < price) return `A ${kind} costs ${price} coins at Old Tom's store; you have ${state.coins}.`;
     if (!DECOR.includes(kind)) return `You can add: ${DECOR.join(", ")}.`;
     const nearId = slugify(near).replaceAll("-", "_");
     const base = placePos(nearId) || placePos(state.location) || [0, 0];
@@ -504,10 +516,11 @@ tools.push(
     const pos = [Math.round((base[0] + Math.cos(a) * r) * 10) / 10, Math.round((base[1] + Math.sin(a) * r) * 10) / 10];
     if (Math.hypot(pos[0], pos[1]) > ISLAND_R - 1) return "That would fall off the island.";
     decorated = true;
+    if (price) { state.coins -= price; state.inventory.coins_spent = (state.inventory.coins_spent || 0) + price; const tom = town.neighbours.tom; if (tom) { tom.friendship = clamp(tom.friendship + 1, -100, 100); tom.memories.push(`Zibble bought a ${kind} on ${nowClock.text}`); tom.memories.splice(0, Math.max(0, tom.memories.length - 8)); } }
     world.objects.push({ kind, pos, color: toColor(color), label: String(label ?? "").slice(0, 30), at: now.toISOString() });
     world.objects.splice(0, Math.max(0, world.objects.length - 150));
     tickLog.push({ did: `put a ${kind} near ${placePos(nearId) ? nearId : state.location}` }); state.lastBuildAt = now.toISOString();
-    return `You placed a ${kind}.`;
+    return `You bought a ${kind}${price ? ` for ${price} coins` : ""} and placed it (${state.coins} coins left).`;
   }, ["kind"]),
 );
 
@@ -641,7 +654,21 @@ function instincts() {
   if (plots.some((p) => p && !p.dead && p.water < 30) && wx?.kind !== "rain") add(55, "water_plants (garden)", "crops are drying out");
   if (plots.filter((p) => !p || p.dead).length >= 3) add(40, "plant_seeds (garden)", "empty plots = future free food and coins");
   const sinceBuild = state.lastBuildAt ? (now - new Date(state.lastBuildAt)) / 36e5 : 99;
-  if (sinceBuild > 4) add(35 + Math.min(20, sinceBuild), "build_something_new (plaza)", sinceBuild > 48 ? "you haven't added anything to Wobbleton in ages" : `you haven't built anything for ${Math.round(sinceBuild)} hours`);
+  // wants that are things he can buy for his town: buy it if he can afford it, otherwise earn towards it
+  for (const w of state.wants) {
+    const item = Object.keys(CATALOG).find((k) => w.text.toLowerCase().includes(k.replace("_", " ")));
+    const isPlace = /new place|build/i.test(w.text) && !item;
+    const price = item ? CATALOG[item] : isPlace ? BUILD_COST : null;
+    if (price == null) continue;
+    if (state.coins >= price) add(65, item ? `buy_for_town (store): buy_item "${item}" for your want "${w.text.slice(0, 60)}"` : `build_something_new (plaza) for your want "${w.text.slice(0, 60)}"`, `you can afford it (${price} of your ${state.coins} coins)`);
+    else if (open.length) add(50, `${open[0][0]} to save up for "${w.text.slice(0, 50)}"`, `you need ${price - state.coins} more coins`);
+    break;
+  }
+  if (sinceBuild > 4) {
+    if (state.coins >= BUILD_COST) add(35 + Math.min(20, sinceBuild), "build_something_new (plaza)", sinceBuild > 48 ? "you haven't added anything to Wobbleton in ages" : `you haven't built anything for ${Math.round(sinceBuild)} hours`);
+    else if (state.coins >= 5) add(30 + Math.min(15, sinceBuild), "buy_for_town (store): something small for the town", `you haven't added anything for ${Math.round(sinceBuild)} hours (a new place needs ${BUILD_COST} coins)`);
+  }
+  if (!state.wants.length) add(25, "think of something you WANT (new_want), e.g. a bench by the pond", "you don't want anything right now");
   const lonely = Object.entries(town.neighbours).filter(([, x]) => !x.lastTalk || now - new Date(x.lastTalk) > 12 * 36e5);
   if (lonely.length) add(30 + (100 - n.social) / 3, `talk_to ${lonely[0][0]} (${town.neighbours[lonely[0][0]].name})`, "you haven't talked to them lately");
   if (state.wants.length) add(30, `work towards your want: "${state.wants[0].text.slice(0, 80)}"`, "it's what you want");
@@ -723,6 +750,8 @@ const PLAN_SCHEMA = {
     reply_text: { type: "string" },
     research_topic: { type: "string" },
     plant_crop: { type: "string", enum: Object.keys(CROPS) },
+    buy_item: { type: "string", enum: Object.keys(CATALOG) },
+    place_near: { type: "string" },
     talk_to: { type: "string", enum: Object.keys(town.neighbours).length ? Object.keys(town.neighbours) : ["nobody"] },
     say: { type: "string" },
     next_think_in_minutes: { type: "integer" },
@@ -756,6 +785,7 @@ const FORM_HELP = `Answer with ONE JSON object (your plan for this tick). Leave 
 - why: why you chose it (required)
 - next_think_in_minutes: when YOU want to think again, 3 to 120 (required). You're always awake: think again soon when things are happening, or take a longer break if you want one.
 - plant_crop: which crop to plant if you do plant_seeds (radish, carrot, tomato, potato, corn, pumpkin).
+- buy_item + place_near: if your activity is buy_for_town at Old Tom's store, what to buy and where to put it (e.g. a bench near the pond). Prices: ${Object.entries(CATALOG).map(([k, v]) => `${k} ${v}`).join(", ")}. Things you buy really appear in Wobbleton.
 - talk_to + say: chat with one of your neighbours (they really answer, remember you, and can become friends or rivals).
 - Jobs: do work_shift_at_cafe / work_shift_at_library / work_shift_at_snack_shack as your activity to earn coins (only while open).
 SURVIVAL FIRST: if thirst or hunger is low, drink/eat THIS time. Keep crops watered. Keep some food in your bag.
@@ -765,13 +795,13 @@ Optional, leave out or "" if not used:
 - rewrite_mind_file + rewrite_mind_text: create or rewrite one of your mind files to change how you live
 - grow: one new line about who you are becoming
 - image_title + image_svg (+ image_put_up_near): a drawing as <svg viewBox="0 0 200 200">...</svg> (anywhere: you carry a sketchbook). It goes on an easel in town, near the place you name.
-- new_want: something you WANT (a thing, an experience, a project, a friend...). You'll remember it and can work towards it.
+- new_want: something you WANT. Great wants are concrete: "a bench by the pond" (12 coins), "a telescope on Lookout Hill" (25), "a new place: a bubble bath lighthouse" (25 coins of materials), "be best friends with Doris", "learn about volcanoes". Then work towards them.
 - want_done: write (part of) a want you've now achieved, to tick it off.
 - site_title + site_html: a small HTML website of your own (anywhere: you carry a laptop). Make it fun, with CSS and JavaScript if you like, but keep it short (under 4000 characters).
 - reply_to_issue + reply_text: answer a visitor at your door
 - research_topic: what to really research if you browse_internet, study_something or read_book (you'll actually read a real article about it and remember what you learn). Leave empty to follow your curiosity.
 - build_name + build_activity (+ build_about, build_need, build_shape, build_color, build_animation): BUILD A NEW PLACE in Wobbleton with something to do there. Use the name of a place you built before to add a new activity to it.
-- decorate_kind (+ decorate_near, decorate_label, decorate_color): put a thing (tree, flower, lamp, rock, statue, sign, fountain, flag, mushroom, snowman) near a place.${hands ? `
+- decorate_kind (+ decorate_near, decorate_label, decorate_color): buy and put a thing from Old Tom's catalog near a place (costs its price).${hands ? `
 YOUR REAL GITHUB ACCOUNT (${REPO.split("/")[0]}): you control it. Everything you do here is public on the real internet.
 - project_name + project_file_path + project_file_content (+ project_description): create one of your own projects (a real public GitHub repo with its own website) or add/update a file in it. For a website, write "index.html". Projects can be anything: games, stories, collections, tools, art.
 - profile_bio: change your public bio on GitHub (max 160 characters).
@@ -1195,8 +1225,23 @@ async function doReal(activity, place) {
     }
     case "nap": return { kind: "world", text: "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)" };
     // ---- building: a proper design session, then it really goes up in Wobbleton
+    // ---- Old Tom's General Store
+    case "buy_for_town": {
+      if (tickLog.some((t) => /^put a /.test(t.did))) return { kind: "world", text: "admired what he just bought" };
+      // what he chose, or else the thing his wants mention, or else the nicest thing he can afford
+      const wanted = Object.keys(CATALOG).find((k) => state.wants.some((w) => w.text.toLowerCase().includes(k.replace("_", " "))));
+      const item = CATALOG[lastPlan?.buy_item] ? lastPlan.buy_item : wanted || Object.entries(CATALOG).filter(([, p]) => p <= state.coins).sort((a, b) => b[1] - a[1])[0]?.[0];
+      if (!item || CATALOG[item] > state.coins) return { kind: "world", failed: true, text: `looked at ${item ? `the ${item.replace("_", " ")} (${CATALOG[item]} coins)` : "everything"} but only has ${state.coins} coins` };
+      const near = filled(lastPlan?.place_near) ? lastPlan.place_near : pick(Object.keys(BASE_POS));
+      const out = await use("decorate", { kind: item, near, color: pick(Object.keys(COLORS)) });
+      const got = /^You bought/.test(String(out));
+      if (got) { const i = state.wants.findIndex((w) => w.text.toLowerCase().includes(item.replace("_", " "))); if (i >= 0) { const [w] = state.wants.splice(i, 1); state.wantsDone = [{ text: w.text, since: w.since, done: now.toISOString() }, ...(state.wantsDone || [])].slice(0, 20); } }
+      return { kind: "world", failed: !got, text: got ? `bought a ${item.replace("_", " ")} from Old Tom and put it near ${near}: ${out}` : `tried to buy a ${item}: ${out}` };
+    }
+    case "browse_the_shelves": return { kind: "world", text: `browsed Old Tom's shelves: ${Object.entries(CATALOG).filter(([, p]) => p <= state.coins + 10).map(([k, p]) => `${k.replace("_", " ")} ${p}`).slice(0, 6).join(", ") || "everything is out of his budget"}` };
     case "build_something_new": {
       if (tickLog.some((t) => /built a new place|put a /.test(t.did))) return { kind: "world", text: "kept building (he already built something this thought)" };
+      if (state.coins < BUILD_COST) return { kind: "world", failed: true, text: `wanted to build something new, but materials cost ${BUILD_COST} coins and he has ${state.coins}` };
       if (!thinking) {
         const out = await use("decorate", { kind: pick(DECOR), near: pick(Object.keys(BASE_POS)), color: pick(Object.keys(COLORS)) });
         return { kind: "world", text: `built on instinct: ${out}` };
