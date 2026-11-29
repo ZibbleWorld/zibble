@@ -1,27 +1,43 @@
 // The town of Wobbleton. Place and activity names must match docs/world.js.
 // Each activity changes Zibble's needs (0 = desperate, 100 = totally fine) once per tick.
 
-export const NEEDS = ["energy", "hunger", "fun", "social", "curiosity", "creativity"];
+// hunger and thirst: 0 = starving / parched, 100 = full. Eating and drinking are the ONLY way to refill them.
+export const NEEDS = ["energy", "hunger", "thirst", "fun", "social", "curiosity", "creativity"];
 
 // How fast each need drops per real hour.
-export const DECAY_PER_HOUR = { energy: 4, hunger: 6, fun: 5, social: 3, curiosity: 4, creativity: 3 };
+export const DECAY_PER_HOUR = { energy: 4, hunger: 6, thirst: 8, fun: 5, social: 3, curiosity: 4, creativity: 3 };
 
-export const SLEEP_ACTS = ["sleep", "nap"];
+// He never sleeps: only short naps.
+export const SLEEP_ACTS = ["nap"];
+
+// What things cost, in coins. If he can't pay, he doesn't get it.
+export const PRICES = { eat_snack: 6, eat_weird_snack: 5, drink_fizzy_soda: 3, eat_cotton_candy: 4, use_vending_machine: 5 };
+
+// Crops he can plant in the garden. hours = real hours of watered growing until ripe.
+export const CROPS = {
+  radish: { hours: 2, yield: 2, food: 10, sell: 2 },
+  carrot: { hours: 3, yield: 3, food: 15, sell: 3 },
+  tomato: { hours: 4, yield: 3, food: 15, sell: 4 },
+  potato: { hours: 6, yield: 4, food: 25, sell: 5 },
+  corn: { hours: 8, yield: 3, food: 30, sell: 7 },
+  pumpkin: { hours: 12, yield: 1, food: 60, sell: 18 },
+};
+export const PLOTS = 6;
 
 export const PLACES = {
   home: {
-    about: "Your lopsided mushroom house. A bed, a kettle, and a pile of socks of unknown origin.",
+    about: "Your lopsided mushroom house. A comfy chair, a kettle, a little kitchen, and a pile of socks of unknown origin.",
     acts: {
-      sleep: { energy: 45, hunger: -5 },
       nap: { energy: 25 },
+      cook_and_eat: {}, // eats food from his bag; how much it fills him depends on the food
       tidy_up: { creativity: 5, fun: -5 },
     },
   },
   cafe: {
-    about: "The Byte Bite internet cafe. Wheezy computers that can search the REAL internet.",
+    about: "The Byte Bite internet cafe. Wheezy computers that can search the REAL internet. Fizzy soda: 3 coins.",
     acts: {
       browse_internet: { curiosity: 40, energy: -10 },
-      drink_fizzy_soda: { hunger: 10, fun: 10 },
+      drink_fizzy_soda: { thirst: 35, fun: 10, energy: 5 },
       chat_with_regulars: { social: 35 },
     },
   },
@@ -46,6 +62,7 @@ export const PLACES = {
       swim: { fun: 35, energy: -15 },
       skip_stones: { fun: 20 },
       talk_to_ducks: { social: 20, fun: 10 },
+      drink_water: { thirst: 45 }, // free, clean pond water (the ducks don't mind)
     },
   },
   tower: {
@@ -56,18 +73,20 @@ export const PLACES = {
     },
   },
   plaza: {
-    about: "The town plaza, with the famous Statue of a Sock.",
+    about: "The town plaza, with the famous Statue of a Sock and a humming vending machine (5 coins: a random snack + drink).",
     acts: {
       dance: { fun: 35, energy: -15 },
       people_watch: { social: 15, curiosity: 10 },
       juggle: { fun: 20, creativity: 5 },
+      use_vending_machine: { hunger: 25, thirst: 25 },
     },
   },
   snack_shack: {
-    about: "The Snack Shack, home of the Wobbly Donut.",
+    about: "The Snack Shack, home of the Wobbly Donut. Snack 6 coins, weird snack 5 coins. Its market stall buys your crops, fish and mushrooms.",
     acts: {
       eat_snack: { hunger: 50 },
       eat_weird_snack: { hunger: 35, fun: 15 },
+      sell_at_market: { social: 10 }, // sells produce from his bag for coins
     },
   },
   clock_tower: {
@@ -81,14 +100,15 @@ export const PLACES = {
     about: "The Wobbleton fairground, with a squeaky ferris wheel and a cotton candy cart.",
     acts: {
       ride_ferris_wheel: { fun: 40, energy: -5 },
-      eat_cotton_candy: { hunger: 20, fun: 10 },
+      eat_cotton_candy: { hunger: 15, fun: 15 },
     },
   },
   garden: {
-    about: "Your vegetable garden. The carrots are suspiciously large. There's a scarecrow named Gerald.",
+    about: "Your vegetable garden: 6 plots. Plant crops, water them or they die, harvest when ripe. Gerald the scarecrow guards it.",
     acts: {
-      water_plants: { creativity: 10, fun: 10 },
-      pick_vegetables: { hunger: 35 },
+      plant_seeds: { creativity: 10 },
+      water_plants: { fun: 5, creativity: 5 },
+      pick_vegetables: { fun: 5 }, // harvests ripe crops into his bag (eat them by cooking at home)
     },
   },
   dock: {
@@ -101,7 +121,7 @@ export const PLACES = {
   forest: {
     about: "The Mushroom Forest: tall dark trees, giant mushrooms, and glowing things at night.",
     acts: {
-      forage_mushrooms: { hunger: 20, curiosity: 15 },
+      forage_mushrooms: { curiosity: 10 }, // free wild food for his bag
       hug_a_tree: { social: 15, fun: 10 },
     },
   },

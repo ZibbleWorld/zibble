@@ -17,8 +17,8 @@ let open = false, tab = 'live';
 
 async function getJSON(f) { const r = await fetch(`data/${f}?t=${Date.now()}`); if (!r.ok) throw new Error(f); return r.json(); }
 async function loadData() {
-  const [state, trace, telemetry, knowledge, mind] = await Promise.all(['state.json', 'trace.json', 'telemetry.json', 'knowledge.json', 'mind.json'].map((f) => getJSON(f).catch(() => null)));
-  Object.assign(D, { state: state || D.state, trace: trace || D.trace, telemetry: telemetry || D.telemetry, knowledge: knowledge || D.knowledge, mind: mind || D.mind });
+  const [state, trace, telemetry, knowledge, mind, world] = await Promise.all(['state.json', 'trace.json', 'telemetry.json', 'knowledge.json', 'mind.json', 'world.json'].map((f) => getJSON(f).catch(() => null)));
+  Object.assign(D, { state: state || D.state, trace: trace || D.trace, telemetry: telemetry || D.telemetry, knowledge: knowledge || D.knowledge, mind: mind || D.mind, world: world || D.world });
 }
 
 // Is his brain running on GitHub right now? (public API, no login; ~60 requests/hour per visitor)
@@ -107,6 +107,8 @@ function liveTab() {
       ['thought', `“${esc(s?.thought)}”`],
       ['feeling', `${esc(s?.feeling?.words)} (mood ${s?.feeling?.mood ?? '?'})`],
       ['plan', (s?.schedule || []).map((x) => `${new Date(x.at) <= Date.now() ? '▶' : '·'} ${esc(x.activity)} @ ${esc(x.place)} (${new Date(x.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`).join('<br>') || esc(s?.activity)],
+      ['health', `${s?.health ?? '?'} ${bar(s?.health ?? 0, 100, (s?.health ?? 0) < 40 ? '#ff6b6b' : '#ff7eb6')}${s?.danger?.length ? ` <span class="warn">DANGER: ${esc(s.danger.join(', '))}</span>` : ''}`],
+      ['coins', `🪙 ${s?.coins ?? 0}${s?.faints ? ` (has fainted ${s.faints}×)` : ''}`],
       ...Object.entries(needs).map(([k, v]) => [k, `${v} ${bar(v, 100, v < 30 ? '#ff6b6b' : '#7dff9b')}`]),
       ['wants', (s?.wants || []).map((w) => esc(w.text)).join('<br>') || 'nothing yet'],
     ])}
@@ -174,7 +176,10 @@ function statsTab() {
   const g = s.github;
   const ghHtml = g ? `${kv([['account', `<a href="https://github.com/${esc(g.login)}" target="_blank" rel="noopener">github.com/${esc(g.login)}</a>`], ['bio', esc(g.bio || '(empty)')], ['checked', ago(g.checked)]])}
     ${(g.repos || []).map((r) => `<div>📦 <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>${r.homepage ? ` · <a href="${esc(r.homepage)}" target="_blank" rel="noopener">website</a>` : ''} <span class="dim">${esc(r.description || '')} · updated ${ago(r.updated)}</span></div>`).join('')}` : '<p>Not connected yet (needs the ZIBBLE_GITHUB_TOKEN secret).</p>';
-  return `<h3>His GitHub account (he controls it)</h3>${ghHtml}
+  const plots = D.world?.garden?.plots || [];
+  const garden = plots.map((p, i) => !p ? `plot ${i + 1}: empty` : p.dead ? `plot ${i + 1}: ${esc(p.crop)}, WITHERED (not watered)` : `plot ${i + 1}: ${esc(p.crop)} ${Math.round(p.growth * 100)}% ${bar(p.growth * 100)} water ${p.water}%${p.growth >= 1 ? ', RIPE' : ''}`).join('<br>') || 'nothing planted yet';
+  return `<h3>Survival</h3>${kv([['health', `${s.health ?? '?'} / 100`], ['coins', `🪙 ${s.coins ?? 0}`], ['fainted', `${s.faints || 0} times`], ['garden', garden]])}
+    <h3>His GitHub account (he controls it)</h3>${ghHtml}
     <h3>His stuff</h3>${kv([...nums, ...bags]) || '<p>empty</p>'}
     <h3>Skills</h3>${kv(skills)}
     <h3>Yelled into the void</h3>${(s.voidLog || []).slice(0, 10).map((v) => `<div>📢 “${esc(v.text)}” <span class="dim">${ago(v.at)}</span></div>`).join('') || '<p>silence</p>'}

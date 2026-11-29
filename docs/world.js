@@ -11,18 +11,18 @@ const DEMO = new URLSearchParams(location.search).has('demo');
 
 // ------------------------------------------------------------------ places (names match brain/places.mjs)
 const PLACES = {
-  home:        { pos: [-17, 0, 9],   stand: [-14.5, 0, 12],  label: 'HOME',          acts: ['sleep', 'nap', 'tidy_up'] },
+  home:        { pos: [-17, 0, 9],   stand: [-14.5, 0, 12],  label: 'HOME',          acts: ['nap', 'cook_and_eat', 'tidy_up'] },
   cafe:        { pos: [16, 0, -9],   stand: [13, 0, -5.5],   label: 'BYTE BITE NET CAFE', acts: ['browse_internet', 'drink_fizzy_soda', 'chat_with_regulars'] },
   studio:      { pos: [-15, 0, -12], stand: [-11.5, 0, -8.5], label: 'SPLAT STUDIO', acts: ['paint', 'build_website', 'doodle'] },
   library:     { pos: [0, 0, -21],   stand: [0, 0, -16.5],   label: 'LIBRARY',       acts: ['read_book', 'study_something'] },
-  pond:        { pos: [15, 0, 12],   stand: [15, 0, 12],     label: 'THE POND',      acts: ['swim', 'skip_stones', 'talk_to_ducks'] },
+  pond:        { pos: [15, 0, 12],   stand: [15, 0, 12],     label: 'THE POND',      acts: ['swim', 'skip_stones', 'talk_to_ducks', 'drink_water'] },
   tower:       { pos: [27, 0, 1],    stand: [27, 9.3, 1],    label: 'WOBBLE TOWER',  acts: ['stargaze', 'yell_into_the_void'] },
-  plaza:       { pos: [0, 0, 0],     stand: [2.5, 0, 3],     label: 'PLAZA',         acts: ['dance', 'people_watch', 'juggle'] },
-  snack_shack: { pos: [2, 0, 21],    stand: [2, 0, 17],      label: 'SNACK SHACK',   acts: ['eat_snack', 'eat_weird_snack'] },
+  plaza:       { pos: [0, 0, 0],     stand: [2.5, 0, 3],     label: 'PLAZA',         acts: ['dance', 'people_watch', 'juggle', 'use_vending_machine'] },
+  snack_shack: { pos: [2, 0, 21],    stand: [2, 0, 17],      label: 'SNACK SHACK',   acts: ['eat_snack', 'eat_weird_snack', 'sell_at_market'] },
   gallery:     { pos: [-28, 0, -1],  stand: [-24, 0, 0],     label: 'GALLERY',       acts: ['admire_my_work', 'rearrange_gallery'] },
   clock_tower: { pos: [-7, 0, -9],   stand: [-5, 0, -5.8],   label: 'CLOCK TOWER',   acts: ['check_the_time', 'ring_the_bell'] },
   fairground:  { pos: [-20, 0, 34],  stand: [-17.7, 0, 30.1], label: 'FAIRGROUND',   acts: ['ride_ferris_wheel', 'eat_cotton_candy'] },
-  garden:      { pos: [-38, 0, 12],  stand: [-33.7, 0, 10.6], label: 'GARDEN',       acts: ['water_plants', 'pick_vegetables'] },
+  garden:      { pos: [-38, 0, 12],  stand: [-33.7, 0, 10.6], label: 'GARDEN',       acts: ['plant_seeds', 'water_plants', 'pick_vegetables'] },
   dock:        { pos: [36, 0, 24],   stand: [32.3, 0, 21.5], label: 'THE DOCK',      acts: ['go_fishing', 'watch_the_sea'] },
   forest:      { pos: [-30, 0, -32], stand: [-26.9, 0, -28.7], label: 'MUSHROOM FOREST', acts: ['forage_mushrooms', 'hug_a_tree'] },
   arcade:      { pos: [30, 0, -26],  stand: [26.6, 0, -23.1], label: 'BLIP BLOP ARCADE', acts: ['play_video_games', 'challenge_the_claw_machine'] },
@@ -43,6 +43,7 @@ const ANIM = {
   ride_ferris_wheel: 'dance', eat_cotton_candy: 'eat', water_plants: 'sweep', pick_vegetables: 'sweep',
   go_fishing: 'throw', watch_the_sea: 'stargaze', forage_mushrooms: 'sweep', hug_a_tree: 'admire',
   play_video_games: 'type', challenge_the_claw_machine: 'chat',
+  cook_and_eat: 'eat', drink_water: 'eat', use_vending_machine: 'chat', sell_at_market: 'chat', plant_seeds: 'sweep',
 };
 
 // ------------------------------------------------------------------ renderer, camera, lights
@@ -330,6 +331,21 @@ function buildClockTower() {
   return g;
 }
 
+// ---- vending machines around town (the plaza one is where he buys)
+function buildVending(color) {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.BoxGeometry(1.4, 2.6, 1), toon(color), 0, 1.3, 0));
+  g.add(mesh(new THREE.PlaneGeometry(0.9, 1.4), glowMat('#cfefff', '#e9fbff'), -0.12, 1.55, 0.51));
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) g.add(mesh(new THREE.BoxGeometry(0.16, 0.22, 0.05), basic(['#e63946', '#ffd166', '#3aa35a', '#ff7eb6', '#3d7dd8'][(r * 3 + c) % 5]), -0.4 + c * 0.28, 1.95 - r * 0.4, 0.53));
+  g.add(mesh(new THREE.BoxGeometry(0.25, 0.6, 0.05), toon('#2b2340'), 0.5, 1.5, 0.52));
+  g.add(mesh(new THREE.BoxGeometry(1, 0.2, 0.06), toon('#111'), -0.12, 0.45, 0.52));
+  return g;
+}
+for (const [x, z, col] of [[6.5, -4.5, '#e63946'], [20.5, -4, '#3d7dd8'], [31, 27.5, '#3aa35a'], [25.5, -30.5, '#7b4bd1']]) {
+  const v = buildVending(col); v.position.set(x, 0, z); v.lookAt(0, 0, 0); scene.add(v);
+  const l = label('VENDING', 0.55); l.position.set(x, 3.2, z); scene.add(l);
+}
+
 // ---- the outer ring of Wobbleton
 const spinners = []; // things that rotate every frame: { obj, speed, axis, keepUpright }
 function buildFairground() {
@@ -357,14 +373,7 @@ function buildFairground() {
 }
 function buildGarden() {
   const g = new THREE.Group();
-  for (let r = 0; r < 4; r++) {
-    g.add(mesh(new THREE.BoxGeometry(7, 0.3, 1.1), toon('#7a4a24'), 0, 0.15, -3 + r * 1.9));
-    for (let c = 0; c < 7; c++) {
-      const x = -3 + c, zz = -3 + r * 1.9;
-      if (r % 2) g.add(mesh(new THREE.SphereGeometry(0.28, 8, 6), toon(['#e63946', '#ffd166'][c % 2]), x, 0.55, zz));
-      else { g.add(mesh(new THREE.ConeGeometry(0.25, 0.7, 6), toon('#3aa35a'), x, 0.6, zz)); g.add(mesh(new THREE.SphereGeometry(0.18, 8, 6), toon('#ff9f1c'), x, 0.3, zz)); }
-    }
-  }
+  // (the crop plots themselves are drawn from his real garden data, in syncWorld)
   for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; g.add(mesh(new THREE.BoxGeometry(0.15, 1, 0.15), toon('#c98b52'), Math.cos(a) * 5.2, 0.5, Math.sin(a) * 4.4)); }
   // Gerald the scarecrow
   const sc = new THREE.Group(); sc.position.set(3.8, 0, 2.6);
@@ -570,6 +579,34 @@ function syncWorld(w) {
     path.rotation.y = Math.atan2(s[0], s[2]); path.castShadow = false; customGroup.add(path);
   }
   for (const o of w?.objects || []) if (Array.isArray(o.pos)) customGroup.add(buildObject(o));
+  // his real garden: 6 plots, each showing its actual crop, growth and soil wetness
+  const CROP_COLOR = { radish: '#ff5c8a', carrot: '#ff9f1c', tomato: '#e63946', potato: '#c9a36b', corn: '#ffd166', pumpkin: '#ff7b1c' };
+  const plots = w?.garden?.plots || [];
+  const [gx, , gz] = PLACES.garden.pos;
+  for (let i = 0; i < Math.max(6, plots.length); i++) {
+    const p = plots[i], x = gx + ((i % 3) - 1) * 2.5, zz = gz + (Math.floor(i / 3) - 0.5) * 2.7;
+    const wet = p && !p.dead ? (p.water ?? 0) / 100 : 0;
+    const soil = mesh(new THREE.BoxGeometry(2.1, 0.3, 2.1), toon(new THREE.Color('#b08458').lerp(new THREE.Color('#4a2e18'), wet)), x, 0.15, zz);
+    customGroup.add(soil);
+    if (!p) continue;
+    if (p.dead) {
+      for (let k = 0; k < 3; k++) { const st = mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.6), toon('#6b5a3a'), x - 0.5 + k * 0.5, 0.55, zz); st.rotation.z = (k - 1) * 0.5; customGroup.add(st); }
+      continue;
+    }
+    const gr = Math.max(0.05, Math.min(1, p.growth || 0));
+    for (let k = 0; k < 4; k++) {
+      const px = x + (k % 2 ? 0.45 : -0.45), pz = zz + (k < 2 ? 0.45 : -0.45);
+      const leaf = mesh(new THREE.ConeGeometry(0.12 + 0.22 * gr, 0.2 + 0.9 * gr, 6), toon(gr >= 1 ? '#3aa35a' : '#5cc96b'), px, 0.3 + 0.45 * gr, pz);
+      customGroup.add(leaf);
+      if (gr >= 1) { // ripe: show the produce
+        const big = p.crop === 'pumpkin';
+        if (big && k > 0) continue;
+        const fruit = mesh(new THREE.SphereGeometry(big ? 0.7 : 0.2, 12, 10), toon(CROP_COLOR[p.crop] || '#ff9f1c'), big ? x : px + 0.18, big ? 0.9 : 0.45, big ? zz : pz + 0.1);
+        if (big) fruit.scale.y = 0.75;
+        customGroup.add(fruit);
+      }
+    }
+  }
   customGroup.traverse((o) => { if (o.userData.flag && !animated.includes(o)) animated.push(o); });
 }
 
@@ -959,7 +996,7 @@ function applyTime() {
 }
 
 // ------------------------------------------------------------------ data from the brain
-const NEED_INFO = [['energy', 'Energy', '#f1c40f'], ['hunger', 'Tummy', '#ff9f1c'], ['fun', 'Fun', '#ff4fd8'], ['social', 'Friends', '#3d7dd8'], ['curiosity', 'Curiosity', '#7b4bd1'], ['creativity', 'Creativity', '#3aa35a']];
+const NEED_INFO = [['health', 'Health', '#e63946'], ['energy', 'Energy', '#f1c40f'], ['hunger', 'Tummy', '#ff9f1c'], ['thirst', 'Water', '#4fb3e8'], ['fun', 'Fun', '#ff4fd8'], ['social', 'Friends', '#3d7dd8'], ['curiosity', 'Curiosity', '#7b4bd1'], ['creativity', 'Creativity', '#3aa35a']];
 $('#bars').innerHTML = NEED_INFO.map(([k, l, c]) => `<div class="bar"><span>${l}</span><div class="track"><div class="fill" id="b-${k}" style="background:${c};width:50%"></div></div><span class="num" id="n-${k}"></span></div>`).join('');
 let DATA = { state: null, diary: [], creations: [], memory: { long: [] }, self: null, mind: { notes: {} } };
 let tab = 'diary';
@@ -1067,7 +1104,8 @@ function renderPanel() {
     const left = nextAt ? Math.round((nextAt - Date.now()) / 60000) : null;
     const nextTxt = left === null ? '' : left <= 0 ? ' · about to wake up and think' : left < 90 ? ` · he wants to think again in ~${left} min` : ` · he wants to think again in ~${Math.round(left / 60)} h`;
     $('#meta').textContent = `Last thought ${ago(s.lastTick)}${nextTxt}${DEMO ? ' · DEMO MODE' : ''}`;
-    for (const [k] of NEED_INFO) { const v = Math.round(s.needs?.[k] ?? 0); $(`#b-${k}`).style.width = v + '%'; $(`#n-${k}`).textContent = v; }
+    $('#coins').textContent = `🪙 ${s.coins ?? 0} coins${s.faints ? ` · fainted ${s.faints}×` : ''}${s.danger?.length ? ` · ⚠️ ${s.danger.join(', ')}!` : ''}`;
+    for (const [k] of NEED_INFO) { const v = Math.round((k === 'health' ? s.health ?? 100 : s.needs?.[k]) ?? 0); $(`#b-${k}`).style.width = v + '%'; $(`#n-${k}`).textContent = v; }
   }
   const body = $('#tabbody');
   if (tab === 'diary') {
