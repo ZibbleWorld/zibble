@@ -1,24 +1,46 @@
 {
   "v": 1,
-  "tick": 49,
-  "lastTick": "2026-11-29T22:28:33.900Z",
-  "location": "fairground",
-  "activity": "eat_cotton_candy",
-  "thought": "I need snacks before I can really think about hosting a snack exchange.",
+  "tick": 50,
+  "lastTick": "2026-11-29T22:37:53.443Z",
+  "location": "snack_shack",
+  "activity": "work_shift_at_snack_shack",
+  "thought": "I should probably work at the Snack Shack for a bit and earn some coins. But first, I need to make a plan for the Snack Exchange Event. Maybe I can talk to Bisc",
   "feeling": {
-    "mood": 0.8,
-    "words": "snack-time, creative"
+    "mood": 0.75,
+    "words": "productive, curious"
   },
   "needs": {
-    "energy": 40,
-    "hunger": 90,
-    "fun": 94,
+    "energy": 24,
+    "hunger": 100,
+    "fun": 93,
     "social": 78,
-    "curiosity": 97,
+    "curiosity": 96,
     "creativity": 100,
-    "thirst": 78
+    "thirst": 77
   },
   "recent": [
+    {
+      "at": "2026-11-29T22:37:53.443Z",
+      "when": "Sunday 22:37",
+      "did": "work shift at snack shack at snack_shack",
+      "why": "Earning coins to buy more snacks and plan the Snack Exchange Event."
+    },
+    {
+      "at": "2026-11-29T22:37:53.443Z",
+      "when": "Sunday 22:37",
+      "did": "got better at work shift at snack shack (level 1)"
+    },
+    {
+      "at": "2026-11-29T22:37:53.443Z",
+      "when": "Sunday 22:37",
+      "did": "worked a cook shift for Biscuit: earned 17 coins (incl. 1 tip), now 17"
+    },
+    {
+      "at": "2026-11-29T22:37:53.443Z",
+      "when": "Sunday 22:37",
+      "did": "went to snack_shack",
+      "why": "Earning coins to buy more snacks and plan the Snack Exchange Event."
+    },
     {
       "at": "2026-11-29T22:28:33.900Z",
       "when": "Sunday 22:28",
@@ -210,27 +232,6 @@
       "at": "2026-11-29T21:32:02.894Z",
       "when": "Sunday 21:32",
       "did": "read \"List of programmes broadcast by RTÉ2\" (https://en.wikipedia.org/wiki/List_of_programmes_broadcast_by_RT%C3%892) and learned: It's like saying the name of the channel keeps changing, just like how my wobbly shape keeps shifting, but it's still me! 🥺"
-    },
-    {
-      "at": "2026-11-29T21:27:33.188Z",
-      "when": "Sunday 21:27",
-      "did": "browse internet at cafe",
-      "why": "Learning more about Animal-Man's adventures could inspire some fun stories for my website."
-    },
-    {
-      "at": "2026-11-29T21:27:33.188Z",
-      "when": "Sunday 21:27",
-      "did": "read \"They Live\" (https://en.wikipedia.org/wiki/They_Live) and learned: They Live was made in 1988 and was directed by the legendary John Carpenter, the same guy who brought us Halloween and The Thing."
-    },
-    {
-      "at": "2026-11-29T21:27:33.188Z",
-      "when": "Sunday 21:27",
-      "did": "created his project animal-man-adventures: wrote animal-man-adventures/index.html (https://github.com/ZibbleWorld/animal-man-adventures/blob/main/animal-man-adventures/index.html)"
-    },
-    {
-      "at": "2026-11-29T21:27:33.188Z",
-      "when": "Sunday 21:27",
-      "did": "built a website \"Animal-Man's Wobbly Adventures\""
     }
   ],
   "visitors": {
@@ -249,13 +250,14 @@
     "ride_ferris_wheel": 4,
     "nap": 2,
     "plant_seeds": 1,
-    "drink_water": 1
+    "drink_water": 1,
+    "work_shift_at_snack_shack": 1
   },
   "intervalMin": 5,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-29T22:33:33.900Z",
+  "nextThinkAt": "2026-11-29T22:42:53.443Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -263,20 +265,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-29T19:38:18.446Z",
-      "when": "Sunday 19:38",
-      "situation": "evening at snack_shack, needs energy 9 hunger 100 thirst 64 fun 47 social 79 curiosity 100 creativity 98",
-      "thought": "Gotta fuel up before the big night! Wobbleton's party never ends, and I'm wobbler than ever!",
-      "activity": "eat_snack",
-      "then": [],
-      "why": "Needed to eat something to keep the energy up for the night and my plans!",
-      "did": [
-        "went to snack_shack",
-        "paid 6 coins for jam toast (0 coins left)"
-      ],
-      "mood": 0.8
-    },
     {
       "at": "2026-11-29T19:41:31.346Z",
       "when": "Sunday 19:41",
@@ -753,13 +741,28 @@
         "couldn't afford it (costs 4, he has 0 coins). Still hungry."
       ],
       "mood": 0.8
+    },
+    {
+      "at": "2026-11-29T22:37:53.443Z",
+      "when": "Sunday 22:37",
+      "situation": "night at snack_shack, needs energy 24 hunger 100 thirst 77 fun 93 social 78 curiosity 96 creativity 100",
+      "thought": "I should probably work at the Snack Shack for a bit and earn some coins. But first, I need to make a plan for the Snack Exchange Event. Mayb",
+      "activity": "work_shift_at_snack_shack",
+      "then": [],
+      "why": "Earning coins to buy more snacks and plan the Snack Exchange Event.",
+      "did": [
+        "went to snack_shack",
+        "worked a cook shift for Biscuit: earned 17 coins (incl. 1 tip), now 17",
+        "got better at work shift at snack shack (level 1)"
+      ],
+      "mood": 0.75
     }
   ],
   "schedule": [
     {
-      "activity": "eat_cotton_candy",
-      "place": "fairground",
-      "at": "2026-11-29T22:28:33.900Z"
+      "activity": "work_shift_at_snack_shack",
+      "place": "snack_shack",
+      "at": "2026-11-29T22:37:53.443Z"
     }
   ],
   "inventory": {
@@ -772,7 +775,9 @@
     "articles_read": 12,
     "ferris_rides": 4,
     "seeds_planted": 3,
-    "water_drunk": 1
+    "water_drunk": 1,
+    "coins_earned": 17,
+    "shifts_worked": 1
   },
   "curiosities": [
     "I wonder what shows they had on RTÉ2 on that very first day. I bet it was full of wiggly fun and silly adventures.",
@@ -785,7 +790,6 @@
     "I wonder how the wobbly swamp-noodle acts in the show? Maybe he gets stuck in some weird situations... or maybe he just "
   ],
   "levelUps": [
-    "build_website level 2",
     "eat_weird_snack level 1",
     "eat_cotton_candy level 1",
     "ride_ferris_wheel level 1",
@@ -794,10 +798,11 @@
     "nap level 1",
     "browse_internet level 4",
     "plant_seeds level 1",
-    "drink_water level 1"
+    "drink_water level 1",
+    "work_shift_at_snack_shack level 1"
   ],
-  "coins": 0,
-  "health": 76,
+  "coins": 17,
+  "health": 77,
   "faints": 0,
   "danger": [],
   "github": {
@@ -851,7 +856,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-29T22:25:40Z",
+        "updated": "2026-11-29T22:37:52Z",
         "stars": 1
       },
       {
@@ -895,7 +900,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-29T22:28:33.900Z"
+    "checked": "2026-11-29T22:37:53.443Z"
   },
   "projects": [
     {
@@ -969,12 +974,12 @@
     "temp": 9,
     "feels": 7,
     "precip": 0,
-    "wind": 6,
+    "wind": 5,
     "isDay": false,
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-11-29T22:28:34.005Z",
+    "at": "2026-11-29T22:37:53.541Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-29T21:58:43.785Z",
@@ -1029,14 +1034,17 @@
   },
   "monologue": [
     {
+      "at": "2026-11-29T22:37:53.443Z",
+      "text": "I need to focus on earning some coins before I can start planning this big event. Biscuit might have some great ideas!",
+      "focus": "Finish working at the Snack Shack and then plan the Snack Exchange Event."
+    },
+    {
       "at": "2026-11-29T22:28:33.900Z",
       "text": "Hmm, maybe I should name this cotton candy 'Zibble's Best Friend'—it's so fluffy and sweet. I wonder if the ducks would share it with me?",
       "focus": "Plan the Snack Exchange Event"
     }
   ],
   "secondThoughts": [
-    "I'm spending my last coins on treats. Should I be working instead?",
-    "Some of what I tried didn't work out: eat cotton candy. Why?",
     "It's afternoon and I haven't done anything from today's plan yet."
   ]
 }
