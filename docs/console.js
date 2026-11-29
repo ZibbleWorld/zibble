@@ -17,8 +17,8 @@ let open = false, tab = 'live';
 
 async function getJSON(f) { const r = await fetch(`data/${f}?t=${Date.now()}`); if (!r.ok) throw new Error(f); return r.json(); }
 async function loadData() {
-  const [state, trace, telemetry, knowledge, mind, world] = await Promise.all(['state.json', 'trace.json', 'telemetry.json', 'knowledge.json', 'mind.json', 'world.json'].map((f) => getJSON(f).catch(() => null)));
-  Object.assign(D, { state: state || D.state, trace: trace || D.trace, telemetry: telemetry || D.telemetry, knowledge: knowledge || D.knowledge, mind: mind || D.mind, world: world || D.world });
+  const [state, trace, telemetry, knowledge, mind, world, town] = await Promise.all(['state.json', 'trace.json', 'telemetry.json', 'knowledge.json', 'mind.json', 'world.json', 'town.json'].map((f) => getJSON(f).catch(() => null)));
+  Object.assign(D, { state: state || D.state, trace: trace || D.trace, telemetry: telemetry || D.telemetry, knowledge: knowledge || D.knowledge, mind: mind || D.mind, world: world || D.world, town: town || D.town });
 }
 
 // Is his brain running on GitHub right now? (public API, no login; ~60 requests/hour per visitor)
@@ -111,6 +111,7 @@ function liveTab() {
       ['plan', (s?.schedule || []).map((x) => `${new Date(x.at) <= Date.now() ? '▶' : '·'} ${esc(x.activity)} @ ${esc(x.place)} (${new Date(x.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`).join('<br>') || esc(s?.activity)],
       ['health', `${s?.health ?? '?'} ${bar(s?.health ?? 0, 100, (s?.health ?? 0) < 40 ? '#ff6b6b' : '#ff7eb6')}${s?.danger?.length ? ` <span class="warn">DANGER: ${esc(s.danger.join(', '))}</span>` : ''}`],
       ['coins', `🪙 ${s?.coins ?? 0}${s?.faints ? ` (has fainted ${s.faints}×)` : ''}`],
+      ['weather (real)', s?.weather ? `${s.weather.temp}°C (feels ${s.weather.feels}°C), ${esc(s.weather.desc)}, wind ${s.weather.wind} km/h in ${esc(s.weather.city)} <span class="dim">(${ago(s.weather.at)})</span>` : 'not checked yet'],
       ...Object.entries(needs).map(([k, v]) => [k, `${v} ${bar(v, 100, v < 30 ? '#ff6b6b' : '#7dff9b')}`]),
       ['wants', (s?.wants || []).map((w) => esc(w.text)).join('<br>') || 'nothing yet'],
     ])}
@@ -180,7 +181,11 @@ function statsTab() {
     ${(g.repos || []).map((r) => `<div>📦 <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>${r.homepage ? ` · <a href="${esc(r.homepage)}" target="_blank" rel="noopener">website</a>` : ''} <span class="dim">${esc(r.description || '')} · updated ${ago(r.updated)}</span></div>`).join('')}` : '<p>Not connected yet (needs the ZIBBLE_GITHUB_TOKEN secret).</p>';
   const plots = D.world?.garden?.plots || [];
   const garden = plots.map((p, i) => !p ? `plot ${i + 1}: empty` : p.dead ? `plot ${i + 1}: ${esc(p.crop)}, WITHERED (not watered)` : `plot ${i + 1}: ${esc(p.crop)} ${Math.round(p.growth * 100)}% ${bar(p.growth * 100)} water ${p.water}%${p.growth >= 1 ? ', RIPE' : ''}`).join('<br>') || 'nothing planted yet';
-  return `<h3>Survival</h3>${kv([['health', `${s.health ?? '?'} / 100`], ['coins', `🪙 ${s.coins ?? 0}`], ['fainted', `${s.faints || 0} times`], ['garden', garden]])}
+  const nb = Object.entries(D.town?.neighbours || {}).map(([, n]) => [`${n.name} the ${n.species}`, `friendship ${n.friendship} ${bar(n.friendship + 100, 200, n.friendship < 0 ? '#ff6b6b' : '#7dff9b')}${n.lastLine ? `<br><span class="dim">last said: “${esc(n.lastLine)}”</span>` : ''}${n.memories?.length ? `<br><span class="dim">remembers: ${esc(n.memories.slice(-2).join(' / '))}</span>` : ''}`]);
+  const talks = (D.town?.log || []).slice(0, 12).map((l) => `<div class="entry">🗨️ <b>Zibble</b>: “${esc(l.zibble)}”<br>&nbsp;&nbsp;&nbsp;<b>${esc(D.town.neighbours[l.npc]?.name || l.npc)}</b>: “${esc(l.reply)}” <span class="dim">${l.change >= 0 ? '+' : ''}${l.change} · ${ago(l.at)}</span></div>`).join('');
+  return `<h3>Survival</h3>${kv([['health', `${s.health ?? '?'} / 100`], ['coins', `🪙 ${s.coins ?? 0}`], ['shifts worked', s.inventory?.shifts_worked || 0], ['fainted', `${s.faints || 0} times`], ['garden', garden]])}
+    <h3>Neighbours</h3>${kv(nb)}
+    <h3>Conversations</h3>${talks || '<p>He hasn’t talked to anyone yet.</p>'}
     <h3>His GitHub account (he controls it)</h3>${ghHtml}
     <h3>His stuff</h3>${kv([...nums, ...bags]) || '<p>empty</p>'}
     <h3>Skills</h3>${kv(skills)}

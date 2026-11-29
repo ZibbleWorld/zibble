@@ -709,6 +709,104 @@ function updateLife(dt, t) {
   for (const b of bobbers) { b.position.y = -0.6 + Math.sin(t * 1.5) * 0.12; b.rotation.z = Math.sin(t * 1.1) * 0.06; }
 }
 
+// ------------------------------------------------------------------ real weather you can see (from data/state.json -> weather)
+let WEATHER = null;
+const RAIN_N = 2500;
+const rainGeo = new THREE.BufferGeometry();
+{
+  const p = new Float32Array(RAIN_N * 3);
+  for (let i = 0; i < RAIN_N; i++) { p[i * 3] = (rnd() - 0.5) * 120; p[i * 3 + 1] = rnd() * 50; p[i * 3 + 2] = (rnd() - 0.5) * 120; }
+  rainGeo.setAttribute('position', new THREE.BufferAttribute(p, 3));
+}
+const rainMat = new THREE.PointsMaterial({ color: 0xaecbff, size: 0.25, transparent: true, opacity: 0.75, depthWrite: false });
+const rain = new THREE.Points(rainGeo, rainMat);
+rain.visible = false; scene.add(rain);
+let flash = 0;
+function weatherGrey() { const k = WEATHER?.kind; return k === 'storm' ? 0.7 : k === 'rain' ? 0.5 : k === 'snow' ? 0.35 : k === 'fog' ? 0.45 : k === 'cloudy' ? 0.3 : k === 'partly cloudy' ? 0.12 : 0; }
+function updateWeather(dt) {
+  const k = WEATHER?.kind;
+  const falling = k === 'rain' || k === 'storm' || k === 'snow';
+  rain.visible = falling;
+  if (falling) {
+    const snow = k === 'snow';
+    rainMat.color.set(snow ? 0xffffff : 0xaecbff); rainMat.size = snow ? 0.45 : 0.22;
+    const speed = snow ? 4 : k === 'storm' ? 45 : 30, drift = snow ? Math.sin(performance.now() / 900) * 1.5 : (WEATHER?.wind || 0) / 6;
+    const a = rainGeo.attributes.position.array;
+    for (let i = 0; i < RAIN_N; i++) {
+      a[i * 3 + 1] -= speed * dt; a[i * 3] += drift * dt;
+      if (a[i * 3 + 1] < 0) { a[i * 3 + 1] = 45 + Math.random() * 5; a[i * 3] = (Math.random() - 0.5) * 120; }
+    }
+    rainGeo.attributes.position.needsUpdate = true;
+    rain.position.set(controls.target.x * 0.5, 0, controls.target.z * 0.5);
+  }
+  if (k === 'storm') { if (Math.random() < dt * 0.15) flash = 0.25; }
+  if (flash > 0) { flash -= dt; hemi.intensity += 3 * Math.max(0, flash); }
+}
+
+// ------------------------------------------------------------------ his neighbours, in 3D, with what they last said to him
+const npcModels = {};
+function npcSpot(place, side = 1) {
+  const p = PLACES[place]; const s = new THREE.Vector3(...p.stand), b = new THREE.Vector3(...p.pos);
+  const dir = s.clone().sub(b).setY(0).normalize(); const perp = new THREE.Vector3(-dir.z, 0, dir.x);
+  return s.add(perp.multiplyScalar(2.6 * side)).setY(0);
+}
+function buildCapybara() {
+  const g = new THREE.Group(), fur = toon('#a0764c');
+  const body = mesh(new THREE.CapsuleGeometry(0.55, 0.9, 6, 12), fur, 0, 0.75, 0); body.rotation.x = Math.PI / 2; g.add(body);
+  g.add(mesh(new THREE.BoxGeometry(0.7, 0.6, 0.8), fur, 0, 1.05, 0.85));
+  for (const x of [-0.22, 0.22]) { g.add(mesh(new THREE.SphereGeometry(0.08, 6, 6), basic('#111'), x, 1.15, 1.26)); g.add(mesh(new THREE.SphereGeometry(0.11, 6, 6), fur, x, 1.4, 0.65)); }
+  g.add(mesh(new THREE.BoxGeometry(0.75, 0.6, 0.06), toon('#ffffff'), 0, 0.85, 0.62)); // apron
+  return g;
+}
+function buildOwl() {
+  const g = new THREE.Group(), f = toon('#8a7a66');
+  g.add(mesh(new THREE.SphereGeometry(0.6, 14, 12), f, 0, 0.8, 0));
+  for (const x of [-0.23, 0.23]) { g.add(mesh(new THREE.SphereGeometry(0.2, 10, 8), toon('#ffffff'), x, 1.05, 0.47)); g.add(mesh(new THREE.SphereGeometry(0.09, 8, 6), basic('#111'), x, 1.05, 0.64)); }
+  const beak = mesh(new THREE.ConeGeometry(0.08, 0.22, 6), toon('#ffb347'), 0, 0.85, 0.6); beak.rotation.x = Math.PI / 2; g.add(beak);
+  g.add(mesh(new THREE.BoxGeometry(0.75, 0.08, 0.75), toon('#2b2340'), 0, 1.45, 0)); // mortarboard
+  g.add(mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.15, 10), toon('#2b2340'), 0, 1.37, 0));
+  g.add(mesh(new THREE.BoxGeometry(0.4, 0.3, 0.05), toon('#e63946'), 0.45, 0.7, 0.4)); // a book
+  return g;
+}
+function buildToad() {
+  const g = new THREE.Group(), skin = toon('#5cc96b');
+  const b = mesh(new THREE.SphereGeometry(0.65, 14, 12), skin, 0, 0.6, 0); b.scale.set(1.15, 0.8, 1); g.add(b);
+  for (const x of [-0.3, 0.3]) { g.add(mesh(new THREE.SphereGeometry(0.18, 10, 8), skin, x, 1.05, 0.3)); g.add(mesh(new THREE.SphereGeometry(0.09, 8, 6), basic('#111'), x, 1.08, 0.45)); }
+  const m = mesh(new THREE.TorusGeometry(0.3, 0.04, 6, 14, Math.PI), basic('#2b2340'), 0, 0.62, 0.62); m.rotation.z = Math.PI; g.add(m);
+  g.add(mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.45, 12), toon('#ffffff'), 0, 1.45, 0.05)); // chef hat
+  g.add(mesh(new THREE.SphereGeometry(0.36, 12, 10), toon('#ffffff'), 0, 1.72, 0.05));
+  return g;
+}
+for (const [id, make, place, side] of [['mabel', buildCapybara, 'cafe', -1], ['hoot', buildOwl, 'library', 1], ['biscuit', buildToad, 'snack_shack', 1]]) {
+  const m = make(); m.position.copy(npcSpot(place, side)); m.lookAt(0, 0, 0); scene.add(m); npcModels[id] = m;
+}
+// Doris is the duck with the crown; Pip is the town cat; Gerald is the garden scarecrow
+if (ducks[0]) { const crown = mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.18, 6, 1, true), toon('#ffd166', { side: THREE.DoubleSide }), 0, 1.0, 0.32); ducks[0].d.add(crown); npcModels.doris = ducks[0].d; }
+npcModels.pip = cat;
+const npcBubbles = {};
+function updateNpcBubbles(town) {
+  for (const [id, n] of Object.entries(town?.neighbours || {})) {
+    const model = id === 'gerald' ? null : npcModels[id];
+    const recent = n.lastLine && n.lastTalk && Date.now() - new Date(n.lastTalk) < 45 * 60e3;
+    const key = recent ? n.lastLine : '';
+    const old = npcBubbles[id];
+    if (old && old.key === key) continue;
+    if (old) { scene.remove(old.sprite); old.sprite.material.map.dispose(); old.sprite.material.dispose(); delete npcBubbles[id]; }
+    if (!recent) continue;
+    const { tex, aspect } = canvasText(wrap(`${n.name}: ${n.lastLine}`, 30), { size: 34, bg: 'rgba(255,250,235,.95)' });
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+    const h = 0.42 * Math.max(1.2, tex.image.height / 60); sp.scale.set(h * aspect, h, 1); sp.renderOrder = 9;
+    scene.add(sp);
+    npcBubbles[id] = { sprite: sp, key, model, place: n.place };
+  }
+}
+function placeNpcBubbles() {
+  for (const b of Object.values(npcBubbles)) {
+    if (b.model) { const p = new THREE.Vector3(); b.model.getWorldPosition(p); b.sprite.position.set(p.x, p.y + 3.2, p.z); }
+    else { const p = PLACES[b.place]?.pos || [0, 0, 0]; b.sprite.position.set(p[0] + 3.8, 4.6, p[2] + 2.6); }
+  }
+}
+
 // ------------------------------------------------------------------ Zibble himself
 function makeZibble() {
   const root = new THREE.Group();
@@ -973,7 +1071,9 @@ function updateClock(t) {
   }
   if (bell) bell.rotation.z = m === 0 && s < 15 ? Math.sin(t * 6) * 0.5 * (1 - s / 15) : 0; // DONG on the hour
   const el = $('#wclock');
-  if (el && el.textContent !== label) el.textContent = `🕰️ Wobbleton time: ${label}`;
+  const w = WEATHER, icon = { clear: '☀️', 'partly cloudy': '⛅', cloudy: '☁️', fog: '🌫️', rain: '🌧️', snow: '❄️', storm: '⛈️' }[w?.kind] || '';
+  const text = `🕰️ Wobbleton time: ${label}${w ? `  ·  ${icon} ${w.temp}°C ${w.desc} (real weather, ${w.city})` : ''}`;
+  if (el && el.textContent !== text) el.textContent = text;
 }
 function sample(keys, h) {
   for (let i = 0; i < keys.length - 1; i++) if (h >= keys[i][0] && h <= keys[i + 1][0]) return [keys[i][1], keys[i + 1][1], (h - keys[i][0]) / (keys[i + 1][0] - keys[i][0] || 1)];
@@ -984,9 +1084,12 @@ function applyTime() {
   const h = hourNow();
   const [a, b, t] = sample(SKY, h);
   skyColor.set(a).lerp(new THREE.Color(b), t);
+  const grey = weatherGrey();
+  if (grey) skyColor.lerp(new THREE.Color(NIGHT > 0.5 ? '#1a1d24' : '#8a96a3'), grey);
   scene.background = skyColor; scene.fog.color.copy(skyColor);
+  scene.fog.near = WEATHER?.kind === 'fog' ? 20 : 120; scene.fog.far = WEATHER?.kind === 'fog' ? 110 : 280;
   const [la, lb, lt] = sample(LIGHT, h); const light = lerp(la, lb, lt);
-  sun.intensity = 2.4 * light; hemi.intensity = 0.45 + 0.9 * light;
+  sun.intensity = 2.4 * light * (1 - weatherGrey() * 0.7); hemi.intensity = 0.45 + 0.9 * light * (1 - weatherGrey() * 0.3);
   const ang = ((h - 6) / 12) * Math.PI;
   sun.position.set(Math.cos(ang) * 50, Math.max(8, Math.sin(ang) * 55), 25);
   starMat.opacity = Math.max(0, 1 - light * 1.4);
@@ -1003,8 +1106,10 @@ let tab = 'diary';
 
 async function getJSON(f) { const r = await fetch(`data/${f}?t=${Date.now()}`); if (!r.ok) throw new Error(f); return r.json(); }
 async function refresh() {
-  const [state, diary, creations, memory, self, mind, world] = await Promise.all(['state.json', 'diary.json', 'creations.json', 'memory.json', 'self.json', 'mind.json', 'world.json'].map((f) => getJSON(f).catch(() => null)));
-  DATA = { state: state || DATA.state, diary: diary || DATA.diary, creations: creations || DATA.creations, memory: memory || DATA.memory, self: self || DATA.self, mind: mind || DATA.mind, world: world || DATA.world };
+  const [state, diary, creations, memory, self, mind, world, town] = await Promise.all(['state.json', 'diary.json', 'creations.json', 'memory.json', 'self.json', 'mind.json', 'world.json', 'town.json'].map((f) => getJSON(f).catch(() => null)));
+  DATA = { state: state || DATA.state, diary: diary || DATA.diary, creations: creations || DATA.creations, memory: memory || DATA.memory, self: self || DATA.self, mind: mind || DATA.mind, world: world || DATA.world, town: town || DATA.town };
+  WEATHER = DATA.state?.weather || null; applyTime();
+  updateNpcBubbles(DATA.town);
   syncWorld(DATA.world);
   const s = DATA.state;
   if (s) {
@@ -1348,6 +1453,8 @@ function frame() {
   blinkers.forEach((b) => (b.visible = Math.sin(t * 4) > 0));
   updateClock(t);
   updateLife(dt, t);
+  updateWeather(dt);
+  placeNpcBubbles();
   if (ghost.on) ghostUpdate(dt, t);
   else if (follow) {
     const target = Z.root.position.clone().add(new THREE.Vector3(0, 1.5, 0));

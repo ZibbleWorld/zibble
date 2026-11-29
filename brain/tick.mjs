@@ -13,7 +13,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PLACES, NEEDS, DECAY_PER_HOUR, SLEEP_ACTS, PRICES, CROPS, PLOTS } from "./places.mjs";
+import { PLACES, NEEDS, DECAY_PER_HOUR, SLEEP_ACTS, PRICES, CROPS, PLOTS, JOBS } from "./places.mjs";
+import { fetchWeather } from "./weather.mjs";
 import { systemInfo, research, randomArticle, moonPhase, catchFish, forage, harvest, arcadeScore, weighted } from "./life.mjs";
 import { createGitHub } from "./github.mjs";
 
@@ -75,6 +76,10 @@ const knowledge = load("knowledge.json", { facts: [], reads: [] });
 knowledge.facts ??= []; knowledge.reads ??= [];
 state.inventory ??= {};
 state.curiosities ??= [];
+// His neighbours: real characters with personalities, memories of him, and friendship levels.
+const town = load("town.json", { neighbours: {} });
+town.neighbours ??= {};
+town.log ??= [];
 
 // Places and things Zibble has added to Wobbleton himself.
 const world = load("world.json", { places: {}, objects: [] });
@@ -157,6 +162,21 @@ world.garden.plots ??= Array(PLOTS).fill(null);
   }
   g.updated = now.toISOString();
 }
+
+// ---------------------------------------------------------------- real weather (live, from a real city)
+const WX = { city: process.env.ZIBBLE_CITY || "London", lat: Number(process.env.ZIBBLE_LAT || 51.51), lon: Number(process.env.ZIBBLE_LON || -0.13) };
+try {
+  state.weather = await fetchWeather(WX);
+  step("weather", `${state.weather.city}: ${state.weather.temp}°C (feels ${state.weather.feels}°C), ${state.weather.desc}, wind ${state.weather.wind} km/h`);
+} catch (e) { step("error", `couldn't check the weather: ${e.message}`); }
+const wx = state.weather;
+if (wx && (wx.kind === "rain" || wx.kind === "storm") && wx.precip > 0) {
+  const wet = world.garden.plots.filter((p) => p && !p.dead);
+  for (const p of wet) { p.water = 100; p.dryHours = 0; }
+  if (wet.length) step("world", `the real rain in ${wx.city} watered his ${wet.length} garden plot${wet.length > 1 ? "s" : ""}`);
+}
+if (wx?.feels >= 27) state.needs.thirst = clamp(Math.round(state.needs.thirst - 4 * hours), 0, 100); // hot: thirstier
+if (wx?.feels <= 2) state.needs.energy = clamp(Math.round(state.needs.energy - 3 * hours), 0, 100); // freezing: tiring
 
 // Food he can carry, cook and eat (how much hunger each item fills) and what the market pays for it.
 const FOOD = {
@@ -602,8 +622,14 @@ const body = [
   state.health < 60 && `your health is LOW (${state.health}/100): look after yourself`,
   state.coins < 6 && `you're almost broke (${state.coins} coins): grow, fish or forage food and sell_at_market`,
 ].filter(Boolean);
+const isOpen = (j) => nowClock.hour >= j.open && nowClock.hour < j.close;
+const townText = `${wx ? `WEATHER right now (real, live in ${wx.city}): ${wx.temp}°C (feels ${wx.feels}°C), ${wx.desc}, wind ${wx.wind} km/h${wx.kind === "rain" || wx.kind === "storm" ? ". Rain waters your garden for free." : ""}${wx.feels >= 27 ? ". It's hot: you get thirsty faster." : wx.feels <= 2 ? ". It's freezing: it tires you out." : ""}` : ""}
+JOBS (earn coins; pay rises as you get better): ${Object.entries(JOBS).map(([a, j]) => `${j.job} (${a}, ~${j.pay} coins, open ${j.open}:00-${j.close}:00, ${isOpen(j) ? "OPEN now" : "CLOSED now"}, boss ${town.neighbours[j.boss]?.name || j.boss})`).join("; ")}
+YOUR NEIGHBOURS (use talk_to + say to chat with one; they remember you):
+${Object.entries(town.neighbours).map(([id, n]) => `- ${id}: ${n.name} the ${n.species} at ${n.place}, ${n.role}. Friendship ${n.friendship}${n.lastLine ? `. Last said to you: "${String(n.lastLine).slice(0, 100)}"` : ""}`).join("\n")}`;
 const situation = `${body.length ? `⚠️ YOUR BODY SAYS: ${body.join("; ")}.\n\n` : ""}${timeSense}
 ${survival}
+${townText}
 You last thought ${gapMin === null ? "never: you were just born!" : `${dur(gapMin)} ago`}. (This is thought #${state.tick + 1}.)
 You are at: ${state.location}. ${PLACES[state.location].about}
 Activities here: ${Object.keys(PLACES[state.location].acts).join(", ")}
@@ -670,6 +696,8 @@ const PLAN_SCHEMA = {
     reply_text: { type: "string" },
     research_topic: { type: "string" },
     plant_crop: { type: "string", enum: Object.keys(CROPS) },
+    talk_to: { type: "string", enum: Object.keys(town.neighbours).length ? Object.keys(town.neighbours) : ["nobody"] },
+    say: { type: "string" },
     next_think_in_minutes: { type: "integer" },
     build_name: { type: "string" },
     build_about: { type: "string" },
@@ -701,6 +729,8 @@ const FORM_HELP = `Answer with ONE JSON object (your plan for this tick). Leave 
 - why: why you chose it (required)
 - next_think_in_minutes: when YOU want to think again, 3 to 120 (required). You're always awake: think again soon when things are happening, or take a longer break if you want one.
 - plant_crop: which crop to plant if you do plant_seeds (radish, carrot, tomato, potato, corn, pumpkin).
+- talk_to + say: chat with one of your neighbours (they really answer, remember you, and can become friends or rivals).
+- Jobs: do work_shift_at_cafe / work_shift_at_library / work_shift_at_snack_shack as your activity to earn coins (only while open).
 SURVIVAL FIRST: if thirst or hunger is low, drink/eat THIS time. Keep crops watered. Keep some food in your bag.
 Optional, leave out or "" if not used:
 - diary: a short diary entry
@@ -761,6 +791,31 @@ async function use(name, args) {
   return out;
 }
 
+// ---------------------------------------------------------------- talking with a neighbour (they really answer, in character)
+const talkProofs = [];
+async function talkTo(id, line) {
+  const npc = town.neighbours[id];
+  if (!npc) return;
+  const r = await askPlan([
+    { role: "system", content: `You are ${npc.name}, a ${npc.species} who lives in Wobbleton: ${npc.role}.\nPersonality: ${npc.personality}\nVoice: ${npc.voice}\nYou're talking with Zibble, a goofy lime-green swamp-noodle with a propeller hat. Your friendship with him: ${npc.friendship} (-100 = can't stand him, 0 = neutral, 100 = best friends).\nWhat you remember about him: ${npc.memories.join(" / ") || "nothing yet: you're meeting properly for the first time"}.\nStay in character. Be funny and specific. Reply in 1 to 3 sentences. Change friendship by how this conversation made you feel (-10 to 10).` },
+    { role: "user", content: `It's ${nowClock.text}${wx ? `, ${wx.desc}, ${wx.temp}°C` : ""}. Zibble says to you: "${String(line).slice(0, 300)}"` },
+  ], { type: "object", properties: { reply: { type: "string" }, friendship_change: { type: "integer" }, remember: { type: "string" } }, required: ["reply", "friendship_change"] }, `talk with ${npc.name}`);
+  const reply = String(r.reply || "...").slice(0, 400);
+  const change = clamp(Math.round(Number(r.friendship_change) || 0), -10, 10);
+  npc.friendship = clamp(npc.friendship + change, -100, 100);
+  npc.lastLine = reply; npc.lastTalk = now.toISOString();
+  if (filled(r.remember)) { npc.memories.push(String(r.remember).slice(0, 160)); npc.memories.splice(0, Math.max(0, npc.memories.length - 8)); }
+  town.log.unshift({ at: now.toISOString(), npc: id, zibble: String(line).slice(0, 300), reply, change });
+  town.log.splice(60);
+  state.needs.social = clamp(state.needs.social + 15, 0, 100);
+  memory.long.push({ text: `${npc.name} told me: "${reply.slice(0, 120)}"`, kind: "person", importance: 2, since: now.toISOString() });
+  if (memory.long.length > 30) memory.long.splice(memory.long.reduce((w, m, i, a) => (m.importance < a[w].importance ? i : w), 0), 1);
+  const text = `talked with ${npc.name}: he said "${String(line).slice(0, 90)}" and ${npc.name} replied "${reply.slice(0, 140)}" (friendship ${change >= 0 ? "+" : ""}${change} → ${npc.friendship})`;
+  talkProofs.push({ activity: "talk", place: npc.place, kind: "world", text });
+  step("talk", text);
+  tickLog.push({ did: `talked with ${npc.name}` });
+}
+
 async function runMind() {
   const messages = [
     { role: "system", content: `${systemPrompt()}\n\n${FORM_HELP}` },
@@ -800,6 +855,9 @@ async function runMind() {
   if (filled(plan.reply_text) && plan.reply_to_issue) await use("reply_to_visitor", { issue_number: plan.reply_to_issue, text: plan.reply_text });
   if (filled(plan.build_name) && filled(plan.build_activity)) await use("build_place", { name: plan.build_name, about: plan.build_about, activity: plan.build_activity, need: plan.build_need, shape: plan.build_shape, color: plan.build_color, animation: plan.build_animation });
   if (filled(plan.decorate_kind)) await use("decorate", { kind: plan.decorate_kind, near: plan.decorate_near, label: plan.decorate_label, color: plan.decorate_color });
+  if (filled(plan.talk_to) && town.neighbours[plan.talk_to] && filled(plan.say)) {
+    try { await talkTo(plan.talk_to, plan.say); } catch (e) { step("error", `talking to ${plan.talk_to} failed: ${e.message}`); }
+  }
   // his GitHub account
   if (hands) {
     const act = async (label, fn) => {
@@ -843,6 +901,10 @@ function autopilot() {
   else if (plots.some((p) => p && !p.dead && p.growth >= 1)) choice = ["garden", "pick_vegetables", "crops are ripe"];
   else if (plots.some((p) => p && !p.dead && p.water < 30)) choice = ["garden", "water_plants", "crops are thirsty"];
   else if (plots.some((p) => !p || p.dead)) choice = ["garden", "plant_seeds", "empty plots"];
+  else if (state.coins < 10 && Object.entries(JOBS).some(([, j]) => nowClock.hour >= j.open && nowClock.hour < j.close)) {
+    const [a] = Object.entries(JOBS).find(([, j]) => nowClock.hour >= j.open && nowClock.hour < j.close);
+    choice = [Object.entries(PLACES).find(([, p]) => p.acts[a])[0], a, "I need coins, time to work"];
+  }
   else if (foodInBag().reduce((s, f) => s + f.n, 0) > 8 || state.coins < 6) choice = ["snack_shack", "sell_at_market", "I need coins"];
   else {
     const [p, a] = {
@@ -1091,6 +1153,16 @@ async function doReal(activity, place) {
       return { kind: "world", text: `sold ${sold.join(", ")} for ${earned} coins (now ${state.coins})` };
     }
     case "nap": return { kind: "world", text: "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)" };
+    // ---- jobs: real shifts, real pay, real opening hours
+    case "work_shift_at_cafe": case "work_shift_at_library": case "work_shift_at_snack_shack": {
+      const j = JOBS[activity], boss = town.neighbours[j.boss];
+      if (!(nowClock.hour >= j.open && nowClock.hour < j.close)) return { kind: "world", failed: true, text: `turned up for a ${j.job} shift but it's closed (open ${j.open}:00-${j.close}:00)` };
+      const tip = Math.floor(Math.random() * (4 + Math.max(0, (boss?.friendship || 0) / 10)));
+      const pay = Math.round(j.pay * (1 + 0.1 * lvl)) + tip;
+      state.coins += pay; count("coins_earned", pay); count("shifts_worked");
+      if (boss) { boss.friendship = clamp(boss.friendship + 2, -100, 100); boss.memories.push(`Zibble worked a ${j.job} shift on ${nowClock.text}`); boss.memories.splice(0, Math.max(0, boss.memories.length - 8)); }
+      return { kind: "world", text: `worked a ${j.job} shift for ${boss?.name || "the boss"}: earned ${pay} coins (incl. ${tip} tip), now ${state.coins}` };
+    }
     default: {
       const own = world.places[place];
       return { kind: "world", text: own ? `did "${activity.replaceAll("_", " ")}" at ${own.name}, a place he built himself` : `${activity.replaceAll("_", " ")} at ${place}` };
@@ -1114,7 +1186,7 @@ for (const a of [chosen.activity, ...thenActs]) {
     step("error", `${a} failed: ${e.message}`);
   }
 }
-proofs.push(...ghActions);
+proofs.push(...ghActions, ...talkProofs);
 trace.proofs = proofs;
 
 // ---------------------------------------------------------------- apply what happened
@@ -1242,6 +1314,7 @@ const traceHistory = load("traces.json", []);
 traceHistory.unshift(trace); traceHistory.splice(6);
 save("traces.json", traceHistory);
 save("knowledge.json", knowledge);
+save("town.json", town);
 save("state.json", state);
 save("self.json", self);
 save("diary.json", diary);

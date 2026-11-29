@@ -24,6 +24,13 @@ export const CROPS = {
 };
 export const PLOTS = 6;
 
+// Jobs: a shift pays real coins (more as he gets better at it), but only while the place is open (Wobbleton time).
+export const JOBS = {
+  work_shift_at_cafe: { job: "barista", boss: "mabel", pay: 14, open: 7, close: 22 },
+  work_shift_at_library: { job: "book shelver", boss: "hoot", pay: 12, open: 9, close: 19 },
+  work_shift_at_snack_shack: { job: "cook", boss: "biscuit", pay: 16, open: 10, close: 23 },
+};
+
 export const PLACES = {
   home: {
     about: "Your lopsided mushroom house. A comfy chair, a kettle, a little kitchen, and a pile of socks of unknown origin.",
@@ -39,6 +46,7 @@ export const PLACES = {
       browse_internet: { curiosity: 40, energy: -10 },
       drink_fizzy_soda: { thirst: 35, fun: 10, energy: 5 },
       chat_with_regulars: { social: 35 },
+      work_shift_at_cafe: { energy: -15, social: 10 }, // a real job: pays coins (see JOBS)
     },
   },
   studio: {
@@ -54,6 +62,7 @@ export const PLACES = {
     acts: {
       read_book: { curiosity: 30, fun: 5 },
       study_something: { curiosity: 35, energy: -10 },
+      work_shift_at_library: { energy: -10, curiosity: 5 },
     },
   },
   pond: {
@@ -87,6 +96,7 @@ export const PLACES = {
       eat_snack: { hunger: 50, energy: 8 },
       eat_weird_snack: { hunger: 35, fun: 15, energy: 6 },
       sell_at_market: { social: 10 }, // sells produce from his bag for coins
+      work_shift_at_snack_shack: { energy: -15, hunger: 15 }, // includes a free staff meal
     },
   },
   clock_tower: {
