@@ -1,0 +1,73 @@
+name: Zibble's brain
+
+on:
+  schedule:
+    - cron: "*/15 * * * *" # check every 15 min; he only thinks when HE chose to wake up
+  workflow_dispatch: # "Run workflow" button in the Actions tab: always wakes him
+  issues:
+    types: [opened] # someone knocked or asked him something
+
+permissions:
+  contents: write # save his life (commit docs/data)
+  issues: write # reply to visitors
+
+concurrency:
+  group: zibble-brain
+  cancel-in-progress: false
+
+env:
+  # Which brain he thinks with is a repository secret, so it stays private
+  # (GitHub masks it in logs).
+  ZIBBLE_MODEL: ${{ secrets.ZIBBLE_MODEL }}
+
+jobs:
+  tick:
+    # On issue events, only wake up for issues labelled "visit".
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'visit')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Does he want to wake up?
+        id: due
+        run: node brain/due.mjs
+
+      - name: Remember his brain between runs
+        if: steps.due.outputs.due == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: brain-${{ hashFiles('.github/workflows/brain.yml') }}-v1
+
+      - name: Wake up his brain
+        if: steps.due.outputs.due == 'true'
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh > /dev/null
+          sudo systemctl stop ollama 2>/dev/null || true
+          OLLAMA_MODELS="$HOME/.ollama/models" nohup ollama serve > /tmp/brain.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:11434/api/version > /dev/null && break; sleep 1; done
+          ollama pull "$ZIBBLE_MODEL" > /dev/null 2>&1
+
+      - name: Think
+        if: steps.due.outputs.due == 'true'
+        # A manual "Run workflow" always wakes him; knocks respect a 10-minute gap.
+        run: node brain/tick.mjs ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ZIBBLE_TZ: ${{ vars.ZIBBLE_TZ || 'UTC' }}
+
+      - name: Save what happened
+        if: steps.due.outputs.due == 'true'
+        run: |
+          git config user.name "zibble-brain[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git commit -m "Zibble: $(node -p "const s=require('./docs/data/state.json'); s.activity.replaceAll('_',' ') + ' at ' + s.location")"
+          git pull --rebase
+          git push

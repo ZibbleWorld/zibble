@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zibble of Wobbleton</title>
+<link rel="icon" href="creations/self-portrait-attempt-1.svg">
+<style>
+:root{--ink:#2b2340;--card:rgba(255,252,243,.94);--line:#eadfc8;--accent:#7b4bd1;--lime:#8be04e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1020;color:var(--ink);font-family:ui-rounded,"Segoe UI Rounded","Nunito","Trebuchet MS",system-ui,sans-serif}
+#app{position:fixed;inset:0}
+#title{position:fixed;left:16px;top:14px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none}
+#title h1{margin:0;font-size:26px;letter-spacing:.5px}
+#title p{margin:2px 0 0;font-size:13px;opacity:.9}
+#wclock{margin-top:6px;display:inline-block;background:rgba(20,16,40,.55);border-radius:10px;padding:3px 10px;font-size:14px;font-variant-numeric:tabular-nums}
+#controls{position:fixed;left:16px;bottom:16px;display:flex;gap:8px}
+button{font:inherit;border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+button.on{border-color:var(--accent);background:#efe6ff}
+#panel{position:fixed;right:14px;top:14px;bottom:14px;width:360px;display:flex;flex-direction:column;gap:10px;overflow:auto;padding-right:2px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;backdrop-filter:blur(6px)}
+.card h2{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.6}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#face{font-size:34px;line-height:1}
+#feel{font-weight:700;font-size:17px}
+#doing{font-size:14px;margin-top:2px}
+#thought{margin-top:8px;font-style:italic;font-size:14px;background:#fff;border-radius:12px;padding:8px 10px;border:2px dashed var(--line)}
+#meta{font-size:12px;opacity:.65;margin-top:6px}
+.bar{display:grid;grid-template-columns:78px 1fr 28px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.track{height:9px;border-radius:6px;background:#efe6d6;overflow:hidden}
+.fill{height:100%;border-radius:6px;transition:width .5s}
+.num{text-align:right;opacity:.65;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.tabs button{padding:4px 10px;font-size:13px}
+#tabbody{font-size:13px;line-height:1.5;max-height:42vh;overflow:auto}
+.entry{padding:7px 0;border-bottom:1px dashed var(--line)}
+.entry:last-child{border-bottom:0}
+.entry b{color:var(--accent);font-size:12px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thumbs a{display:block;text-decoration:none;color:inherit;font-size:11px;text-align:center}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;border:2px solid var(--line)}
+.site{display:block;padding:8px 10px;border:2px solid var(--line);border-radius:10px;margin:6px 0;text-decoration:none;color:inherit;background:#fff}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;background:#efe6ff;color:var(--accent);margin-right:4px}
+a{color:var(--accent)}
+#ghostHud{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:16px;max-width:640px;background:rgba(20,16,40,.82);color:#eaf8ff;border-radius:16px;padding:10px 16px;font-size:13px;line-height:1.6;text-align:center}
+#ghostHud .keys{background:rgba(255,255,255,.15);border-radius:6px;padding:0 6px}
+#ghostHud button{margin-top:6px}
+#ghostStat{opacity:.75;font-size:12px}
+#ghostSays{font-size:16px;font-weight:700;color:#fff6a8;min-height:4px}
+#walkBtn{display:none;position:fixed;right:16px;bottom:120px;padding:16px 18px;border-radius:50px;font-weight:700}
+body.ghosting #panel,body.ghosting #controls,body.ghosting #title p{display:none}
+body.ghosting #ghostHud{display:block}
+body.ghosting.touch #walkBtn{display:block}
+body.ghosting canvas{cursor:crosshair}
+.ask textarea{width:100%;min-height:70px;font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px}
+@media (max-width:820px){#panel{top:auto;left:10px;right:10px;width:auto;max-height:46vh}#title h1{font-size:20px}#controls{bottom:auto;top:70px}}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="title">
+  <h1>Zibble of Wobbleton</h1>
+  <p>A wobbly swamp-noodle who lives here on his own. He decides everything himself.</p>
+  <div id="wclock"></div>
+</div>
+<div id="controls">
+  <button id="ghostBtn">👻 Walk around as a ghost</button>
+  <button id="follow">Follow Zibble</button>
+  <button id="overview">Whole town</button>
+</div>
+<div id="ghostHud">
+  <b>👻 You're an invisible ghost.</b> Zibble can't see you, but he can feel you.<br>
+  <span class="keys">WASD / arrows</span> move · <span class="keys">mouse</span> look (click to grab it, Esc to let go) · <span class="keys">Shift</span> float faster · <span class="keys">E</span> or click him to boop
+  <div id="ghostSays"></div>
+  <div id="ghostStat"></div>
+  <button id="ghostExit">Stop haunting</button>
+</div>
+<button id="walkBtn">Hold to float ▲</button>
+<aside id="panel">
+  <div class="card">
+    <div class="row">
+      <div><div id="feel">…</div><div id="doing">Waking up…</div></div>
+      <div id="face">🌀</div>
+    </div>
+    <div id="thought">…</div>
+    <div id="meta"></div>
+  </div>
+  <div class="card">
+    <h2>How he's doing</h2>
+    <div id="bars"></div>
+  </div>
+  <div class="card">
+    <div class="tabs">
+      <button data-tab="diary" class="on">Diary</button>
+      <button data-tab="made">Creations</button>
+      <button data-tab="mind">Mind</button>
+      <button data-tab="visit">Ask him</button>
+    </div>
+    <div id="tabbody"></div>
+  </div>
+</aside>
+<script type="module" src="world.js"></script>
+</body>
+</html>

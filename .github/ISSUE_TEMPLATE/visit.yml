@@ -1,0 +1,13 @@
+name: Knock on Zibble's door
+description: Say something to Zibble. He reads his mail when he wakes up for his next thought.
+title: "Hi Zibble!"
+labels: ["visit"]
+body:
+  - type: textarea
+    id: message
+    attributes:
+      label: What do you want to say?
+      description: Be nice. He's a noodle.
+      placeholder: "Hello Zibble! What's your favourite snack?"
+    validations:
+      required: true
