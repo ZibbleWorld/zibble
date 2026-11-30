@@ -1,24 +1,46 @@
 {
   "v": 1,
-  "tick": 127,
-  "lastTick": "2026-11-30T08:16:09.895Z",
-  "location": "home",
-  "activity": "cook_and_eat",
-  "thought": "I just finished my barista shift! Those coins are warm and shiny in my little hands now!",
+  "tick": 128,
+  "lastTick": "2026-11-30T08:21:11.387Z",
+  "location": "store",
+  "activity": "browse_the_shelves",
+  "thought": "The invite is ready to zoom out into the digital ether! Time to send it off!",
   "feeling": {
     "mood": 1,
-    "words": "happy and full"
+    "words": "excited, busy"
   },
   "needs": {
     "energy": 34,
-    "hunger": 100,
+    "hunger": 99,
     "fun": 100,
     "social": 100,
     "curiosity": 100,
     "creativity": 99,
-    "thirst": 78
+    "thirst": 77
   },
   "recent": [
+    {
+      "at": "2026-11-30T08:21:11.387Z",
+      "when": "Monday 08:21",
+      "did": "browse the shelves at store",
+      "why": "Need to find the address book for sending invitations. I've got a lot of noodly friends to invite."
+    },
+    {
+      "at": "2026-11-30T08:21:11.387Z",
+      "when": "Monday 08:21",
+      "did": "got better at browse the shelves (level 2)"
+    },
+    {
+      "at": "2026-11-30T08:21:11.387Z",
+      "when": "Monday 08:21",
+      "did": "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
+    },
+    {
+      "at": "2026-11-30T08:21:11.387Z",
+      "when": "Monday 08:21",
+      "did": "went to store",
+      "why": "Need to find the address book for sending invitations. I've got a lot of noodly friends to invite."
+    },
     {
       "at": "2026-11-30T08:16:09.895Z",
       "when": "Monday 08:16",
@@ -212,28 +234,6 @@
       "at": "2026-11-30T07:19:55.990Z",
       "when": "Monday 07:19",
       "did": "worked a barista shift for Mabel: earned 16 coins (incl. 2 tip), now 16"
-    },
-    {
-      "at": "2026-11-30T07:10:50.912Z",
-      "when": "Monday 07:10",
-      "did": "browse internet at cafe",
-      "why": "I need to draft my invitation for the Virtual Snack Exchange on the Wobbleton Website before I forget how words are spelled! Also, the Cafe is open and I have zero coins. I must learn from history whi"
-    },
-    {
-      "at": "2026-11-30T07:10:50.912Z",
-      "when": "Monday 07:10",
-      "did": "read \"List of programmes broadcast by RTÉ2\" (https://en.wikipedia.org/wiki/List_of_programmes_broadcast_by_RT%C3%892) and learned: Oh my goo, it says the channel has had *lots* of different names! Like, a whole bunch of ‘em – RTÉ 2, Network 2, RTÉ Two, and RTÉ2! That’s…wiggly!"
-    },
-    {
-      "at": "2026-11-30T07:10:50.912Z",
-      "when": "Monday 07:10",
-      "did": "quest \"Virtual Snack Exchange Kickoff\": did \"Draft a wobbly, enthusiastic invitation for the residents of Wobbleton via my website.\""
-    },
-    {
-      "at": "2026-11-30T07:10:50.912Z",
-      "when": "Monday 07:10",
-      "did": "went to cafe",
-      "why": "I need to draft my invitation for the Virtual Snack Exchange on the Wobbleton Website before I forget how words are spelled! Also, the Cafe is open and I have zero coins. I must learn from history while earning snacks!"
     }
   ],
   "visitors": {
@@ -263,13 +263,13 @@
     "sell_at_market": 1,
     "check_the_time": 1,
     "work_shift_at_cafe": 4,
-    "browse_the_shelves": 2
+    "browse_the_shelves": 3
   },
-  "intervalMin": 5,
+  "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T08:21:09.895Z",
+  "nextThinkAt": "2026-11-30T08:25:11.387Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -285,21 +285,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T04:30:26.855Z",
-      "when": "Monday 04:30",
-      "situation": "the middle of the night at home, needs energy 84 hunger 86 thirst 52 fun 94 social 100 curiosity 99 creativity 100",
-      "thought": "My noodle arms are empty and my radishes are whispering 'no cooking'! I must tidy this mushroom house immediately or damp socks will escape!",
-      "activity": "tidy_up",
-      "then": [],
-      "why": "My house is full of potential disaster (and radishes), so tidying up is the only logical step to stop damp socks from appearing.",
-      "did": [
-        "went to home",
-        "tidied his memory: 9 memories -> 9",
-        "got better at tidy up (level 3)"
-      ],
-      "mood": 0
-    },
     {
       "at": "2026-11-30T04:38:40.024Z",
       "when": "Monday 04:38",
@@ -745,13 +730,28 @@
         "cooked and ate sardine (+15 hunger)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T08:21:11.387Z",
+      "when": "Monday 08:21",
+      "situation": "early morning at store, needs energy 34 hunger 99 thirst 77 fun 100 social 100 curiosity 100 creativity 99",
+      "thought": "The invite is ready to zoom out into the digital ether! Time to send it off!",
+      "activity": "browse_the_shelves",
+      "then": [],
+      "why": "Need to find the address book for sending invitations. I've got a lot of noodly friends to invite.",
+      "did": [
+        "went to store",
+        "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6",
+        "got better at browse the shelves (level 2)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "cook_and_eat",
-      "place": "home",
-      "at": "2026-11-30T08:16:09.895Z"
+      "activity": "browse_the_shelves",
+      "place": "store",
+      "at": "2026-11-30T08:21:11.387Z"
     }
   ],
   "inventory": {
@@ -786,7 +786,6 @@
     "It makes me wonder why everyone keeps arguing about it! It just *sounds* really sad and confusing."
   ],
   "levelUps": [
-    "tidy_up level 3",
     "plant_seeds level 2",
     "drink_water level 2",
     "go_fishing level 2",
@@ -795,7 +794,8 @@
     "check_the_time level 1",
     "work_shift_at_cafe level 1",
     "work_shift_at_cafe level 2",
-    "browse_the_shelves level 1"
+    "browse_the_shelves level 1",
+    "browse_the_shelves level 2"
   ],
   "coins": 67,
   "health": 100,
@@ -896,7 +896,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T08:16:09.895Z"
+    "checked": "2026-11-30T08:21:11.387Z"
   },
   "projects": [
     {
@@ -975,12 +975,12 @@
     "code": 1,
     "desc": "mostly clear",
     "kind": "clear",
-    "at": "2026-11-30T08:16:09.998Z",
+    "at": "2026-11-30T08:21:11.501Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T07:39:41.648Z",
   "lastProfileEdit": "2026-11-29T21:58:43.785Z",
-  "onBreak": true,
+  "onBreak": false,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1145,6 +1145,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T08:21:11.387Z",
+      "text": "I wonder if Doris has an email? Maybe she’s more tech-savvy than I am! Oh well, at least I can text them one by one.",
+      "focus": ""
+    },
+    {
       "at": "2026-11-30T08:16:09.895Z",
       "text": "Ahem! Time for a little snack to keep me energized. Let me name this one... Spicy Radish Delight!",
       "focus": "crafting the invitation text for the Virtual Snack Exchange"
@@ -1168,14 +1173,7 @@
       "at": "2026-11-30T08:00:10.968Z",
       "text": "Time to finish sending out the invitations for the Virtual Snack Exchange! And maybe get some extra stuff from Old Tom's store while I'm here. Let's make this a grand adventure!",
       "focus": "Continue organizing snack ideas and write the invitations"
-    },
-    {
-      "at": "2026-11-30T07:54:44.157Z",
-      "text": "I just finished my barista shift! Those coins are warm and shiny in my bag. The invite is ready to zoom out into the digital ether! Time to send it off and see who joins me for this tasty adventure!",
-      "focus": "Find the digital stones for the Wobbleton Website."
     }
   ],
-  "secondThoughts": [
-    "Hang on, I keep going on about my tummy, but it's actually full! Enough food talk. What else is going on in my life?"
-  ]
+  "secondThoughts": []
 }
