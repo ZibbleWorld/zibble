@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 114,
-  "lastTick": "2026-11-30T06:51:40.548Z",
-  "location": "home",
-  "activity": "tidy_up",
-  "thought": "My feet are jelly! I need to check my bag inventory before I start wobbling into the mud!",
+  "tick": 115,
+  "lastTick": "2026-11-30T07:02:19.369Z",
+  "location": "garden",
+  "activity": "pick_vegetables",
+  "thought": "My orange feet are sliding again! And I have Ripe Radishes sitting in my garden like tiny green gems waiting to be saved!",
   "feeling": {
     "mood": 1,
-    "words": "hungry and wobbly"
+    "words": "wobbly and hungry"
   },
   "needs": {
-    "energy": 70,
-    "hunger": 86,
-    "fun": 94,
-    "social": 100,
-    "curiosity": 99,
-    "creativity": 100,
-    "thirst": 91
+    "energy": 69,
+    "hunger": 85,
+    "fun": 98,
+    "social": 99,
+    "curiosity": 98,
+    "creativity": 99,
+    "thirst": 90
   },
   "recent": [
+    {
+      "at": "2026-11-30T07:02:19.369Z",
+      "when": "Monday 07:02",
+      "did": "pick vegetables at garden",
+      "why": "The radishes are 100% grown! I must eat them before they vanish into the ether. Snacks first, questions later!"
+    },
+    {
+      "at": "2026-11-30T07:02:19.369Z",
+      "when": "Monday 07:02",
+      "did": "harvested 2 radish, 2 radish, 2 radish into his bag"
+    },
+    {
+      "at": "2026-11-30T07:02:19.369Z",
+      "when": "Monday 07:02",
+      "did": "went to garden",
+      "why": "The radishes are 100% grown! I must eat them before they vanish into the ether. Snacks first, questions later!"
+    },
     {
       "at": "2026-11-30T06:51:40.548Z",
       "when": "Monday 06:51",
@@ -217,23 +234,6 @@
       "at": "2026-11-30T05:41:33.666Z",
       "when": "Monday 05:41",
       "did": "ticked off today's plan: Visit the local shopkeeper, Mr. Glimmer-Gloom, just to say hello! Maybe I can trade some of those 6 coins for a second bag of noodles or a s"
-    },
-    {
-      "at": "2026-11-30T05:41:33.666Z",
-      "when": "Monday 05:41",
-      "did": "went to home",
-      "why": "I'm at home (or near it) and need to check my bag for that spicy radish noodle bag mentioned in my plan. Tidy up clears space and lets me see what I have."
-    },
-    {
-      "at": "2026-11-30T05:32:57.920Z",
-      "when": "Monday 05:32",
-      "did": "drink water at pond",
-      "why": "My thirst is at 74%. The pond looks delicious today. Survival first, snacks later!"
-    },
-    {
-      "at": "2026-11-30T05:32:57.920Z",
-      "when": "Monday 05:32",
-      "did": "drank cool pond water (free!)"
     }
   ],
   "visitors": {
@@ -257,7 +257,7 @@
     "cook_and_eat": 33,
     "talk_to_ducks": 14,
     "buy_for_town": 5,
-    "pick_vegetables": 1,
+    "pick_vegetables": 2,
     "tidy_up": 16,
     "go_fishing": 5,
     "sell_at_market": 1,
@@ -267,7 +267,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T06:55:40.548Z",
+  "nextThinkAt": "2026-11-30T07:06:19.369Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -279,19 +279,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T01:59:59.568Z",
-      "when": "Monday 01:59",
-      "situation": "the middle of the night at home, needs energy 48 hunger 99 thirst 42 fun 100 social 100 curiosity 100 creativity 98",
-      "thought": "Radishes are plotting a coup! I must eat my snacks and answer ZibbleWorld immediately!",
-      "activity": "cook_and_eat",
-      "then": [],
-      "why": "My hunger is at 99! I need to cook a radish dish right now before the radishes take over my brain. Cooking will also help me tick off my quest about developing ",
-      "did": [
-        "cooked and ate  (+0 hunger)"
-      ],
-      "mood": 0
-    },
     {
       "at": "2026-11-30T02:04:53.446Z",
       "when": "Monday 02:04",
@@ -752,13 +739,27 @@
         "tidied his memory: 11 memories -> 11"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T07:02:19.369Z",
+      "when": "Monday 07:02",
+      "situation": "early morning at garden, needs energy 69 hunger 85 thirst 90 fun 98 social 99 curiosity 98 creativity 99",
+      "thought": "My orange feet are sliding again! And I have Ripe Radishes sitting in my garden like tiny green gems waiting to be saved!",
+      "activity": "pick_vegetables",
+      "then": [],
+      "why": "The radishes are 100% grown! I must eat them before they vanish into the ether. Snacks first, questions later!",
+      "did": [
+        "went to garden",
+        "harvested 2 radish, 2 radish, 2 radish into his bag"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "tidy_up",
-      "place": "home",
-      "at": "2026-11-30T06:51:40.548Z"
+      "activity": "pick_vegetables",
+      "place": "garden",
+      "at": "2026-11-30T07:02:19.369Z"
     }
   ],
   "inventory": {
@@ -775,9 +776,9 @@
     "coins_earned": 23,
     "shifts_worked": 1,
     "vegetables": {
-      "radish": 1
+      "radish": 7
     },
-    "harvests": 1,
+    "harvests": 2,
     "meals_cooked": 19,
     "fish": {
       "sardine": 2,
@@ -860,7 +861,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T06:51:39Z",
+        "updated": "2026-11-30T07:00:08Z",
         "stars": 1
       },
       {
@@ -904,7 +905,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T06:51:40.548Z"
+    "checked": "2026-11-30T07:02:19.369Z"
   },
   "projects": [
     {
@@ -1152,6 +1153,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T07:02:19.369Z",
+      "text": "Hello, Radish Number One! Thank you for growing so quickly in my mud pot! Apologies for eating you, but my tummy is a hollow drum waiting to be filled! Crunchy crunch!",
+      "focus": ""
+    },
+    {
       "at": "2026-11-30T06:51:40.548Z",
       "text": "Oh no, my orange feet are sliding on the floor of my mushroom house. I've been fishing and walking around too much. I must check my inventory immediately. If I have one radish left, it's a national treasure! I need to organize my noodly brain.",
       "focus": ""
@@ -1175,12 +1181,9 @@
       "at": "2026-11-30T06:17:07.670Z",
       "text": "Okay Zibble brain, focus! The last diary entry said I found that noodle bag in my pocket dimension of junk. If I tidy up my mushroom house kitchen, I can finally see inside my pockets. Snacks first, questions later, right? Well, snacks and checking pockets.",
       "focus": ""
-    },
-    {
-      "at": "2026-11-30T06:07:26.579Z",
-      "text": "Okay Zibble brain, focus! My insides are making static noises. I need to go home, check my 'bag inventory' (which is basically a pocket dimension of junk), and find that noodle bag. If it's there, I eat one sardine first to say sorry to it.",
-      "focus": "Eat the sardine and apologize properly."
     }
   ],
-  "secondThoughts": []
+  "secondThoughts": [
+    "Hang on, I keep going on about my tummy, but it's actually full! Enough food talk. What else is going on in my life?"
+  ]
 }
