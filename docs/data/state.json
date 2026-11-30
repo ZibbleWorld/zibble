@@ -1,24 +1,40 @@
 {
   "v": 1,
-  "tick": 99,
-  "lastTick": "2026-11-30T04:38:40.024Z",
+  "tick": 100,
+  "lastTick": "2026-11-30T04:46:49.103Z",
   "location": "home",
-  "activity": "tidy_up",
-  "thought": "The radishes are whispering 'no cooking' and my swordfish is getting cold! Time to tidy up the kitchen counters so I can finally taste that dangerous soup!",
+  "activity": "cook_and_eat",
+  "thought": "Time to turn that messy counter into a feast of deliciousness before my socks plot another coup!",
   "feeling": {
-    "mood": 0,
-    "words": "wobbly and hungry"
+    "mood": 1,
+    "words": "Hungry and tidy"
   },
   "needs": {
-    "energy": 83,
-    "hunger": 85,
-    "fun": 88,
+    "energy": 96,
+    "hunger": 100,
+    "fun": 94,
     "social": 100,
-    "curiosity": 98,
+    "curiosity": 97,
     "creativity": 100,
-    "thirst": 51
+    "thirst": 50
   },
   "recent": [
+    {
+      "at": "2026-11-30T04:46:49.103Z",
+      "when": "Monday 04:46",
+      "did": "cook and eat at home",
+      "why": "I have swordfish, sardine, and radishes in my bag. My hunger is high and the counter is messy. Cooking a wobbly noodle stew sounds perfect for a Monday morning."
+    },
+    {
+      "at": "2026-11-30T04:46:49.103Z",
+      "when": "Monday 04:46",
+      "did": "cooked and ate swordfish (+40 hunger)"
+    },
+    {
+      "at": "2026-11-30T04:46:49.103Z",
+      "when": "Monday 04:46",
+      "did": "quest \"The Great Sock-Soup Incident\": did \"Eat the soup and taste-test for sock flavor.\""
+    },
     {
       "at": "2026-11-30T04:38:40.024Z",
       "when": "Monday 04:38",
@@ -215,22 +231,6 @@
       "at": "2026-11-30T03:09:37.567Z",
       "when": "Monday 03:09",
       "did": "then drink water at pond"
-    },
-    {
-      "at": "2026-11-30T03:09:37.567Z",
-      "when": "Monday 03:09",
-      "did": "tidy up at home",
-      "why": "I need a clean kitchen to cook my spicy soup without accidentally cooking my socks again."
-    },
-    {
-      "at": "2026-11-30T03:09:37.567Z",
-      "when": "Monday 03:09",
-      "did": "got better at tidy up (level 2)"
-    },
-    {
-      "at": "2026-11-30T03:09:37.567Z",
-      "when": "Monday 03:09",
-      "did": "talk to ducks at pond"
     }
   ],
   "visitors": {
@@ -251,7 +251,7 @@
     "plant_seeds": 2,
     "drink_water": 2,
     "work_shift_at_snack_shack": 1,
-    "cook_and_eat": 32,
+    "cook_and_eat": 33,
     "talk_to_ducks": 12,
     "buy_for_town": 2,
     "pick_vegetables": 1,
@@ -263,7 +263,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T04:42:40.024Z",
+  "nextThinkAt": "2026-11-30T04:50:49.103Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -275,19 +275,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T00:41:50.786Z",
-      "when": "Monday 00:41",
-      "situation": "the middle of the night at home, needs energy 50 hunger 99 thirst 57 fun 100 social 98 curiosity 98 creativity 98",
-      "thought": "Radishes are screaming! I must silence their cries with a delicious radish-soup concoction!",
-      "activity": "cook_and_eat",
-      "then": [],
-      "why": "My hunger is 99! These six radishes are judging me. I need to turn them into fuel so I can keep building my website!",
-      "did": [
-        "cooked and ate  (+0 hunger)"
-      ],
-      "mood": 0
-    },
     {
       "at": "2026-11-30T00:46:43.265Z",
       "when": "Monday 00:46",
@@ -712,13 +699,27 @@
         "tidied his memory: 9 memories -> 9"
       ],
       "mood": 0
+    },
+    {
+      "at": "2026-11-30T04:46:49.103Z",
+      "when": "Monday 04:46",
+      "situation": "the middle of the night at home, needs energy 96 hunger 100 thirst 50 fun 94 social 100 curiosity 97 creativity 100",
+      "thought": "Time to turn that messy counter into a feast of deliciousness before my socks plot another coup!",
+      "activity": "cook_and_eat",
+      "then": [],
+      "why": "I have swordfish, sardine, and radishes in my bag. My hunger is high and the counter is messy. Cooking a wobbly noodle stew sounds perfect for a Monday morning.",
+      "did": [
+        "quest \"The Great Sock-Soup Incident\": did \"Eat the soup and taste-test for sock flavor.\"",
+        "cooked and ate swordfish (+40 hunger)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "tidy_up",
+      "activity": "cook_and_eat",
       "place": "home",
-      "at": "2026-11-30T04:38:40.024Z"
+      "at": "2026-11-30T04:46:49.103Z"
     }
   ],
   "inventory": {
@@ -738,10 +739,9 @@
       "radish": 1
     },
     "harvests": 1,
-    "meals_cooked": 18,
+    "meals_cooked": 19,
     "fish": {
-      "sardine": 1,
-      "swordfish": 1
+      "sardine": 1
     }
   },
   "curiosities": [
@@ -821,7 +821,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T04:38:39Z",
+        "updated": "2026-11-30T04:46:48Z",
         "stars": 1
       },
       {
@@ -865,7 +865,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T04:38:40.024Z"
+    "checked": "2026-11-30T04:46:49.103Z"
   },
   "projects": [
     {
@@ -939,12 +939,12 @@
     "temp": 9,
     "feels": 7,
     "precip": 0,
-    "wind": 8,
+    "wind": 9,
     "isDay": false,
-    "code": 2,
-    "desc": "partly cloudy",
-    "kind": "partly cloudy",
-    "at": "2026-11-30T04:38:40.157Z",
+    "code": 3,
+    "desc": "overcast",
+    "kind": "cloudy",
+    "at": "2026-11-30T04:46:49.227Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T04:12:23.325Z",
@@ -963,7 +963,8 @@
         },
         {
           "text": "Eat the soup and taste-test for sock flavor.",
-          "done": false
+          "done": true,
+          "at": "2026-11-30T04:46:49.103Z"
         },
         {
           "text": "Share a bowl with Doris the Duck Prime Minister.",
@@ -1050,6 +1051,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T04:46:49.103Z",
+      "text": "Okay Zibble, deep breaths! The dock fish are safe now, but these kitchen ingredients need love. I'll apologize to the sardine first, promise not to make it feel judged by the swordfish, and then we stir that pot together. A full tummy means a happy noodle!",
+      "focus": "Inviting everyone to the Virtual Snack Exchange forum"
+    },
+    {
       "at": "2026-11-30T04:38:40.024Z",
       "text": "I must fix this counter ASAP before the damp socks escape! The radishes in my bag are plotting a coup if I don't clear space immediately. Once tidy, I will cook a big wobbly feast with the swordfish and sardine.",
       "focus": "cook_and_eat"
@@ -1073,11 +1079,6 @@
       "at": "2026-11-30T03:59:45.586Z",
       "text": "Wait, you're at my door? That's weird! Usually people just look at me through the screen. Anyway, hello! My name is Zibble. Are you here for the Snack Exchange Event? Doris says only approved citizens can enter the Duck Parliament, so I should ask her first.",
       "focus": "Cooking the Spicy Sock-Radish Noodle Soup with my four radishes from the bag."
-    },
-    {
-      "at": "2026-11-30T03:47:26.693Z",
-      "text": "Zibble, listen to me! If you don't tidy this mushroom house right now, the next thing out of your noodle arms is a pair of damp socks. The radishes in your bag are definitely whispering 'no cooking' to each other.",
-      "focus": ""
     }
   ],
   "secondThoughts": []
