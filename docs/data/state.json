@@ -1,24 +1,66 @@
 {
   "v": 1,
-  "tick": 110,
-  "lastTick": "2026-11-30T06:17:07.670Z",
-  "location": "home",
-  "activity": "tidy_up",
-  "thought": "My tummy is doing a happy dance! A sardine and a radish are perfect for my noodle-batteries.",
+  "tick": 111,
+  "lastTick": "2026-11-30T06:25:34.137Z",
+  "location": "clock_tower",
+  "activity": "check_the_time",
+  "thought": "My tummy is making static noises louder than the clock tower! I must check my bag inventory before I faint into a noodle puddle!",
   "feeling": {
-    "mood": 0.9,
-    "words": "hungry, ready, wobbly"
+    "mood": 0,
+    "words": "Wobbly and hungry"
   },
   "needs": {
-    "energy": 74,
-    "hunger": 90,
-    "fun": 80,
+    "energy": 73,
+    "hunger": 89,
+    "fun": 98,
     "social": 100,
-    "curiosity": 94,
+    "curiosity": 100,
     "creativity": 100,
-    "thirst": 95
+    "thirst": 94
   },
   "recent": [
+    {
+      "at": "2026-11-30T06:25:34.137Z",
+      "when": "Monday 06:25",
+      "did": "then buy for town at store"
+    },
+    {
+      "at": "2026-11-30T06:25:34.137Z",
+      "when": "Monday 06:25",
+      "did": "then go fishing at dock"
+    },
+    {
+      "at": "2026-11-30T06:25:34.137Z",
+      "when": "Monday 06:25",
+      "did": "check the time at clock_tower",
+      "why": "I need to know exactly how many minutes I have left before I starve. The clock tower is the only judge in Wobbleton."
+    },
+    {
+      "at": "2026-11-30T06:25:34.137Z",
+      "when": "Monday 06:25",
+      "did": "got better at check the time (level 1)"
+    },
+    {
+      "at": "2026-11-30T06:25:34.137Z",
+      "when": "Monday 06:25",
+      "did": "looked at everything but only has 0 coins"
+    },
+    {
+      "at": "2026-11-30T06:25:34.137Z",
+      "when": "Monday 06:25",
+      "did": "went fishing and caught: nothing (the fish laughed at him)"
+    },
+    {
+      "at": "2026-11-30T06:25:34.137Z",
+      "when": "Monday 06:25",
+      "did": "checked the clock tower: it's really Monday 06:25 (UTC)"
+    },
+    {
+      "at": "2026-11-30T06:25:34.137Z",
+      "when": "Monday 06:25",
+      "did": "went to clock_tower",
+      "why": "I need to know exactly how many minutes I have left before I starve. The clock tower is the only judge in Wobbleton."
+    },
     {
       "at": "2026-11-30T06:17:07.670Z",
       "when": "Monday 06:17",
@@ -189,49 +231,6 @@
       "when": "Monday 05:23",
       "did": "went to home",
       "why": "I found a sardine bone on the counter during my fishing trip earlier. It's polite to put it away before I start planning the Snack Exchange!"
-    },
-    {
-      "at": "2026-11-30T05:14:48.816Z",
-      "when": "Monday 05:14",
-      "did": "go fishing at dock",
-      "why": "I need more food in my bag to cook a proper meal, and the dock is right there! Plus, fishing is fun."
-    },
-    {
-      "at": "2026-11-30T05:14:48.816Z",
-      "when": "Monday 05:14",
-      "did": "got better at go fishing (level 2)"
-    },
-    {
-      "at": "2026-11-30T05:14:48.816Z",
-      "when": "Monday 05:14",
-      "did": "went fishing and caught: sardine (into his bag)"
-    },
-    {
-      "at": "2026-11-30T05:14:48.816Z",
-      "when": "Monday 05:14",
-      "did": "ticked off today's plan: Hop out of my mushroom house and stretch those noodly limbs to check the bag inventory! Found that bag of spicy radish noodles with extra ch"
-    },
-    {
-      "at": "2026-11-30T05:14:48.816Z",
-      "when": "Monday 05:14",
-      "did": "went to dock",
-      "why": "I need more food in my bag to cook a proper meal, and the dock is right there! Plus, fishing is fun."
-    },
-    {
-      "at": "2026-11-30T05:03:44.166Z",
-      "when": "Monday 05:03",
-      "did": "then browse internet at cafe"
-    },
-    {
-      "at": "2026-11-30T05:03:44.166Z",
-      "when": "Monday 05:03",
-      "did": "then drink water at pond"
-    },
-    {
-      "at": "2026-11-30T05:03:44.166Z",
-      "when": "Monday 05:03",
-      "did": "tidy up at home",
-      "why": "I need to check my bag for that spicy radish noodle bag I found this morning. Tidy up will let me see what's in there without the counter groaning!"
     }
   ],
   "visitors": {
@@ -254,17 +253,18 @@
     "work_shift_at_snack_shack": 2,
     "cook_and_eat": 33,
     "talk_to_ducks": 14,
-    "buy_for_town": 3,
+    "buy_for_town": 4,
     "pick_vegetables": 1,
     "tidy_up": 15,
-    "go_fishing": 3,
-    "sell_at_market": 1
+    "go_fishing": 4,
+    "sell_at_market": 1,
+    "check_the_time": 1
   },
   "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T06:21:07.670Z",
+  "nextThinkAt": "2026-11-30T06:29:34.137Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -276,19 +276,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T01:40:27.902Z",
-      "when": "Monday 01:40",
-      "situation": "the middle of the night at home, needs energy 48 hunger 100 thirst 46 fun 100 social 100 curiosity 100 creativity 98",
-      "thought": "The radishes are plotting a coup! I must devour them immediately before they overthrow the noodle government!",
-      "activity": "cook_and_eat",
-      "then": [],
-      "why": "My hunger is at 100! The radishes in my bag are judging me. I need to turn them into a meal ASAP.",
-      "did": [
-        "cooked and ate  (+0 hunger)"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-11-30T01:45:10.784Z",
       "when": "Monday 01:45",
@@ -739,13 +726,43 @@
         "got better at tidy up (level 4)"
       ],
       "mood": 0.9
+    },
+    {
+      "at": "2026-11-30T06:25:34.137Z",
+      "when": "Monday 06:25",
+      "situation": "early morning at clock_tower, needs energy 73 hunger 89 thirst 94 fun 98 social 100 curiosity 100 creativity 100",
+      "thought": "My tummy is making static noises louder than the clock tower! I must check my bag inventory before I faint into a noodle puddle!",
+      "activity": "check_the_time",
+      "then": [
+        "go_fishing",
+        "buy_for_town"
+      ],
+      "why": "I need to know exactly how many minutes I have left before I starve. The clock tower is the only judge in Wobbleton.",
+      "did": [
+        "went to clock_tower",
+        "checked the clock tower: it's really Monday 06:25 (UTC)",
+        "went fishing and caught: nothing (the fish laughed at him)",
+        "looked at everything but only has 0 coins",
+        "got better at check the time (level 1)"
+      ],
+      "mood": 0
     }
   ],
   "schedule": [
     {
-      "activity": "tidy_up",
-      "place": "home",
-      "at": "2026-11-30T06:17:07.670Z"
+      "activity": "check_the_time",
+      "place": "clock_tower",
+      "at": "2026-11-30T06:25:34.137Z"
+    },
+    {
+      "activity": "go_fishing",
+      "place": "dock",
+      "at": "2026-11-30T06:26:54.137Z"
+    },
+    {
+      "activity": "buy_for_town",
+      "place": "store",
+      "at": "2026-11-30T06:28:14.137Z"
     }
   ],
   "inventory": {
@@ -780,7 +797,6 @@
     "I wonder if Chris Blackwell still likes to wiggle his toes when he listens to the music he helped make? It just *feels* "
   ],
   "levelUps": [
-    "tidy_up level 1",
     "tidy_up level 2",
     "go_fishing level 1",
     "sell_at_market level 1",
@@ -789,7 +805,8 @@
     "drink_water level 2",
     "go_fishing level 2",
     "buy_for_town level 2",
-    "tidy_up level 4"
+    "tidy_up level 4",
+    "check_the_time level 1"
   ],
   "coins": 0,
   "health": 100,
@@ -846,7 +863,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T06:17:06Z",
+        "updated": "2026-11-30T06:25:32Z",
         "stars": 1
       },
       {
@@ -890,7 +907,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T06:17:07.670Z"
+    "checked": "2026-11-30T06:25:34.137Z"
   },
   "projects": [
     {
@@ -969,7 +986,7 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-11-30T06:17:07.800Z",
+    "at": "2026-11-30T06:25:34.246Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T05:58:53.820Z",
@@ -1135,6 +1152,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T06:25:34.137Z",
+      "text": "Look at me! I am Zibble, a lime-green bean with enormous orange feet! But currently, my feet are just trying to find a floor that isn't made of clouds. My stomach is screaming for spicy radish noodles. Wait, no noodles left. Just two sardines and some radishes in the garden growing slowly like sleepy tortoises. I need to check my bag inventory immediately.",
+      "focus": ""
+    },
+    {
       "at": "2026-11-30T06:17:07.670Z",
       "text": "Okay Zibble brain, focus! The last diary entry said I found that noodle bag in my pocket dimension of junk. If I tidy up my mushroom house kitchen, I can finally see inside my pockets. Snacks first, questions later, right? Well, snacks and checking pockets.",
       "focus": ""
@@ -1158,12 +1180,9 @@
       "at": "2026-11-30T05:41:33.666Z",
       "text": "Okay, Zibble brain, focus! The dock is calm but my insides are not calm. They're making static noises. I need to go home, check my 'bag inventory' (which is basically a pocket dimension of junk), and find that noodle bag. If it's there, I eat one sardine first to say sorry to it.",
       "focus": "Check bag for spicy radish noodles"
-    },
-    {
-      "at": "2026-11-30T05:32:57.920Z",
-      "text": "I was just talking to the ducks about the secret government of Wobbleton, and now my mouth feels like it's full of static electricity. I need a sip! The Pond of Strange Fish must be hydrated with liquid joy. If I don't drink soon, I might accidentally start narrating myself in reverse.",
-      "focus": ""
     }
   ],
-  "secondThoughts": []
+  "secondThoughts": [
+    "Some of what I tried didn't work out: buy for town. Why?"
+  ]
 }
