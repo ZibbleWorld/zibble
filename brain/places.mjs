@@ -37,7 +37,10 @@ export const JOBS = {
   work_shift_at_cafe: { job: "barista", boss: "mabel", pay: 14, open: 7, close: 22 },
   work_shift_at_library: { job: "book shelver", boss: "hoot", pay: 12, open: 9, close: 19 },
   work_shift_at_snack_shack: { job: "cook", boss: "biscuit", pay: 16, open: 10, close: 23 },
+  work_night_shift_at_store: { job: "night stocker", boss: "tom", pay: 11, open: 22, close: 8 }, // wraps past midnight
 };
+/** Is this job open at this hour? (handles night shifts that wrap past midnight) */
+export const jobOpen = (j, hour) => (j.open < j.close ? hour >= j.open && hour < j.close : hour >= j.open || hour < j.close);
 
 export const PLACES = {
   home: {
@@ -156,6 +159,7 @@ export const PLACES = {
     acts: {
       buy_for_town: { creativity: 15, fun: 10 }, // buys an item from the catalog and puts it up somewhere in Wobbleton
       browse_the_shelves: { curiosity: 10, fun: 5 },
+      work_night_shift_at_store: { energy: -15, social: 5 }, // night job: stacks Old Tom's shelves (see JOBS)
     },
   },
   gallery: {

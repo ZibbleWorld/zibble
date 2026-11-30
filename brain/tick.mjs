@@ -13,7 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PLACES, NEEDS, DECAY_PER_HOUR, SLEEP_ACTS, PRICES, CROPS, PLOTS, JOBS, CATALOG, BUILD_COST } from "./places.mjs";
+import { PLACES, NEEDS, DECAY_PER_HOUR, SLEEP_ACTS, PRICES, CROPS, PLOTS, JOBS, jobOpen, CATALOG, BUILD_COST } from "./places.mjs";
 import { fetchWeather } from "./weather.mjs";
 import { systemInfo, research, randomArticle, moonPhase, catchFish, forage, harvest, arcadeScore, weighted } from "./life.mjs";
 import { createGitHub } from "./github.mjs";
@@ -636,9 +636,15 @@ const body = [
   state.needs.thirst < 25 && `you are VERY THIRSTY (thirst ${state.needs.thirst}): drink_water at the pond (free)`,
   state.needs.hunger < 25 && `you are STARVING (hunger ${state.needs.hunger}): eat something`,
   state.health < 60 && `your health is LOW (${state.health}/100): look after yourself`,
-  state.coins < 6 && `you're almost broke (${state.coins} coins): grow, fish or forage food and sell_at_market`,
+  state.coins < 6 && `you're almost broke (${state.coins} coins): ${Object.entries(JOBS).filter(([, j]) => jobOpen(j, nowClock.hour)).map(([a, j]) => `${a} is open now (~${j.pay} coins)`).join(", ") || "every job is closed right now"}; or fish, forage or grow food and sell_at_market (any time)`,
 ].filter(Boolean);
-const isOpen = (j) => nowClock.hour >= j.open && nowClock.hour < j.close;
+// How his body feels when it's FINE, said plainly, so an old hungry thought doesn't keep echoing.
+const bodyFine = [
+  state.needs.hunger >= 70 && `your tummy is full (${state.needs.hunger}/100): food is sorted, no need to think about it`,
+  state.needs.thirst >= 70 && `you're not thirsty (${state.needs.thirst}/100)`,
+  state.needs.energy >= 70 && `you feel rested (${state.needs.energy}/100)`,
+].filter(Boolean);
+const isOpen = (j) => jobOpen(j, nowClock.hour);
 
 // ---------------------------------------------------------------- his day plan and quests
 state.quests ??= [];
@@ -735,9 +741,9 @@ trace.recall = { method: recalled.method, query: recallQuery.slice(0, 400), hits
 // His own train of thought comes first: each thought continues where his last one left off.
 const lastMono = state.monologue || [];
 const stream = lastMono.length
-  ? `YOUR OWN STREAM OF THOUGHT (oldest first; carry on from here):\n${[...lastMono].slice(0, 3).reverse().map((m) => `- ${m.text}`).join("\n")}${state.secondThoughts?.length ? `\nSecond thoughts that crept in afterwards: ${state.secondThoughts.join(" ")}` : ""}${lastMono[0].focus ? `\nYou were about to think about: ${lastMono[0].focus}` : ""}\n\n`
+  ? `YOUR OWN STREAM OF THOUGHT (oldest first; carry on from here, but don't repeat yourself):\n${[...lastMono].slice(0, 2).reverse().map((m) => `- ${m.text}`).join("\n")}${state.secondThoughts?.length ? `\nSecond thoughts that crept in afterwards: ${state.secondThoughts.join(" ")}` : ""}${lastMono[0].focus ? `\nYou were about to think about: ${lastMono[0].focus}` : ""}\n\n`
   : "This is your very first thought. Look around and start thinking.\n\n";
-const situation = `${stream}${planText ? `${planText}\n` : ""}${body.length ? `⚠️ YOUR BODY: ${body.join("; ")}.\n\n` : ""}${instinctText ? `${instinctText}\n\n` : ""}${timeSense}
+const situation = `${stream}${planText ? `${planText}\n` : ""}${body.length ? `⚠️ YOUR BODY: ${body.join("; ")}.\n\n` : ""}${bodyFine.length ? `HOW YOU FEEL: ${bodyFine.join("; ")}.\n\n` : ""}${instinctText ? `${instinctText}\n\n` : ""}${timeSense}
 ${survival}
 ${townText}
 You last thought ${gapMin === null ? "never: you were just born!" : `${dur(gapMin)} ago`}. (This is thought #${state.tick + 1}.)
@@ -788,9 +794,14 @@ const RUT = new Set();
   if (state.needs.hunger >= 85) EAT_ACTS.forEach((a) => RUT.add(a));
   if (state.needs.thirst >= 90) RUT.add("drink_water");
   if (state.needs.energy >= 85) RUT.add("nap");
+  // things he simply can't do right now: paying with no money, jobs that are closed
+  for (const [a, p] of Object.entries(PRICES)) if (state.coins < p) RUT.add(a);
+  if (state.coins < Math.min(...Object.values(CATALOG))) RUT.add("buy_for_town");
+  if (state.coins < BUILD_COST) RUT.add("build_something_new");
+  for (const [a, j] of Object.entries(JOBS)) if (!jobOpen(j, nowClock.hour)) RUT.add(a);
 }
 const PLAN_ACTS = ALL_ACTS.filter((a) => !RUT.has(a));
-if (RUT.size) step("rut", `not doing again right now: ${[...RUT].join(", ")}`);
+if (RUT.size) step("rut", `off the menu right now: ${[...RUT].join(", ")}`);
 
 const PLAN_SCHEMA = {
   type: "object",
@@ -1381,9 +1392,9 @@ async function doReal(activity, place) {
       return { kind: "world", text: `designed and built: ${built} Then: ${dec}` };
     }
     // ---- jobs: real shifts, real pay, real opening hours
-    case "work_shift_at_cafe": case "work_shift_at_library": case "work_shift_at_snack_shack": {
+    case "work_shift_at_cafe": case "work_shift_at_library": case "work_shift_at_snack_shack": case "work_night_shift_at_store": {
       const j = JOBS[activity], boss = town.neighbours[j.boss];
-      if (!(nowClock.hour >= j.open && nowClock.hour < j.close)) return { kind: "world", failed: true, text: `turned up for a ${j.job} shift but it's closed (open ${j.open}:00-${j.close}:00)` };
+      if (!jobOpen(j, nowClock.hour)) return { kind: "world", failed: true, text: `turned up for a ${j.job} shift but it's closed (open ${j.open}:00-${j.close}:00)` };
       const tip = Math.floor(Math.random() * (4 + Math.max(0, (boss?.friendship || 0) / 10)));
       const pay = Math.round(j.pay * (1 + 0.1 * lvl)) + tip;
       state.coins += pay; count("coins_earned", pay); count("shifts_worked");
@@ -1457,6 +1468,8 @@ state.recent.splice(40);
   const thirsty = world.garden.plots.filter((p) => p && !p.dead && p.water < 25).length;
   if (thirsty && ![chosen.activity, ...thenActs].includes("water_plants") && wx?.kind !== "rain") st.push(`${thirsty} of my crops are drying out and I didn't water them.`);
   if (state.coins < 6 && [chosen.activity, ...thenActs].some((a) => PRICES[a])) st.push(`I'm spending my last coins on treats. Should I be working instead?`);
+  const foody = /\b(tumm\w*|hungr\w*|snacks?|starv\w*|food|eat|eating|radish\w*|noodle-batter\w*)\b/i;
+  if (state.needs.hunger >= 70 && foody.test(`${state.thought} ${state.monologue?.[0]?.text || ""}`)) st.push(`Hang on, I keep going on about my tummy, but it's actually full! Enough food talk. What else is going on in my life?`);
   if (failedActs.size) st.push(`Some of what I tried didn't work out: ${[...failedActs].join(", ").replaceAll("_", " ")}. Why?`);
   const qOld = activeQuests().find((q) => { const last = Math.max(new Date(q.started).getTime(), ...q.steps.filter((s) => s.at).map((s) => new Date(s.at).getTime())); return now - last > 8 * 36e5; });
   if (qOld) st.push(`I haven't made progress on my quest "${qOld.name}" for hours.`);
