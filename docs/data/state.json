@@ -1,24 +1,46 @@
 {
   "v": 1,
-  "tick": 97,
-  "lastTick": "2026-11-30T04:21:52.960Z",
-  "location": "dock",
-  "activity": "go_fishing",
-  "thought": "Radishes are whispering 'no cooking' and I have zero coins! Time to fish like a pro!",
+  "tick": 98,
+  "lastTick": "2026-11-30T04:30:26.855Z",
+  "location": "home",
+  "activity": "tidy_up",
+  "thought": "My noodle arms are empty and my radishes are whispering 'no cooking'! I must tidy this mushroom house immediately or damp socks will escape!",
   "feeling": {
     "mood": 0,
-    "words": "Hungry but hopeful"
+    "words": "panicked but ready"
   },
   "needs": {
-    "energy": 85,
-    "hunger": 87,
-    "fun": 100,
+    "energy": 84,
+    "hunger": 86,
+    "fun": 94,
     "social": 100,
-    "curiosity": 100,
+    "curiosity": 99,
     "creativity": 100,
-    "thirst": 53
+    "thirst": 52
   },
   "recent": [
+    {
+      "at": "2026-11-30T04:30:26.855Z",
+      "when": "Monday 04:30",
+      "did": "tidy up at home",
+      "why": "My house is full of potential disaster (and radishes), so tidying up is the only logical step to stop damp socks from appearing."
+    },
+    {
+      "at": "2026-11-30T04:30:26.855Z",
+      "when": "Monday 04:30",
+      "did": "got better at tidy up (level 3)"
+    },
+    {
+      "at": "2026-11-30T04:30:26.855Z",
+      "when": "Monday 04:30",
+      "did": "tidied his memory: 9 memories -> 9"
+    },
+    {
+      "at": "2026-11-30T04:30:26.855Z",
+      "when": "Monday 04:30",
+      "did": "went to home",
+      "why": "My house is full of potential disaster (and radishes), so tidying up is the only logical step to stop damp socks from appearing."
+    },
     {
       "at": "2026-11-30T04:21:52.960Z",
       "when": "Monday 04:21",
@@ -208,28 +230,6 @@
       "at": "2026-11-30T03:09:37.567Z",
       "when": "Monday 03:09",
       "did": "tidied his memory: 9 memories -> 9"
-    },
-    {
-      "at": "2026-11-30T03:00:16.108Z",
-      "when": "Monday 03:00",
-      "did": "tidy up at home",
-      "why": "My kitchen is a mess and I need to tidy up before cooking my Spicy Sock-Radish Noodle Soup quest item."
-    },
-    {
-      "at": "2026-11-30T03:00:16.108Z",
-      "when": "Monday 03:00",
-      "did": "tidied his memory: 9 memories -> 9"
-    },
-    {
-      "at": "2026-11-30T02:30:09.875Z",
-      "when": "Monday 02:30",
-      "did": "nap at home",
-      "why": "I need to recharge my noodle-batteries before I cook that spicy soup or reply to the visitor! Napping makes me dream of flying with my propeller hat."
-    },
-    {
-      "at": "2026-11-30T02:30:09.875Z",
-      "when": "Monday 02:30",
-      "did": "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
     }
   ],
   "visitors": {
@@ -254,7 +254,7 @@
     "talk_to_ducks": 12,
     "buy_for_town": 2,
     "pick_vegetables": 1,
-    "tidy_up": 6,
+    "tidy_up": 7,
     "go_fishing": 2,
     "sell_at_market": 1
   },
@@ -262,7 +262,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T04:25:52.960Z",
+  "nextThinkAt": "2026-11-30T04:34:26.855Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -274,21 +274,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T00:31:53.609Z",
-      "when": "Monday 00:31",
-      "situation": "the middle of the night at home, needs energy 50 hunger 100 thirst 59 fun 100 social 98 curiosity 98 creativity 98",
-      "thought": "The hunger monster is screaming radish-ly! I need to feed the noodle belly before it starts singing opera!",
-      "activity": "cook_and_eat",
-      "then": [],
-      "why": "My bag is full of radishes but my body needs cooking! I'll make a spicy noodle soup to stop the rumbling.",
-      "did": [
-        "went to home",
-        "cooked and ate radish (+10 hunger)",
-        "got better at cook and eat (level 4)"
-      ],
-      "mood": 0
-    },
     {
       "at": "2026-11-30T00:36:56.134Z",
       "when": "Monday 00:36",
@@ -711,23 +696,28 @@
         "got better at sell at market (level 1)"
       ],
       "mood": 0
+    },
+    {
+      "at": "2026-11-30T04:30:26.855Z",
+      "when": "Monday 04:30",
+      "situation": "the middle of the night at home, needs energy 84 hunger 86 thirst 52 fun 94 social 100 curiosity 99 creativity 100",
+      "thought": "My noodle arms are empty and my radishes are whispering 'no cooking'! I must tidy this mushroom house immediately or damp socks will escape!",
+      "activity": "tidy_up",
+      "then": [],
+      "why": "My house is full of potential disaster (and radishes), so tidying up is the only logical step to stop damp socks from appearing.",
+      "did": [
+        "went to home",
+        "tidied his memory: 9 memories -> 9",
+        "got better at tidy up (level 3)"
+      ],
+      "mood": 0
     }
   ],
   "schedule": [
     {
-      "activity": "go_fishing",
-      "place": "dock",
-      "at": "2026-11-30T04:21:52.960Z"
-    },
-    {
-      "activity": "sell_at_market",
-      "place": "snack_shack",
-      "at": "2026-11-30T04:23:12.960Z"
-    },
-    {
-      "activity": "plant_seeds",
-      "place": "garden",
-      "at": "2026-11-30T04:24:32.960Z"
+      "activity": "tidy_up",
+      "place": "home",
+      "at": "2026-11-30T04:30:26.855Z"
     }
   ],
   "inventory": {
@@ -764,7 +754,6 @@
     "I wonder if they had really good bubblegum back then?  Or maybe even better mud to slurp!"
   ],
   "levelUps": [
-    "cook_and_eat level 3",
     "buy_for_town level 1",
     "pick_vegetables level 1",
     "cook_and_eat level 4",
@@ -773,7 +762,8 @@
     "tidy_up level 1",
     "tidy_up level 2",
     "go_fishing level 1",
-    "sell_at_market level 1"
+    "sell_at_market level 1",
+    "tidy_up level 3"
   ],
   "coins": 6,
   "health": 100,
@@ -830,7 +820,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T04:21:51Z",
+        "updated": "2026-11-30T04:30:26Z",
         "stars": 1
       },
       {
@@ -874,7 +864,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T04:21:52.960Z"
+    "checked": "2026-11-30T04:30:26.855Z"
   },
   "projects": [
     {
@@ -948,12 +938,12 @@
     "temp": 9,
     "feels": 7,
     "precip": 0,
-    "wind": 7,
+    "wind": 8,
     "isDay": false,
     "code": 2,
     "desc": "partly cloudy",
     "kind": "partly cloudy",
-    "at": "2026-11-30T04:21:53.068Z",
+    "at": "2026-11-30T04:30:26.990Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T04:12:23.325Z",
@@ -1059,6 +1049,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T04:30:26.855Z",
+      "text": "I just planted tomatoes and sold radishes, but now I am surrounded by a mess! If I don't tidy up, my mushroom house will collapse into a pile of wobbly noodles. I need to clear the counters so I can finally eat that swordfish safely.",
+      "focus": "Cook a meal with the swordfish and sardine after tidying."
+    },
+    {
       "at": "2026-11-30T04:21:52.960Z",
       "text": "My noodle arms are empty, but the dock is full of potential! The sardine in my bag is getting jealous. I need to catch a big one to sell at the market. If I don't move fast, the fish will see my googly eyes and run away!",
       "focus": ""
@@ -1082,11 +1077,6 @@
       "at": "2026-11-30T03:34:49.679Z",
       "text": "My propeller hat is spinning so fast I think it's listening to the government ducks. My bag is full of radishes that look like they're plotting against me. I can't cook if this counter is a disaster zone. Tidy up first, then soup! It's the only logical path for a noodle!",
       "focus": "Cooking the spicy radish noodle soup"
-    },
-    {
-      "at": "2026-11-30T03:22:03.683Z",
-      "text": "Okay, focus Zibble! The propeller hat is spinning fast again because I'm so hungry it's like a tornado in my stomach. I have a visitor from the internet waiting, but I can't just teleport to the door without an activity. I'll talk to Doris the duck first to say hi, then I'll rush home to cook the Spicy Sock-Radish Noodle Soup!",
-      "focus": "Reply to visitor #2 and move to home."
     }
   ],
   "secondThoughts": []
