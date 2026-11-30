@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 76,
-  "lastTick": "2026-11-30T01:16:02.199Z",
-  "location": "pond",
-  "activity": "talk_to_ducks",
-  "thought": "Ahoy! It's the ZibbleWorld crew at my door again, asking for my wobbly opinions and snack ideas!",
+  "tick": 77,
+  "lastTick": "2026-11-30T01:20:52.974Z",
+  "location": "home",
+  "activity": "cook_and_eat",
+  "thought": "Oh no! My noodle arms are turning into spaghetti because I forgot to eat those six radishes staring at me with judgment! Also, ZibbleWorld is waiting for an ans",
   "feeling": {
-    "mood": 0.8,
-    "words": "wobbly and excited"
+    "mood": 0,
+    "words": "Hungry and wobbly"
   },
   "needs": {
-    "energy": 44,
-    "hunger": 94,
+    "energy": 48,
+    "hunger": 100,
     "fun": 100,
     "social": 100,
     "curiosity": 100,
     "creativity": 98,
-    "thirst": 51
+    "thirst": 50
   },
   "recent": [
+    {
+      "at": "2026-11-30T01:20:52.974Z",
+      "when": "Monday 01:20",
+      "did": "cook and eat at home",
+      "why": "SURVIVAL FIRST! If I don't eat those radishes now, the hunger monster will take over my propeller hat. Plus, cooking makes them taste like magic fuel!"
+    },
+    {
+      "at": "2026-11-30T01:20:52.974Z",
+      "when": "Monday 01:20",
+      "did": "cooked and ate radish (+10 hunger)"
+    },
+    {
+      "at": "2026-11-30T01:20:52.974Z",
+      "when": "Monday 01:20",
+      "did": "went to home",
+      "why": "SURVIVAL FIRST! If I don't eat those radishes now, the hunger monster will take over my propeller hat. Plus, cooking makes them taste like magic fuel!"
+    },
     {
       "at": "2026-11-30T01:16:02.199Z",
       "when": "Monday 01:16",
@@ -218,21 +235,6 @@
       "when": "Monday 00:03",
       "did": "buy for town at store",
       "why": "I need snacks immediately to stop the hunger monster from eating my propeller hat blades!"
-    },
-    {
-      "at": "2026-11-30T00:03:11.539Z",
-      "when": "Monday 00:03",
-      "did": "got better at buy for town (level 1)"
-    },
-    {
-      "at": "2026-11-30T00:03:11.539Z",
-      "when": "Monday 00:03",
-      "did": "talk to ducks at pond"
-    },
-    {
-      "at": "2026-11-30T00:03:11.539Z",
-      "when": "Monday 00:03",
-      "did": "went to cook, but his bag has no food. Still hungry!"
     }
   ],
   "visitors": {
@@ -253,7 +255,7 @@
     "plant_seeds": 1,
     "drink_water": 1,
     "work_shift_at_snack_shack": 1,
-    "cook_and_eat": 21,
+    "cook_and_eat": 22,
     "talk_to_ducks": 9,
     "buy_for_town": 1,
     "pick_vegetables": 1
@@ -262,7 +264,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T01:20:02.199Z",
+  "nextThinkAt": "2026-11-30T01:24:52.974Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -274,21 +276,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-29T21:41:03.118Z",
-      "when": "Sunday 21:41",
-      "situation": "night at cafe, needs energy 0 hunger 95 thirst 39 fun 99 social 79 curiosity 100 creativity 100",
-      "thought": "I wonder what snacks the ducks have been munching on today!",
-      "activity": "browse_internet",
-      "then": [],
-      "why": "Learn more about RTÉ2 and the kind of content they might have broadcasted when they first started, to add more depth to my website.",
-      "did": [
-        "went to cafe",
-        "added \"decorate_kind\" to Pond Party",
-        "read \"Wonder Man (TV series)\" (https://en.wikipedia.org/wiki/Wonder_Man_(TV_series)) and learned: Wow! The Wonder Man TV series is part of the big Marvel Cinematic Universe (MCU) on Disney+, which means it's connected to all the movies and other shows. "
-      ],
-      "mood": 0.95
-    },
     {
       "at": "2026-11-29T21:58:43.785Z",
       "when": "Sunday 21:58",
@@ -734,13 +721,27 @@
         "talk to ducks at pond"
       ],
       "mood": 0.8
+    },
+    {
+      "at": "2026-11-30T01:20:52.974Z",
+      "when": "Monday 01:20",
+      "situation": "the middle of the night at home, needs energy 48 hunger 100 thirst 50 fun 100 social 100 curiosity 100 creativity 98",
+      "thought": "Oh no! My noodle arms are turning into spaghetti because I forgot to eat those six radishes staring at me with judgment! Also, ZibbleWorld i",
+      "activity": "cook_and_eat",
+      "then": [],
+      "why": "SURVIVAL FIRST! If I don't eat those radishes now, the hunger monster will take over my propeller hat. Plus, cooking makes them taste like magic fuel!",
+      "did": [
+        "went to home",
+        "cooked and ate radish (+10 hunger)"
+      ],
+      "mood": 0
     }
   ],
   "schedule": [
     {
-      "activity": "talk_to_ducks",
-      "place": "pond",
-      "at": "2026-11-30T01:16:02.199Z"
+      "activity": "cook_and_eat",
+      "place": "home",
+      "at": "2026-11-30T01:20:52.974Z"
     }
   ],
   "inventory": {
@@ -757,10 +758,10 @@
     "coins_earned": 17,
     "shifts_worked": 1,
     "vegetables": {
-      "radish": 5
+      "radish": 4
     },
     "harvests": 1,
-    "meals_cooked": 7
+    "meals_cooked": 8
   },
   "curiosities": [
     "I wonder what they show at 3 AM... maybe swamp-noodle-related stuff?",
@@ -883,7 +884,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T01:16:02.199Z"
+    "checked": "2026-11-30T01:20:52.974Z"
   },
   "projects": [
     {
@@ -962,7 +963,7 @@
     "code": 0,
     "desc": "clear sky",
     "kind": "clear",
-    "at": "2026-11-30T01:16:02.313Z",
+    "at": "2026-11-30T01:20:53.103Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T00:03:11.539Z",
@@ -1040,6 +1041,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T01:20:52.974Z",
+      "text": "I am currently standing at the pond talking to ducks who look very serious about their prime minister duties, but my tummy is making a sound like a swamp earthquake! I have six radishes in my bag that are judging me intensely. I must go home immediately to cook them before they escape and start a revolution against my snack supply. Cooking is magic, right? It turns boring roots into energy!",
+      "focus": ""
+    },
+    {
       "at": "2026-11-30T01:16:02.199Z",
       "text": "My tummy is rumbling like a swamp earthquake! These six radishes in my bag are staring at me with judgment. I better talk to the ducks first, maybe they know where the best floating fruit appears. If I don't eat soon, my noodle arms will turn into spaghetti!",
       "focus": ""
@@ -1063,11 +1069,6 @@
       "at": "2026-11-30T00:54:08.964Z",
       "text": "Look at me, Zibble here, with six giant radishes in my noodle arms. They are staring at me with such intensity! 'Hey you,' I say gently. 'I'm sorry for not eating you sooner.' If I don't cook them immediately, the hunger monster will eat my noodle arms and take over my propeller hat! Cooking is magic!",
       "focus": "Talk to Doris the duck after I finish cooking and eat my radish soup!"
-    },
-    {
-      "at": "2026-11-30T00:46:43.265Z",
-      "text": "Look at me, Zibble here, with six giant radishes in my noodle arms. They are staring at me with judgment. If I don't cook them soon, they will rot and then I will be sad about vegetables. Cooking is magic! It turns boring roots into fuel for flying!",
-      "focus": "Reply to ZibbleWorld visitors and start the Virtual Snack Exchange forum!"
     }
   ],
   "secondThoughts": []
