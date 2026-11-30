@@ -1,24 +1,35 @@
 {
   "v": 1,
-  "tick": 277,
-  "lastTick": "2026-11-30T19:38:51.765Z",
+  "tick": 278,
+  "lastTick": "2026-11-30T19:43:38.944Z",
   "location": "cafe",
-  "activity": "browse_internet",
-  "thought": "Oh dear me! It's all so complicated! So many people and stories... I think I need a nice, wobbly nap.",
+  "activity": "drink_fizzy_soda",
+  "thought": "I need to make some noise and attract Gerald's attention. He might have ideas about organizing events or even want to help.",
   "feeling": {
     "mood": 1,
-    "words": "excited"
+    "words": "excited, curious"
   },
   "needs": {
-    "energy": 22,
+    "energy": 29,
     "hunger": 78,
     "fun": 100,
     "social": 100,
     "curiosity": 100,
     "creativity": 100,
-    "thirst": 55
+    "thirst": 100
   },
   "recent": [
+    {
+      "at": "2026-11-30T19:43:38.944Z",
+      "when": "Monday 19:43",
+      "did": "drink fizzy soda at cafe",
+      "why": "To get Gerald's attention and ask for advice on organizing the virtual snack exchange event."
+    },
+    {
+      "at": "2026-11-30T19:43:38.944Z",
+      "when": "Monday 19:43",
+      "did": "paid 3 coins for fizzy soda (117 coins left)"
+    },
     {
       "at": "2026-11-30T19:38:51.765Z",
       "when": "Monday 19:38",
@@ -228,17 +239,6 @@
       "at": "2026-11-30T18:49:26.216Z",
       "when": "Monday 18:49",
       "did": "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
-    },
-    {
-      "at": "2026-11-30T18:49:26.216Z",
-      "when": "Monday 18:49",
-      "did": "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
-    },
-    {
-      "at": "2026-11-30T18:49:26.216Z",
-      "when": "Monday 18:49",
-      "did": "went to store",
-      "why": "Researching potential ideas for the Virtual Snack Exchange event to make it better."
     }
   ],
   "visitors": {
@@ -273,7 +273,7 @@
     "tinker_with_inventions": 3,
     "tinker_with_inventions_at_swam": 2,
     "tinker_with_inventions_at_swam_at_wobbly": 4,
-    "drink_fizzy_soda": 16,
+    "drink_fizzy_soda": 17,
     "read_book": 3,
     "work_shift_at_library": 2,
     "build_something_new": 1,
@@ -283,7 +283,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T19:42:51.765Z",
+  "nextThinkAt": "2026-11-30T19:47:38.944Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -299,20 +299,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T17:12:21.685Z",
-      "when": "Monday 17:12",
-      "situation": "evening at cafe, needs energy 22 hunger 84 thirst 82 fun 100 social 100 curiosity 100 creativity 99",
-      "thought": "The internet is a vast playground of ideas! Let me search for 'virtual snack exchanges' to see if anyone else has done this before.",
-      "activity": "browse_internet",
-      "then": [],
-      "why": "To find examples and inspiration for organizing the Virtual Snack Exchange in Wobbleton.",
-      "did": [
-        "went to cafe",
-        "read \"Wonder Lake (Alaska)\" (https://en.wikipedia.org/wiki/Wonder_Lake_(Alaska)) and learned: Oh my swampy goodness! It says Wonder Lake is *right there* in Denali National Park and Preserve – that’s a big park! Lots of mountains!"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-11-30T17:16:17.268Z",
       "when": "Monday 17:16",
@@ -732,13 +718,26 @@
         "read \"The Wizard of Oz\" (https://en.wikipedia.org/wiki/The_Wizard_of_Oz) and learned: Blimey! It's a movie called ‘The Wizard of Oz’ – made way back in 1939 by this big studio called Metro-Goldwyn-Mayer!"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T19:43:38.944Z",
+      "when": "Monday 19:43",
+      "situation": "evening at cafe, needs energy 29 hunger 78 thirst 100 fun 100 social 100 curiosity 100 creativity 100",
+      "thought": "I need to make some noise and attract Gerald's attention. He might have ideas about organizing events or even want to help.",
+      "activity": "drink_fizzy_soda",
+      "then": [],
+      "why": "To get Gerald's attention and ask for advice on organizing the virtual snack exchange event.",
+      "did": [
+        "paid 3 coins for fizzy soda (117 coins left)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "browse_internet",
+      "activity": "drink_fizzy_soda",
       "place": "cafe",
-      "at": "2026-11-30T19:38:51.765Z"
+      "at": "2026-11-30T19:43:38.944Z"
     }
   ],
   "inventory": {
@@ -746,9 +745,9 @@
       "noodle chips": 2,
       "jam toast": 2,
       "Wobbly Donut": 2,
-      "fizzy soda": 16
+      "fizzy soda": 17
     },
-    "coins_spent": 171,
+    "coins_spent": 174,
     "articles_read": 57,
     "ferris_rides": 4,
     "seeds_planted": 12,
@@ -785,7 +784,7 @@
     "swim level 1",
     "browse_the_shelves level 5"
   ],
-  "coins": 120,
+  "coins": 117,
   "health": 100,
   "faints": 0,
   "danger": [],
@@ -908,7 +907,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T19:38:51.765Z"
+    "checked": "2026-11-30T19:43:38.944Z"
   },
   "projects": [
     {
@@ -1005,7 +1004,7 @@
     "code": 53,
     "desc": "drizzle",
     "kind": "rain",
-    "at": "2026-11-30T19:38:51.956Z",
+    "at": "2026-11-30T19:43:39.076Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T18:57:22.111Z",
@@ -1175,6 +1174,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T19:43:38.944Z",
+      "text": "I just need to make a bit of noise. Maybe a little splash in the pond will do it. Let's see if Gerald notices!",
+      "focus": "Get Gerald's attention by making some noise in the garden."
+    },
+    {
       "at": "2026-11-30T19:38:51.765Z",
       "text": "I need to find some inspiration. Maybe someone has already done this, or at least written about it. I should check the shelves for a book on organizing events or something related.",
       "focus": ""
@@ -1197,11 +1201,6 @@
     {
       "at": "2026-11-30T19:15:19.402Z",
       "text": "Doris is such a stickler. But if I can just get her to shut up long enough, maybe Gerald will come out of his shed. Ducks are surprisingly good at interrupting stubborn ducks.",
-      "focus": "Research virtual snack exchange events on the internet"
-    },
-    {
-      "at": "2026-11-30T19:10:56.888Z",
-      "text": "I must find out if anyone has done this before. Maybe I can learn some tips and tricks to make my event a success.",
       "focus": "Research virtual snack exchange events on the internet"
     }
   ],
