@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 291,
-  "lastTick": "2026-11-30T20:45:23.998Z",
+  "tick": 292,
+  "lastTick": "2026-11-30T20:49:26.844Z",
   "location": "cafe",
-  "activity": "browse_internet",
-  "thought": "{shimmers nervously} Wibble wobble… That’s a *lot* of awards! Makes my slime feel a bit small, it does.  Hmmph.",
+  "activity": "chat_with_regulars",
+  "thought": "Maybe Gerald has some clever tips or even wants to volunteer his scarecrow wisdom for the event!",
   "feeling": {
-    "mood": 0.9,
-    "words": "curious, inspired"
+    "mood": 1,
+    "words": "excited, hopeful"
   },
   "needs": {
     "energy": 12,
@@ -16,9 +16,25 @@
     "social": 100,
     "curiosity": 100,
     "creativity": 99,
-    "thirst": 88
+    "thirst": 87
   },
   "recent": [
+    {
+      "at": "2026-11-30T20:49:26.844Z",
+      "when": "Monday 20:49",
+      "did": "chat with regulars at cafe",
+      "why": "Gerald might have useful ideas and a unique perspective on hosting events in Wobbleton."
+    },
+    {
+      "at": "2026-11-30T20:49:26.844Z",
+      "when": "Monday 20:49",
+      "did": "got better at chat with regulars (level 2)"
+    },
+    {
+      "at": "2026-11-30T20:49:26.844Z",
+      "when": "Monday 20:49",
+      "did": "chat with regulars at cafe"
+    },
     {
       "at": "2026-11-30T20:45:23.998Z",
       "when": "Monday 20:45",
@@ -226,23 +242,6 @@
       "when": "Monday 19:51",
       "did": "went to cafe",
       "why": "Looking for ideas on hosting a virtual snack exchange and how others have done it."
-    },
-    {
-      "at": "2026-11-30T19:47:39.409Z",
-      "when": "Monday 19:47",
-      "did": "browse the shelves at store",
-      "why": "I need to find inspiration for organizing the Virtual Snack Exchange event. Maybe there are books or articles that can help."
-    },
-    {
-      "at": "2026-11-30T19:47:39.409Z",
-      "when": "Monday 19:47",
-      "did": "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
-    },
-    {
-      "at": "2026-11-30T19:47:39.409Z",
-      "when": "Monday 19:47",
-      "did": "went to store",
-      "why": "I need to find inspiration for organizing the Virtual Snack Exchange event. Maybe there are books or articles that can help."
     }
   ],
   "visitors": {
@@ -252,7 +251,7 @@
     }
   },
   "practice": {
-    "chat_with_regulars": 2,
+    "chat_with_regulars": 3,
     "browse_internet": 71,
     "build_website": 5,
     "eat_snack": 13,
@@ -287,7 +286,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T20:49:23.998Z",
+  "nextThinkAt": "2026-11-30T20:53:26.844Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -303,20 +302,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T18:13:01.340Z",
-      "when": "Monday 18:13",
-      "situation": "evening at store, needs energy 24 hunger 83 thirst 70 fun 100 social 100 curiosity 100 creativity 100",
-      "thought": "The internet is full of surprises! I wonder if anyone has hosted a virtual snack exchange before.",
-      "activity": "browse_the_shelves",
-      "then": [],
-      "why": "I want to find inspiration for my Snack Exchange event and see how others have done it.",
-      "did": [
-        "went to store",
-        "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
-      ],
-      "mood": 0.8
-    },
     {
       "at": "2026-11-30T18:20:07.444Z",
       "when": "Monday 18:20",
@@ -731,13 +716,27 @@
         "read \"Gary Cooper\" (https://en.wikipedia.org/wiki/Gary_Cooper) and learned: Oh my goodness, he was an ‘American actor’! That’s… a name! And people *watched* him!"
       ],
       "mood": 0.9
+    },
+    {
+      "at": "2026-11-30T20:49:26.844Z",
+      "when": "Monday 20:49",
+      "situation": "evening at cafe, needs energy 12 hunger 76 thirst 87 fun 100 social 100 curiosity 100 creativity 99",
+      "thought": "Maybe Gerald has some clever tips or even wants to volunteer his scarecrow wisdom for the event!",
+      "activity": "chat_with_regulars",
+      "then": [],
+      "why": "Gerald might have useful ideas and a unique perspective on hosting events in Wobbleton.",
+      "did": [
+        "chat with regulars at cafe",
+        "got better at chat with regulars (level 2)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "browse_internet",
+      "activity": "chat_with_regulars",
       "place": "cafe",
-      "at": "2026-11-30T20:45:23.998Z"
+      "at": "2026-11-30T20:49:26.844Z"
     }
   ],
   "inventory": {
@@ -773,7 +772,6 @@
     "I wonder if he really *was* quiet like that all the time? Or did he just pretend to be wobbly-faced when the cameras wer"
   ],
   "levelUps": [
-    "drink_fizzy_soda level 3",
     "drink_fizzy_soda level 4",
     "browse_the_shelves level 4",
     "nap level 4",
@@ -782,7 +780,8 @@
     "build_something_new level 1",
     "browse_internet level 6",
     "swim level 1",
-    "browse_the_shelves level 5"
+    "browse_the_shelves level 5",
+    "chat_with_regulars level 2"
   ],
   "coins": 139,
   "health": 100,
@@ -915,7 +914,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T20:45:23.998Z"
+    "checked": "2026-11-30T20:49:26.844Z"
   },
   "projects": [
     {
@@ -1018,7 +1017,7 @@
     "code": 53,
     "desc": "drizzle",
     "kind": "rain",
-    "at": "2026-11-30T20:45:24.181Z",
+    "at": "2026-11-30T20:49:27.029Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T18:57:22.111Z",
@@ -1188,6 +1187,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T20:49:26.844Z",
+      "text": "I bet Gerald's got some clever tricks up his sleeve. What could he suggest? Maybe something to make the event extra wobbly fun!",
+      "focus": "gather more ideas for the virtual snack exchange"
+    },
+    {
       "at": "2026-11-30T20:45:23.998Z",
       "text": "Maybe I can learn something new and make my event even better. The internet is such a vast playground of ideas!",
       "focus": "Research virtual snack exchanges on the internet"
@@ -1211,11 +1215,6 @@
       "at": "2026-11-30T20:27:16.546Z",
       "text": "The real internet is full of surprises! I wonder if anyone has hosted a similar event. Maybe there are tips or templates online that can help me make this a hit!",
       "focus": "Find ideas and resources for organizing the Virtual Snack Exchange"
-    },
-    {
-      "at": "2026-11-30T20:23:15.341Z",
-      "text": "I should talk to Gerald first. He’s always so full of ideas, maybe he can help me make this a success!",
-      "focus": "Finish working at the cafe to earn more coins for snacks."
     }
   ],
   "secondThoughts": [
