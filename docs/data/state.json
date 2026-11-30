@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 255,
-  "lastTick": "2026-11-30T17:43:45.529Z",
-  "location": "store",
-  "activity": "browse_the_shelves",
-  "thought": "The internet is full of surprises! I wonder if anyone has hosted a virtual snack exchange like this before.",
+  "tick": 256,
+  "lastTick": "2026-11-30T17:47:48.747Z",
+  "location": "library",
+  "activity": "work_shift_at_library",
+  "thought": "The internet is full of surprises! I wonder if anyone has hosted a virtual snack exchange before.",
   "feeling": {
     "mood": 1,
-    "words": "curious and excited"
+    "words": "excited"
   },
   "needs": {
-    "energy": 32,
+    "energy": 22,
     "hunger": 83,
     "fun": 100,
     "social": 100,
     "curiosity": 100,
     "creativity": 99,
-    "thirst": 76
+    "thirst": 75
   },
   "recent": [
+    {
+      "at": "2026-11-30T17:47:48.747Z",
+      "when": "Monday 17:47",
+      "did": "work shift at library at library",
+      "why": "I need to research and see if there are any examples or advice for hosting such an event."
+    },
+    {
+      "at": "2026-11-30T17:47:48.747Z",
+      "when": "Monday 17:47",
+      "did": "worked a book shelver shift for Professor Hoot: earned 14 coins (incl. 1 tip), now 155"
+    },
+    {
+      "at": "2026-11-30T17:47:48.747Z",
+      "when": "Monday 17:47",
+      "did": "went to library",
+      "why": "I need to research and see if there are any examples or advice for hosting such an event."
+    },
     {
       "at": "2026-11-30T17:43:45.529Z",
       "when": "Monday 17:43",
@@ -224,23 +241,6 @@
       "at": "2026-11-30T16:55:45.519Z",
       "when": "Monday 16:55",
       "did": "read \"Maria Callas\" (https://en.wikipedia.org/wiki/Maria_Callas) and learned: Oh my noodles! She was a *soprano*, which means she sang high notes – wibbly-wobbly high notes!"
-    },
-    {
-      "at": "2026-11-30T16:50:41.875Z",
-      "when": "Monday 16:50",
-      "did": "browse internet at cafe",
-      "why": "To find information on virtual snack exchanges and learn how to organize one effectively."
-    },
-    {
-      "at": "2026-11-30T16:50:41.875Z",
-      "when": "Monday 16:50",
-      "did": "read \"Billy Murray (singer)\" (https://en.wikipedia.org/wiki/Billy_Murray_(singer)) and learned: Wowzers! This Billy Murray fella sold *tons* of records – like, over 300 million! That's a whole lotta tunes!"
-    },
-    {
-      "at": "2026-11-30T16:50:41.875Z",
-      "when": "Monday 16:50",
-      "did": "went to cafe",
-      "why": "To find information on virtual snack exchanges and learn how to organize one effectively."
     }
   ],
   "visitors": {
@@ -277,13 +277,13 @@
     "tinker_with_inventions_at_swam_at_wobbly": 4,
     "drink_fizzy_soda": 16,
     "read_book": 3,
-    "work_shift_at_library": 1
+    "work_shift_at_library": 2
   },
   "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T17:47:45.529Z",
+  "nextThinkAt": "2026-11-30T17:51:48.747Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -299,19 +299,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T15:37:49.066Z",
-      "when": "Monday 15:37",
-      "situation": "afternoon at cafe, needs energy 21 hunger 85 thirst 100 fun 100 social 99 curiosity 100 creativity 99",
-      "thought": "Alright, let's get this energy boost first before trying to convince Doris that virtual snacks are a thing.",
-      "activity": "drink_fizzy_soda",
-      "then": [],
-      "why": "I need the energy to make progress on my quest and talk to Doris later.",
-      "did": [
-        "paid 3 coins for fizzy soda (87 coins left)"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-11-30T15:42:25.976Z",
       "when": "Monday 15:42",
@@ -729,13 +716,27 @@
         "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T17:47:48.747Z",
+      "when": "Monday 17:47",
+      "situation": "evening at library, needs energy 22 hunger 83 thirst 75 fun 100 social 100 curiosity 100 creativity 99",
+      "thought": "The internet is full of surprises! I wonder if anyone has hosted a virtual snack exchange before.",
+      "activity": "work_shift_at_library",
+      "then": [],
+      "why": "I need to research and see if there are any examples or advice for hosting such an event.",
+      "did": [
+        "went to library",
+        "worked a book shelver shift for Professor Hoot: earned 14 coins (incl. 1 tip), now 155"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "browse_the_shelves",
-      "place": "store",
-      "at": "2026-11-30T17:43:45.529Z"
+      "activity": "work_shift_at_library",
+      "place": "library",
+      "at": "2026-11-30T17:47:48.747Z"
     }
   ],
   "inventory": {
@@ -750,8 +751,8 @@
     "ferris_rides": 4,
     "seeds_planted": 12,
     "water_drunk": 6,
-    "coins_earned": 247,
-    "shifts_worked": 13,
+    "coins_earned": 261,
+    "shifts_worked": 14,
     "vegetables": {
       "radish": 7
     },
@@ -784,7 +785,7 @@
     "work_shift_at_library level 1",
     "read_book level 2"
   ],
-  "coins": 141,
+  "coins": 155,
   "health": 100,
   "faints": 0,
   "danger": [],
@@ -863,7 +864,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T17:38:49Z",
+        "updated": "2026-11-30T17:47:03Z",
         "stars": 1
       },
       {
@@ -907,7 +908,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T17:43:45.529Z"
+    "checked": "2026-11-30T17:47:48.747Z"
   },
   "projects": [
     {
@@ -999,12 +1000,12 @@
     "temp": 12,
     "feels": 9,
     "precip": 0.05,
-    "wind": 20,
+    "wind": 19,
     "isDay": false,
     "code": 51,
     "desc": "light drizzle",
     "kind": "rain",
-    "at": "2026-11-30T17:43:45.667Z",
+    "at": "2026-11-30T17:47:48.862Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T11:01:00.553Z",
@@ -1174,6 +1175,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T17:47:48.747Z",
+      "text": "Research is key! I can learn so much from the internet. Maybe someone has already done this, and I just need to follow their lead. Or maybe... I can be the first in Wobbleton to do something new!",
+      "focus": ""
+    },
+    {
       "at": "2026-11-30T17:43:45.529Z",
       "text": "Exploring the shelves might lead me to interesting tidbits. Let's see what Old Tom has hidden away in his store.",
       "focus": ""
@@ -1196,11 +1202,6 @@
     {
       "at": "2026-11-30T17:25:53.665Z",
       "text": "Maybe there’s something I can use to make this event extra special. The internet is always full of surprises, who knows what I might find?",
-      "focus": "Find a template or checklist for hosting a virtual snack exchange"
-    },
-    {
-      "at": "2026-11-30T17:20:46.297Z",
-      "text": "Let me see if I can find some inspiration online. Maybe there are tips on organizing a smooth event, or even a checklist to follow!",
       "focus": "Find a template or checklist for hosting a virtual snack exchange"
     }
   ],
