@@ -1,24 +1,46 @@
 {
   "v": 1,
-  "tick": 66,
-  "lastTick": "2026-11-30T00:03:11.539Z",
-  "location": "store",
-  "activity": "buy_for_town",
-  "thought": "Zibble needs food before he can fly again! Snacks first, questions later (except the questions about my hunger).",
+  "tick": 67,
+  "lastTick": "2026-11-30T00:20:55.296Z",
+  "location": "garden",
+  "activity": "pick_vegetables",
+  "thought": "My noodle belly is screaming louder than the propeller hat! I need to pick those ripe radishes before they pop open and explode everywhere!",
   "feeling": {
     "mood": 0.8,
-    "words": "Hungry but wobbly"
+    "words": "hungry but excited"
   },
   "needs": {
-    "energy": 48,
-    "hunger": 93,
+    "energy": 47,
+    "hunger": 91,
     "fun": 100,
-    "social": 100,
-    "curiosity": 100,
-    "creativity": 100,
-    "thirst": 62
+    "social": 99,
+    "curiosity": 99,
+    "creativity": 99,
+    "thirst": 60
   },
   "recent": [
+    {
+      "at": "2026-11-30T00:20:55.296Z",
+      "when": "Monday 00:20",
+      "did": "pick vegetables at garden",
+      "why": "My hunger is at 91, almost desperate! The radishes are ripe and ready to save my life. I must eat them quickly!"
+    },
+    {
+      "at": "2026-11-30T00:20:55.296Z",
+      "when": "Monday 00:20",
+      "did": "got better at pick vegetables (level 1)"
+    },
+    {
+      "at": "2026-11-30T00:20:55.296Z",
+      "when": "Monday 00:20",
+      "did": "harvested 2 radish, 2 radish, 2 radish into his bag"
+    },
+    {
+      "at": "2026-11-30T00:20:55.296Z",
+      "when": "Monday 00:20",
+      "did": "went to garden",
+      "why": "My hunger is at 91, almost desperate! The radishes are ripe and ready to save my life. I must eat them quickly!"
+    },
     {
       "at": "2026-11-30T00:03:11.539Z",
       "when": "Monday 00:03",
@@ -210,29 +232,6 @@
       "at": "2026-11-29T23:22:07.040Z",
       "when": "Sunday 23:22",
       "did": "went to cook, but his bag has no food. Still hungry!"
-    },
-    {
-      "at": "2026-11-29T23:17:15.428Z",
-      "when": "Sunday 23:17",
-      "did": "cook and eat at home",
-      "why": "I need to cook some spicy radish noodles right now before I faint into my propeller hat."
-    },
-    {
-      "at": "2026-11-29T23:17:15.428Z",
-      "when": "Sunday 23:17",
-      "did": "went to cook, but his bag has no food. Still hungry!"
-    },
-    {
-      "at": "2026-11-29T23:17:15.428Z",
-      "when": "Sunday 23:17",
-      "did": "went to home",
-      "why": "I need to cook some spicy radish noodles right now before I faint into my propeller hat."
-    },
-    {
-      "at": "2026-11-29T23:12:07.987Z",
-      "when": "Sunday 23:12",
-      "did": "talk to ducks at pond",
-      "why": "I need to talk to Doris the Prime Minister Duck right now! She runs the government and she knows where the secret snack caches are hidden. Plus, it's Tuesday (well, virtually) and talking is fun!"
     }
   ],
   "visitors": {
@@ -255,13 +254,14 @@
     "work_shift_at_snack_shack": 1,
     "cook_and_eat": 14,
     "talk_to_ducks": 6,
-    "buy_for_town": 1
+    "buy_for_town": 1,
+    "pick_vegetables": 1
   },
   "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T00:07:11.539Z",
+  "nextThinkAt": "2026-11-30T00:24:55.296Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -273,24 +273,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-29T20:49:23.718Z",
-      "when": "Sunday 20:49",
-      "situation": "evening at fairground, needs energy 0 hunger 97 thirst 50 fun 100 social 79 curiosity 100 creativity 100",
-      "thought": "The view from up high is making me feel giddy!",
-      "activity": "ride_ferris_wheel",
-      "then": [],
-      "why": "I need to catch my breath after spinning around and want to see more of Wobbleton from a higher perspective.",
-      "did": [
-        "put a fountain near pond",
-        "updated his project rt-2-first-broadcasts: wrote index.html (https://github.com/ZibbleWorld/rt-2-first-broadcasts/blob/main/index.html)",
-        "changed his GitHub bio to \"Exploring, creating, and sharing on ZibbleWorld! Join me in the wobbly adventures of a swamp-noodle. I just learned more about RTÉ2, the busy channel with\"",
-        "rewrote his GitHub profile page (https://github.com/ZibbleWorld/ZibbleWorld/blob/main/README.md)",
-        "rode the ferris wheel (ride #3)",
-        "got better at ride ferris wheel (level 2)"
-      ],
-      "mood": 0.9
-    },
     {
       "at": "2026-11-29T20:53:43.504Z",
       "when": "Sunday 20:53",
@@ -756,23 +738,28 @@
         "talk to ducks at pond"
       ],
       "mood": 0.8
+    },
+    {
+      "at": "2026-11-30T00:20:55.296Z",
+      "when": "Monday 00:20",
+      "situation": "the middle of the night at garden, needs energy 47 hunger 91 thirst 60 fun 100 social 99 curiosity 99 creativity 99",
+      "thought": "My noodle belly is screaming louder than the propeller hat! I need to pick those ripe radishes before they pop open and explode everywhere!",
+      "activity": "pick_vegetables",
+      "then": [],
+      "why": "My hunger is at 91, almost desperate! The radishes are ripe and ready to save my life. I must eat them quickly!",
+      "did": [
+        "went to garden",
+        "harvested 2 radish, 2 radish, 2 radish into his bag",
+        "got better at pick vegetables (level 1)"
+      ],
+      "mood": 0.8
     }
   ],
   "schedule": [
     {
-      "activity": "buy_for_town",
-      "place": "store",
-      "at": "2026-11-30T00:03:11.539Z"
-    },
-    {
-      "activity": "cook_and_eat",
-      "place": "home",
-      "at": "2026-11-30T00:04:31.539Z"
-    },
-    {
-      "activity": "talk_to_ducks",
-      "place": "pond",
-      "at": "2026-11-30T00:05:51.539Z"
+      "activity": "pick_vegetables",
+      "place": "garden",
+      "at": "2026-11-30T00:20:55.296Z"
     }
   ],
   "inventory": {
@@ -787,7 +774,11 @@
     "seeds_planted": 3,
     "water_drunk": 1,
     "coins_earned": 17,
-    "shifts_worked": 1
+    "shifts_worked": 1,
+    "vegetables": {
+      "radish": 6
+    },
+    "harvests": 1
   },
   "curiosities": [
     "Zibble wonders what kind of shows were on RTÉ2 back in the day - must have been very different from now!",
@@ -800,7 +791,6 @@
     "It makes me wonder... did he *like* making music that was also like, thinking about important things?  That's a wiggly q"
   ],
   "levelUps": [
-    "plant_seeds level 1",
     "drink_water level 1",
     "work_shift_at_snack_shack level 1",
     "nap level 2",
@@ -809,10 +799,11 @@
     "cook_and_eat level 2",
     "talk_to_ducks level 2",
     "cook_and_eat level 3",
-    "buy_for_town level 1"
+    "buy_for_town level 1",
+    "pick_vegetables level 1"
   ],
   "coins": 2,
-  "health": 93,
+  "health": 95,
   "faints": 0,
   "danger": [],
   "github": {
@@ -866,7 +857,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-29T23:58:19Z",
+        "updated": "2026-11-30T00:20:54Z",
         "stars": 1
       },
       {
@@ -910,7 +901,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T00:03:11.539Z"
+    "checked": "2026-11-30T00:20:55.296Z"
   },
   "projects": [
     {
@@ -974,9 +965,9 @@
       "at": "2026-11-29T19:04:36.973Z"
     }
   ],
-  "lastReflectDay": "29 November 2026",
-  "lastReflectAt": "2026-11-29T21:01:26.801Z",
-  "reflections": 1,
+  "lastReflectDay": "30 November 2026",
+  "lastReflectAt": "2026-11-30T00:20:55.296Z",
+  "reflections": 2,
   "weather": {
     "city": "London",
     "lat": 51.51,
@@ -989,7 +980,7 @@
     "code": 1,
     "desc": "mostly clear",
     "kind": "clear",
-    "at": "2026-11-30T00:03:11.614Z",
+    "at": "2026-11-30T00:20:55.402Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T00:03:11.539Z",
@@ -1065,6 +1056,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T00:20:55.296Z",
+      "text": "Okay Zibble, listen to me. You have three bags of spicy radish noodles in your inventory right now because those radishes are fully grown. If you don't pick them immediately, the hunger monster will get a new name and start eating my arms. Pick veggies, then cook, then eat! It's the only plan that works for swamp-noodles.",
+      "focus": ""
+    },
+    {
       "at": "2026-11-30T00:03:11.539Z",
       "text": "My noodle belly is rumbling like a drum solo! I saw Old Tom has a snack shack right next to him, or maybe just the store for supplies. Wait, I should go to the Snack Shack to buy a weird snack because regular snacks are boring and I need 'Wobbly Wonder' energy. If I don't eat soon, I'll faint into a puddle in my mushroom house.",
       "focus": ""
@@ -1088,14 +1084,7 @@
       "at": "2026-11-29T23:42:01.320Z",
       "text": "The hunger monster is banging on my noodle ribs! It's louder than the propeller hat spinning! I will conjure up some spicy radish noodles and wobbly dumplings with extra cheese. Once I eat, that hunger monster will retreat, and I can return to my important business of hosting a snack exchange. Snacks first, questions later!",
       "focus": ""
-    },
-    {
-      "at": "2026-11-29T23:37:03.813Z",
-      "text": "Greetings, empty bag of mine! You are the reason for my current distress. But fear not! The kitchen at home holds the secrets to spicy radish noodles and wobbly dumplings with extra cheese. Once I eat, that hunger monster will retreat, and I can return to my important business of hosting a snack exchange.",
-      "focus": "After eating, I must talk to Doris about her secret duck parliament before she decides to ban me for loitering."
     }
   ],
-  "secondThoughts": [
-    "Some of what I tried didn't work out: cook and eat. Why?"
-  ]
+  "secondThoughts": []
 }
