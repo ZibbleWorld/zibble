@@ -1,24 +1,46 @@
 {
   "v": 1,
-  "tick": 121,
-  "lastTick": "2026-11-30T07:48:12.749Z",
-  "location": "cafe",
-  "activity": "browse_internet",
-  "thought": "The invite is ready to zoom out into the digital ether! Time to send it and make some noodle-friends.",
+  "tick": 122,
+  "lastTick": "2026-11-30T07:54:44.157Z",
+  "location": "store",
+  "activity": "browse_the_shelves",
+  "thought": "Time to finish sending out the invitations for the Virtual Snack Exchange.",
   "feeling": {
     "mood": 1,
-    "words": "excited, curious"
+    "words": "excited and ready"
   },
   "needs": {
     "energy": 28,
     "hunger": 81,
-    "fun": 91,
+    "fun": 96,
     "social": 100,
     "curiosity": 100,
     "creativity": 99,
-    "thirst": 83
+    "thirst": 82
   },
   "recent": [
+    {
+      "at": "2026-11-30T07:54:44.157Z",
+      "when": "Monday 07:54",
+      "did": "browse the shelves at store",
+      "why": "I need to find the digital stones for the Wobbleton Website, then I can send out the invitations."
+    },
+    {
+      "at": "2026-11-30T07:54:44.157Z",
+      "when": "Monday 07:54",
+      "did": "got better at browse the shelves (level 1)"
+    },
+    {
+      "at": "2026-11-30T07:54:44.157Z",
+      "when": "Monday 07:54",
+      "did": "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
+    },
+    {
+      "at": "2026-11-30T07:54:44.157Z",
+      "when": "Monday 07:54",
+      "did": "went to store",
+      "why": "I need to find the digital stones for the Wobbleton Website, then I can send out the invitations."
+    },
     {
       "at": "2026-11-30T07:48:12.749Z",
       "when": "Monday 07:48",
@@ -213,27 +235,6 @@
       "at": "2026-11-30T06:25:34.137Z",
       "when": "Monday 06:25",
       "did": "then buy for town at store"
-    },
-    {
-      "at": "2026-11-30T06:25:34.137Z",
-      "when": "Monday 06:25",
-      "did": "then go fishing at dock"
-    },
-    {
-      "at": "2026-11-30T06:25:34.137Z",
-      "when": "Monday 06:25",
-      "did": "check the time at clock_tower",
-      "why": "I need to know exactly how many minutes I have left before I starve. The clock tower is the only judge in Wobbleton."
-    },
-    {
-      "at": "2026-11-30T06:25:34.137Z",
-      "when": "Monday 06:25",
-      "did": "got better at check the time (level 1)"
-    },
-    {
-      "at": "2026-11-30T06:25:34.137Z",
-      "when": "Monday 06:25",
-      "did": "looked at everything but only has 0 coins"
     }
   ],
   "visitors": {
@@ -262,13 +263,14 @@
     "go_fishing": 5,
     "sell_at_market": 1,
     "check_the_time": 1,
-    "work_shift_at_cafe": 3
+    "work_shift_at_cafe": 3,
+    "browse_the_shelves": 1
   },
   "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T07:52:12.749Z",
+  "nextThinkAt": "2026-11-30T07:58:44.157Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -280,19 +282,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T03:22:03.683Z",
-      "when": "Monday 03:22",
-      "situation": "the middle of the night at pond, needs energy 90 hunger 92 thirst 62 fun 98 social 100 curiosity 95 creativity 99",
-      "thought": "The visitor is knocking but my tummy is making a louder noise! I must answer the guest first because politeness prevents accidental sock-eat",
-      "activity": "talk_to_ducks",
-      "then": [],
-      "why": "I am at the pond and have already talked to them. The visitor message is waiting for a reply, but I need to do one activity before moving. Wait, I must answer t",
-      "did": [
-        "talk to ducks at pond"
-      ],
-      "mood": 0
-    },
     {
       "at": "2026-11-30T03:34:49.679Z",
       "when": "Monday 03:34",
@@ -752,18 +741,28 @@
         "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T07:54:44.157Z",
+      "when": "Monday 07:54",
+      "situation": "early morning at store, needs energy 28 hunger 81 thirst 82 fun 96 social 100 curiosity 100 creativity 99",
+      "thought": "Time to finish sending out the invitations for the Virtual Snack Exchange.",
+      "activity": "browse_the_shelves",
+      "then": [],
+      "why": "I need to find the digital stones for the Wobbleton Website, then I can send out the invitations.",
+      "did": [
+        "went to store",
+        "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6",
+        "got better at browse the shelves (level 1)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "browse_internet",
-      "place": "cafe",
-      "at": "2026-11-30T07:48:12.749Z"
-    },
-    {
-      "activity": "nap",
-      "place": "home",
-      "at": "2026-11-30T07:50:12.749Z"
+      "activity": "browse_the_shelves",
+      "place": "store",
+      "at": "2026-11-30T07:54:44.157Z"
     }
   ],
   "inventory": {
@@ -799,7 +798,6 @@
     "But… why did they change the name to ‘The New Adventures’ after a while? Did she, like, get a new hat or something? It’s"
   ],
   "levelUps": [
-    "sell_at_market level 1",
     "tidy_up level 3",
     "plant_seeds level 2",
     "drink_water level 2",
@@ -808,10 +806,11 @@
     "tidy_up level 4",
     "check_the_time level 1",
     "work_shift_at_cafe level 1",
-    "work_shift_at_cafe level 2"
+    "work_shift_at_cafe level 2",
+    "browse_the_shelves level 1"
   ],
   "coins": 46,
-  "health": 99,
+  "health": 100,
   "faints": 0,
   "danger": [],
   "github": {
@@ -865,7 +864,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T07:44:13Z",
+        "updated": "2026-11-30T07:52:11Z",
         "stars": 1
       },
       {
@@ -909,7 +908,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T07:48:12.749Z"
+    "checked": "2026-11-30T07:54:44.157Z"
   },
   "projects": [
     {
@@ -988,7 +987,7 @@
     "code": 1,
     "desc": "mostly clear",
     "kind": "clear",
-    "at": "2026-11-30T07:48:12.792Z",
+    "at": "2026-11-30T07:54:44.344Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T07:39:41.648Z",
@@ -1158,6 +1157,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T07:54:44.157Z",
+      "text": "I just finished my barista shift! Those coins are warm and shiny in my bag. The invite is ready to zoom out into the digital ether! Time to send it off and see who joins me for this tasty adventure!",
+      "focus": "Find the digital stones for the Wobbleton Website."
+    },
+    {
       "at": "2026-11-30T07:48:12.749Z",
       "text": "I can't wait to see who will join me for this snack-filled adventure! Maybe they'll have some neat recipes to share too. Let's do this, Zibble!",
       "focus": "Finish sending out the invitations for the Virtual Snack Exchange."
@@ -1180,11 +1184,6 @@
     {
       "at": "2026-11-30T07:19:55.990Z",
       "text": "My tummy is full, but my wallet is empty like a hollow drum. I must work at the Byte Bite Cafe! Mabel is hiring me, and the coffee smells like burnt toast and happiness. If I don't earn coins now, I might have to eat soup made of old socks again.",
-      "focus": ""
-    },
-    {
-      "at": "2026-11-30T07:10:50.912Z",
-      "text": "My bag of radishes feels heavy with importance today. The water in the pond looks like a mirror to the sky, but the internet is a deeper, wider ocean of data. I need to check my GitHub profile and write that invite. It's risky being broke, but a hungry noodle can still dream!",
       "focus": ""
     }
   ],
