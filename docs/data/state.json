@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 81,
-  "lastTick": "2026-11-30T01:40:27.902Z",
+  "tick": 82,
+  "lastTick": "2026-11-30T01:45:10.784Z",
   "location": "home",
   "activity": "cook_and_eat",
-  "thought": "The radishes are plotting a coup! I must devour them immediately before they overthrow the noodle government!",
+  "thought": "Radishes are plotting! I must eat them before they stage a coup d'état in my tummy!",
   "feeling": {
-    "mood": 1,
-    "words": "Hollow and hungry"
+    "mood": 0,
+    "words": "Hungry and wobbly"
   },
   "needs": {
     "energy": 48,
@@ -16,9 +16,20 @@
     "social": 100,
     "curiosity": 100,
     "creativity": 98,
-    "thirst": 46
+    "thirst": 45
   },
   "recent": [
+    {
+      "at": "2026-11-30T01:45:10.784Z",
+      "when": "Monday 01:45",
+      "did": "cook and eat at home",
+      "why": "Hunger is at 100 (desperate)! I need to eat the radishes immediately to stop them from running away or revolting."
+    },
+    {
+      "at": "2026-11-30T01:45:10.784Z",
+      "when": "Monday 01:45",
+      "did": "cooked and ate  (+0 hunger)"
+    },
     {
       "at": "2026-11-30T01:40:27.902Z",
       "when": "Monday 01:40",
@@ -224,17 +235,6 @@
       "at": "2026-11-30T00:36:56.134Z",
       "when": "Monday 00:36",
       "did": "cooked and ate  (+0 hunger)"
-    },
-    {
-      "at": "2026-11-30T00:31:53.609Z",
-      "when": "Monday 00:31",
-      "did": "cook and eat at home",
-      "why": "My bag is full of radishes but my body needs cooking! I'll make a spicy noodle soup to stop the rumbling."
-    },
-    {
-      "at": "2026-11-30T00:31:53.609Z",
-      "when": "Monday 00:31",
-      "did": "got better at cook and eat (level 4)"
     }
   ],
   "visitors": {
@@ -255,7 +255,7 @@
     "plant_seeds": 1,
     "drink_water": 1,
     "work_shift_at_snack_shack": 1,
-    "cook_and_eat": 26,
+    "cook_and_eat": 27,
     "talk_to_ducks": 9,
     "buy_for_town": 1,
     "pick_vegetables": 1
@@ -264,7 +264,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T01:44:27.902Z",
+  "nextThinkAt": "2026-11-30T01:49:10.784Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -276,26 +276,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-29T22:52:07.048Z",
-      "when": "Sunday 22:52",
-      "situation": "night at home, needs energy 60 hunger 99 thirst 76 fun 98 social 90 curiosity 100 creativity 100",
-      "thought": "My tummy is rumbling louder than the wind in Wobbleton! I must eat something before my propeller hat spins off balance.",
-      "activity": "cook_and_eat",
-      "then": [
-        "talk_to_ducks",
-        "browse_internet"
-      ],
-      "why": "Survival first! I need to fill that noodle belly with some tasty snacks before I tackle my plans for the snack exchange.",
-      "did": [
-        "went to cook, but his bag has no food. Still hungry!",
-        "talk to ducks at pond",
-        "read \"Wonder Woman (TV series)\" (https://en.wikipedia.org/wiki/Wonder_Woman_(TV_series)) and learned: Oh my goo-goo goodness! It says the show had Lynda Carter as Wonder Woman – she was *really* famous back then, I hear!",
-        "got better at cook and eat (level 1)",
-        "got better at talk to ducks (level 1)"
-      ],
-      "mood": 0.5
-    },
     {
       "at": "2026-11-29T22:57:12.682Z",
       "when": "Sunday 22:57",
@@ -726,13 +706,26 @@
         "cooked and ate  (+0 hunger)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T01:45:10.784Z",
+      "when": "Monday 01:45",
+      "situation": "the middle of the night at home, needs energy 48 hunger 100 thirst 45 fun 100 social 100 curiosity 100 creativity 98",
+      "thought": "Radishes are plotting! I must eat them before they stage a coup d'état in my tummy!",
+      "activity": "cook_and_eat",
+      "then": [],
+      "why": "Hunger is at 100 (desperate)! I need to eat the radishes immediately to stop them from running away or revolting.",
+      "did": [
+        "cooked and ate  (+0 hunger)"
+      ],
+      "mood": 0
     }
   ],
   "schedule": [
     {
       "activity": "cook_and_eat",
       "place": "home",
-      "at": "2026-11-30T01:40:27.902Z"
+      "at": "2026-11-30T01:45:10.784Z"
     }
   ],
   "inventory": {
@@ -752,7 +745,7 @@
       "radish": 4
     },
     "harvests": 1,
-    "meals_cooked": 12
+    "meals_cooked": 13
   },
   "curiosities": [
     "I wonder what they show at 3 AM... maybe swamp-noodle-related stuff?",
@@ -831,7 +824,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T01:35:33Z",
+        "updated": "2026-11-30T01:45:10Z",
         "stars": 1
       },
       {
@@ -875,7 +868,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T01:40:27.902Z"
+    "checked": "2026-11-30T01:45:10.784Z"
   },
   "projects": [
     {
@@ -954,7 +947,7 @@
     "code": 1,
     "desc": "mostly clear",
     "kind": "clear",
-    "at": "2026-11-30T01:40:27.992Z",
+    "at": "2026-11-30T01:45:10.873Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T00:03:11.539Z",
@@ -1033,6 +1026,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T01:45:10.784Z",
+      "text": "Okay Zibble, focus! The radishes in my bag look like they are plotting a coup. I need to chant the incantation: 'Radish, tomato, noodle soup!' and then devour it with gusto before they start a revolution!",
+      "focus": "Once full, I'll talk to the ducks about their secret government plan."
+    },
+    {
       "at": "2026-11-30T01:40:27.902Z",
       "text": "I am currently vibrating with the energy of starvation. My noodle arms are weak, and my feet are shaking too much to walk properly. I will chant the spell 'Radish, tomato, noodle soup!' and then consume this life-saving fuel before it escapes through my green pores.",
       "focus": ""
@@ -1055,11 +1053,6 @@
     {
       "at": "2026-11-30T01:20:52.974Z",
       "text": "I am currently standing at the pond talking to ducks who look very serious about their prime minister duties, but my tummy is making a sound like a swamp earthquake! I have six radishes in my bag that are judging me intensely. I must go home immediately to cook them before they escape and start a revolution against my snack supply. Cooking is magic, right? It turns boring roots into energy!",
-      "focus": ""
-    },
-    {
-      "at": "2026-11-30T01:16:02.199Z",
-      "text": "My tummy is rumbling like a swamp earthquake! These six radishes in my bag are staring at me with judgment. I better talk to the ducks first, maybe they know where the best floating fruit appears. If I don't eat soon, my noodle arms will turn into spaghetti!",
       "focus": ""
     }
   ],
