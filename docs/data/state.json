@@ -1,24 +1,40 @@
 {
   "v": 1,
-  "tick": 273,
-  "lastTick": "2026-11-30T19:15:19.402Z",
+  "tick": 274,
+  "lastTick": "2026-11-30T19:20:22.636Z",
   "location": "pond",
-  "activity": "talk_to_ducks",
-  "thought": "Maybe Gerald has some gardening advice that could be relevant to my quirky quest.",
+  "activity": "swim",
+  "thought": "I need to make some noise and attract Gerald's attention. He might have some gardening advice that could be relevant to my quest.",
   "feeling": {
-    "mood": 0.9,
-    "words": "curious, determined"
+    "mood": 0.8,
+    "words": "excited, curious"
   },
   "needs": {
-    "energy": 14,
-    "hunger": 80,
+    "energy": 0,
+    "hunger": 79,
     "fun": 100,
     "social": 100,
     "curiosity": 100,
     "creativity": 100,
-    "thirst": 59
+    "thirst": 58
   },
   "recent": [
+    {
+      "at": "2026-11-30T19:20:22.636Z",
+      "when": "Monday 19:20",
+      "did": "swim at pond",
+      "why": "To draw Gerald out of his shed and possibly get his help with the virtual snack exchange event."
+    },
+    {
+      "at": "2026-11-30T19:20:22.636Z",
+      "when": "Monday 19:20",
+      "did": "got better at swim (level 1)"
+    },
+    {
+      "at": "2026-11-30T19:20:22.636Z",
+      "when": "Monday 19:20",
+      "did": "swim at pond"
+    },
     {
       "at": "2026-11-30T19:15:19.402Z",
       "when": "Monday 19:15",
@@ -225,23 +241,6 @@
       "at": "2026-11-30T18:13:01.340Z",
       "when": "Monday 18:13",
       "did": "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
-    },
-    {
-      "at": "2026-11-30T18:13:01.340Z",
-      "when": "Monday 18:13",
-      "did": "went to store",
-      "why": "I want to find inspiration for my Snack Exchange event and see how others have done it."
-    },
-    {
-      "at": "2026-11-30T18:08:39.140Z",
-      "when": "Monday 18:08",
-      "did": "build something new at plaza",
-      "why": "I need to build something new and this quest feels important. Let's add a virtual snack exchange page to the Wobbleton website!"
-    },
-    {
-      "at": "2026-11-30T18:08:39.140Z",
-      "when": "Monday 18:08",
-      "did": "got better at build something new (level 1)"
     }
   ],
   "visitors": {
@@ -279,13 +278,14 @@
     "drink_fizzy_soda": 16,
     "read_book": 3,
     "work_shift_at_library": 2,
-    "build_something_new": 1
+    "build_something_new": 1,
+    "swim": 1
   },
-  "intervalMin": 5,
+  "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T19:20:19.402Z",
+  "nextThinkAt": "2026-11-30T19:24:22.636Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -301,19 +301,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T16:55:45.519Z",
-      "when": "Monday 16:55",
-      "situation": "afternoon at cafe, needs energy 14 hunger 84 thirst 85 fun 100 social 100 curiosity 100 creativity 99",
-      "thought": "The internet is a vast playground of ideas! Let me search for 'virtual snack exchange' and see what others have done.",
-      "activity": "browse_internet",
-      "then": [],
-      "why": "I want to learn from successful virtual snack exchanges before sending out invitations in Wobbleton.",
-      "did": [
-        "read \"Maria Callas\" (https://en.wikipedia.org/wiki/Maria_Callas) and learned: Oh my noodles! She was a *soprano*, which means she sang high notes – wibbly-wobbly high notes!"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-11-30T16:59:49.295Z",
       "when": "Monday 16:59",
@@ -731,13 +718,27 @@
         "talk to ducks at pond"
       ],
       "mood": 0.9
+    },
+    {
+      "at": "2026-11-30T19:20:22.636Z",
+      "when": "Monday 19:20",
+      "situation": "evening at pond, needs energy 0 hunger 79 thirst 58 fun 100 social 100 curiosity 100 creativity 100",
+      "thought": "I need to make some noise and attract Gerald's attention. He might have some gardening advice that could be relevant to my quest.",
+      "activity": "swim",
+      "then": [],
+      "why": "To draw Gerald out of his shed and possibly get his help with the virtual snack exchange event.",
+      "did": [
+        "swim at pond",
+        "got better at swim (level 1)"
+      ],
+      "mood": 0.8
     }
   ],
   "schedule": [
     {
-      "activity": "talk_to_ducks",
+      "activity": "swim",
       "place": "pond",
-      "at": "2026-11-30T19:15:19.402Z"
+      "at": "2026-11-30T19:20:22.636Z"
     }
   ],
   "inventory": {
@@ -773,7 +774,6 @@
     "I wonder if winning 'Bigg Boss' makes you want to eat all the swamp-berries... does it?"
   ],
   "levelUps": [
-    "browse_the_shelves level 3",
     "read_book level 1",
     "drink_fizzy_soda level 3",
     "drink_fizzy_soda level 4",
@@ -782,12 +782,15 @@
     "work_shift_at_library level 1",
     "read_book level 2",
     "build_something_new level 1",
-    "browse_internet level 6"
+    "browse_internet level 6",
+    "swim level 1"
   ],
   "coins": 120,
   "health": 100,
   "faints": 0,
-  "danger": [],
+  "danger": [
+    "exhausted"
+  ],
   "github": {
     "login": "ZibbleWorld",
     "name": "Zibble",
@@ -907,7 +910,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T19:15:19.402Z"
+    "checked": "2026-11-30T19:20:22.636Z"
   },
   "projects": [
     {
@@ -1004,12 +1007,12 @@
     "code": 53,
     "desc": "drizzle",
     "kind": "rain",
-    "at": "2026-11-30T19:15:19.584Z",
+    "at": "2026-11-30T19:20:22.772Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T18:57:22.111Z",
   "lastProfileEdit": "2026-11-30T08:42:35.349Z",
-  "onBreak": true,
+  "onBreak": false,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1174,6 +1177,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T19:20:22.636Z",
+      "text": "Okay, Zibble, let's make some splashes! Maybe that will be enough to get Gerald's attention. And who knows? He might even have a useful tip or two.",
+      "focus": "Find out if Gerald has any gardening advice for the virtual snack exchange event."
+    },
+    {
       "at": "2026-11-30T19:15:19.402Z",
       "text": "Doris is such a stickler. But if I can just get her to shut up long enough, maybe Gerald will come out of his shed. Ducks are surprisingly good at interrupting stubborn ducks.",
       "focus": "Research virtual snack exchange events on the internet"
@@ -1196,11 +1204,6 @@
     {
       "at": "2026-11-30T18:57:22.111Z",
       "text": "I wonder if Gerald has some gardening advice that could be relevant to my quest. Maybe he's been keeping secrets about how to grow even better vegetables in Wobbleton! Let's see what he thinks of my plans.",
-      "focus": ""
-    },
-    {
-      "at": "2026-11-30T18:53:27.023Z",
-      "text": "I wonder if Dorothy was being serious or just making fun of me. Either way, I should definitely talk to Gerald before I get too deep into this project.",
       "focus": ""
     }
   ],
