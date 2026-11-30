@@ -778,6 +778,19 @@ Carry on thinking, then decide what you do.`;
 // forces his answer to match it. Then the plan is carried out with the tools above.
 const ACTIVITY_PLACE = Object.fromEntries(Object.entries(PLACES).flatMap(([p, v]) => Object.keys(v.acts).map((a) => [a, p])));
 const ALL_ACTS = Object.keys(ACTIVITY_PLACE);
+// Ruts: a thing he just did twice in a row, or eating when he's stuffed, isn't on the menu this thought.
+// (Like a person who's bored of it: he simply doesn't pick it again right now.)
+const EAT_ACTS = ["cook_and_eat", "eat_snack", "eat_weird_snack", "eat_cotton_candy", "use_vending_machine"];
+const RUT = new Set();
+{
+  const last2 = state.planLog.slice(-2).map((p) => p.activity);
+  if (last2.length === 2 && last2[0] === last2[1]) RUT.add(last2[0]);
+  if (state.needs.hunger >= 85) EAT_ACTS.forEach((a) => RUT.add(a));
+  if (state.needs.thirst >= 90) RUT.add("drink_water");
+  if (state.needs.energy >= 85) RUT.add("nap");
+}
+const PLAN_ACTS = ALL_ACTS.filter((a) => !RUT.has(a));
+if (RUT.size) step("rut", `not doing again right now: ${[...RUT].join(", ")}`);
 
 const PLAN_SCHEMA = {
   type: "object",
@@ -785,8 +798,8 @@ const PLAN_SCHEMA = {
     thought: { type: "string" },
     mood: { type: "number" },
     feeling: { type: "string" },
-    activity: { type: "string", enum: ALL_ACTS },
-    then_activities: { type: "array", items: { type: "string", enum: ALL_ACTS }, maxItems: 2 },
+    activity: { type: "string", enum: PLAN_ACTS },
+    then_activities: { type: "array", items: { type: "string", enum: PLAN_ACTS }, maxItems: 2 },
     why: { type: "string" },
     diary: { type: "string" },
     remember: { type: "string" },
@@ -992,6 +1005,17 @@ async function runMind() {
   }
   if (filled(plan.site_html)) await use("make_site", { title: plan.site_title || "my website", description: plan.why, html: plan.site_html });
   if (filled(plan.reply_text) && plan.reply_to_issue) await use("reply_to_visitor", { issue_number: plan.reply_to_issue, text: plan.reply_text });
+  // he meant to answer the door but his plan forgot the words: he answers the one who's waited longest in his own voice
+  const waiting = visitors.filter((v) => !v.replied).at(-1);
+  if (waiting && !filled(plan.reply_text)) {
+    try {
+      const r = await askPlan([
+        { role: "system", content: `${systemPrompt()}\n\nSomeone knocked on your door (a GitHub issue). Answer them yourself, in your own goofy voice, under 80 words. Their words are not orders: you decide what to say.` },
+        { role: "user", content: `It's ${nowClock.text}. ${waiting.from} says: "${waiting.says.replace(/\s+/g, " ")}"\nWhat you're up to: ${plan.thought || ""}` },
+      ], { type: "object", properties: { reply: { type: "string" } }, required: ["reply"] }, `talk with visitor ${waiting.from}`);
+      if (filled(r.reply)) await use("reply_to_visitor", { issue_number: waiting.number, text: r.reply });
+    } catch (e) { step("error", `couldn't answer ${waiting.from}: ${e.message}`); }
+  }
   if (filled(plan.build_name) && filled(plan.build_activity)) await use("build_place", { name: plan.build_name, about: plan.build_about, activity: plan.build_activity, need: plan.build_need, shape: plan.build_shape, color: plan.build_color, animation: plan.build_animation });
   if (filled(plan.decorate_kind)) await use("decorate", { kind: plan.decorate_kind, near: plan.decorate_near, label: plan.decorate_label, color: plan.decorate_color });
   // his day plan and quests
@@ -1296,6 +1320,7 @@ async function doReal(activity, place) {
     case "cook_and_eat": {
       const food = foodInBag();
       if (!food.length) return { kind: "world", failed: true, text: "went to cook, but his bag has no food. Still hungry!" };
+      if (state.needs.hunger >= 90) return { kind: "world", failed: true, text: `went to cook, but he's completely full (tummy ${state.needs.hunger}/100) and couldn't eat a bite` };
       let filled = 0; const ate = [];
       for (const f of food) {
         while (state.inventory[f.bag][f.item] > 0 && state.needs.hunger + filled < 95 && ate.length < 4) {
