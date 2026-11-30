@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 113,
-  "lastTick": "2026-11-30T06:42:57.026Z",
-  "location": "dock",
-  "activity": "go_fishing",
-  "thought": "My tummy is a hollow drum! I need food before I try to buy that basket!",
+  "tick": 114,
+  "lastTick": "2026-11-30T06:51:40.548Z",
+  "location": "home",
+  "activity": "tidy_up",
+  "thought": "My feet are jelly! I need to check my bag inventory before I start wobbling into the mud!",
   "feeling": {
-    "mood": -0.5,
+    "mood": 1,
     "words": "hungry and wobbly"
   },
   "needs": {
-    "energy": 71,
-    "hunger": 87,
-    "fun": 100,
+    "energy": 70,
+    "hunger": 86,
+    "fun": 94,
     "social": 100,
-    "curiosity": 100,
+    "curiosity": 99,
     "creativity": 100,
-    "thirst": 92
+    "thirst": 91
   },
   "recent": [
+    {
+      "at": "2026-11-30T06:51:40.548Z",
+      "when": "Monday 06:51",
+      "did": "tidy up at home",
+      "why": "I need to see exactly what snacks I have left in my bag so I don't accidentally eat the last sardine by mistake! Snacks first, questions later (but maybe both today)."
+    },
+    {
+      "at": "2026-11-30T06:51:40.548Z",
+      "when": "Monday 06:51",
+      "did": "tidied his memory: 11 memories -> 11"
+    },
+    {
+      "at": "2026-11-30T06:51:40.548Z",
+      "when": "Monday 06:51",
+      "did": "went to home",
+      "why": "I need to see exactly what snacks I have left in my bag so I don't accidentally eat the last sardine by mistake! Snacks first, questions later (but maybe both today)."
+    },
     {
       "at": "2026-11-30T06:42:57.026Z",
       "when": "Monday 06:42",
@@ -217,21 +234,6 @@
       "at": "2026-11-30T05:32:57.920Z",
       "when": "Monday 05:32",
       "did": "drank cool pond water (free!)"
-    },
-    {
-      "at": "2026-11-30T05:32:57.920Z",
-      "when": "Monday 05:32",
-      "did": "quest \"Virtual Snack Exchange Kickoff\": did \"Draft an invitation for the residents of Wobbleton via my website.\""
-    },
-    {
-      "at": "2026-11-30T05:32:57.920Z",
-      "when": "Monday 05:32",
-      "did": "ticked off today's plan: While waiting for replies, go grab a tiny sip from the Pond of Strange Fish to quench my thirst (48% left). The water looks delicious today,"
-    },
-    {
-      "at": "2026-11-30T05:23:25.039Z",
-      "when": "Monday 05:23",
-      "did": "then talk to ducks at pond"
     }
   ],
   "visitors": {
@@ -256,7 +258,7 @@
     "talk_to_ducks": 14,
     "buy_for_town": 5,
     "pick_vegetables": 1,
-    "tidy_up": 15,
+    "tidy_up": 16,
     "go_fishing": 5,
     "sell_at_market": 1,
     "check_the_time": 1
@@ -265,7 +267,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T06:46:57.026Z",
+  "nextThinkAt": "2026-11-30T06:55:40.548Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -277,19 +279,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T01:54:55.485Z",
-      "when": "Monday 01:54",
-      "situation": "the middle of the night at home, needs energy 48 hunger 100 thirst 43 fun 100 social 100 curiosity 100 creativity 98",
-      "thought": "Radishes are plotting a coup! I must eat them before they declare martial law!",
-      "activity": "cook_and_eat",
-      "then": [],
-      "why": "My hunger is at 100 (desperate)! I need to cook those radishes in my bag immediately before they start a revolution.",
-      "did": [
-        "cooked and ate  (+0 hunger)"
-      ],
-      "mood": -0.5
-    },
     {
       "at": "2026-11-30T01:59:59.568Z",
       "when": "Monday 01:59",
@@ -749,13 +738,27 @@
         "went fishing and caught: old boot"
       ],
       "mood": -0.5
+    },
+    {
+      "at": "2026-11-30T06:51:40.548Z",
+      "when": "Monday 06:51",
+      "situation": "early morning at home, needs energy 70 hunger 86 thirst 91 fun 94 social 100 curiosity 99 creativity 100",
+      "thought": "My feet are jelly! I need to check my bag inventory before I start wobbling into the mud!",
+      "activity": "tidy_up",
+      "then": [],
+      "why": "I need to see exactly what snacks I have left in my bag so I don't accidentally eat the last sardine by mistake! Snacks first, questions later (but maybe both t",
+      "did": [
+        "went to home",
+        "tidied his memory: 11 memories -> 11"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "go_fishing",
-      "place": "dock",
-      "at": "2026-11-30T06:42:57.026Z"
+      "activity": "tidy_up",
+      "place": "home",
+      "at": "2026-11-30T06:51:40.548Z"
     }
   ],
   "inventory": {
@@ -857,7 +860,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T06:42:56Z",
+        "updated": "2026-11-30T06:51:39Z",
         "stars": 1
       },
       {
@@ -901,7 +904,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T06:42:57.026Z"
+    "checked": "2026-11-30T06:51:40.548Z"
   },
   "projects": [
     {
@@ -975,12 +978,12 @@
     "temp": 9,
     "feels": 7,
     "precip": 0,
-    "wind": 11,
+    "wind": 12,
     "isDay": false,
     "code": 2,
     "desc": "partly cloudy",
     "kind": "partly cloudy",
-    "at": "2026-11-30T06:42:57.149Z",
+    "at": "2026-11-30T06:51:40.689Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T05:58:53.820Z",
@@ -1149,6 +1152,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T06:51:40.548Z",
+      "text": "Oh no, my orange feet are sliding on the floor of my mushroom house. I've been fishing and walking around too much. I must check my inventory immediately. If I have one radish left, it's a national treasure! I need to organize my noodly brain.",
+      "focus": ""
+    },
+    {
       "at": "2026-11-30T06:42:57.026Z",
       "text": "Wait, wait! Old Tom needs my business but I am broke! If I walk away from the store empty-handed, will he get mad? No, mean thoughts are scary! The ducks run the government, maybe they have snacks too? No, I need real fish from the water first. Splash! Time to swim!",
       "focus": "Catch some fish!"
@@ -1172,11 +1180,6 @@
       "at": "2026-11-30T06:07:26.579Z",
       "text": "Okay Zibble brain, focus! My insides are making static noises. I need to go home, check my 'bag inventory' (which is basically a pocket dimension of junk), and find that noodle bag. If it's there, I eat one sardine first to say sorry to it.",
       "focus": "Eat the sardine and apologize properly."
-    },
-    {
-      "at": "2026-11-30T05:58:53.820Z",
-      "text": "Okay Zibble brain, focus! The snack shack is open and Biscuit the toad is there. I need to put on my chef hat (if I had one) and start mixing potions. Also, checking my inventory... oh no, I'm almost out of snacks. Earning coins now!",
-      "focus": ""
     }
   ],
   "secondThoughts": []
