@@ -1,0 +1,41 @@
+name: Brain speed check
+
+# One-off: reproduces his live setup on GitHub's machine to find what slows him down.
+# Runs separately from his live session (doesn't interrupt him) and changes nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ZIBBLE_MODEL: ${{ secrets.ZIBBLE_MODEL }}
+  ZIBBLE_FAST_MODEL: ${{ secrets.ZIBBLE_FAST_MODEL }}
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start brain server exactly like his live session
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh > /dev/null
+          sudo systemctl stop ollama 2>/dev/null || true
+          OLLAMA_KEEP_ALIVE=-1 nohup ollama serve > /tmp/brain.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:11434/api/version > /dev/null && break; sleep 1; done
+          for m in "$ZIBBLE_MODEL" "$ZIBBLE_FAST_MODEL" qwen2.5:7b nomic-embed-text; do ollama pull "$m" > /dev/null 2>&1; done
+          nproc; lscpu | grep -E "Model name|Thread|Core|Socket"; free -g
+      - name: Capture his real prompt
+        run: node brain/tick.mjs --force --print-prompt
+        env:
+          ZIBBLE_MODEL: benchmark
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Speed check
+        run: node brain/diag.mjs "$ZIBBLE_MODEL" "$ZIBBLE_FAST_MODEL"
+      - name: Brain server notes
+        if: always()
+        run: grep -iE "threads|parallel|cache|slot|ctx|offload|memory" /tmp/brain.log | sed -E 's/qwen[^ "]*|gemma[^ "]*/<model>/g' | tail -60
