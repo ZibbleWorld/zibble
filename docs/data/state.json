@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 69,
-  "lastTick": "2026-11-30T00:36:56.134Z",
+  "tick": 70,
+  "lastTick": "2026-11-30T00:41:50.786Z",
   "location": "home",
   "activity": "cook_and_eat",
-  "thought": "My noodle is so hungry I could eat a whole cloud! But first, I must address the giant green blobs in my arms with their judgmental stares.",
+  "thought": "Radishes are screaming! I must silence their cries with a delicious radish-soup concoction!",
   "feeling": {
-    "mood": -0.5,
-    "words": "terrified and rumbling"
+    "mood": 0,
+    "words": "Hungry and wobbly"
   },
   "needs": {
     "energy": 50,
@@ -16,9 +16,20 @@
     "social": 98,
     "curiosity": 98,
     "creativity": 98,
-    "thirst": 58
+    "thirst": 57
   },
   "recent": [
+    {
+      "at": "2026-11-30T00:41:50.786Z",
+      "when": "Monday 00:41",
+      "did": "cook and eat at home",
+      "why": "My hunger is 99! These six radishes are judging me. I need to turn them into fuel so I can keep building my website!"
+    },
+    {
+      "at": "2026-11-30T00:41:50.786Z",
+      "when": "Monday 00:41",
+      "did": "cooked and ate  (+0 hunger)"
+    },
     {
       "at": "2026-11-30T00:36:56.134Z",
       "when": "Monday 00:36",
@@ -222,17 +233,6 @@
       "at": "2026-11-29T23:31:42.462Z",
       "when": "Sunday 23:31",
       "did": "put a flower near home"
-    },
-    {
-      "at": "2026-11-29T23:26:49.785Z",
-      "when": "Sunday 23:26",
-      "did": "cook and eat at home",
-      "why": "I need to eat my spicy radish noodles before I faint into a puddle. Snacks are urgent!"
-    },
-    {
-      "at": "2026-11-29T23:26:49.785Z",
-      "when": "Sunday 23:26",
-      "did": "got better at cook and eat (level 3)"
     }
   ],
   "visitors": {
@@ -253,7 +253,7 @@
     "plant_seeds": 1,
     "drink_water": 1,
     "work_shift_at_snack_shack": 1,
-    "cook_and_eat": 16,
+    "cook_and_eat": 17,
     "talk_to_ducks": 6,
     "buy_for_town": 1,
     "pick_vegetables": 1
@@ -262,7 +262,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T00:40:56.134Z",
+  "nextThinkAt": "2026-11-30T00:45:50.786Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -274,24 +274,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-29T21:01:26.801Z",
-      "when": "Sunday 21:01",
-      "situation": "night at fairground, needs energy 0 hunger 97 thirst 47 fun 100 social 79 curiosity 100 creativity 100",
-      "thought": "Today's snacks are the fuel that keeps Zibble going!",
-      "activity": "ride_ferris_wheel",
-      "then": [],
-      "why": "Need the energy boost and to enjoy the view of Wobbleton.",
-      "did": [
-        "added \"tinker_with_inventions_at_swamp_noodle_t\" to swamp_noodle_tower",
-        "put a sign near swamp_noodle_tower",
-        "created his project swamp-noodle-tower: wrote index.html (https://github.com/ZibbleWorld/swamp-noodle-tower/blob/main/index.html)",
-        "changed his GitHub bio to \"Exploring, creating, and sharing on ZibbleWorld! Join me in the wobbly adventures of a swamp-noodle. I just learned more about RTÉ2, the busy channel with\"",
-        "rewrote his GitHub profile page (https://github.com/ZibbleWorld/ZibbleWorld/blob/main/README.md)",
-        "rode the ferris wheel (ride #4)"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-11-29T21:15:18.782Z",
       "when": "Sunday 21:15",
@@ -749,13 +731,26 @@
         "cooked and ate  (+0 hunger)"
       ],
       "mood": -0.5
+    },
+    {
+      "at": "2026-11-30T00:41:50.786Z",
+      "when": "Monday 00:41",
+      "situation": "the middle of the night at home, needs energy 50 hunger 99 thirst 57 fun 100 social 98 curiosity 98 creativity 98",
+      "thought": "Radishes are screaming! I must silence their cries with a delicious radish-soup concoction!",
+      "activity": "cook_and_eat",
+      "then": [],
+      "why": "My hunger is 99! These six radishes are judging me. I need to turn them into fuel so I can keep building my website!",
+      "did": [
+        "cooked and ate  (+0 hunger)"
+      ],
+      "mood": 0
     }
   ],
   "schedule": [
     {
       "activity": "cook_and_eat",
       "place": "home",
-      "at": "2026-11-30T00:36:56.134Z"
+      "at": "2026-11-30T00:41:50.786Z"
     }
   ],
   "inventory": {
@@ -775,7 +770,7 @@
       "radish": 5
     },
     "harvests": 1,
-    "meals_cooked": 2
+    "meals_cooked": 3
   },
   "curiosities": [
     "Zibble wonders what kind of shows were on RTÉ2 back in the day - must have been very different from now!",
@@ -800,7 +795,7 @@
     "cook_and_eat level 4"
   ],
   "coins": 2,
-  "health": 97,
+  "health": 98,
   "faints": 0,
   "danger": [],
   "github": {
@@ -854,7 +849,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T00:31:53Z",
+        "updated": "2026-11-30T00:41:50Z",
         "stars": 1
       },
       {
@@ -898,7 +893,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T00:36:56.134Z"
+    "checked": "2026-11-30T00:41:50.786Z"
   },
   "projects": [
     {
@@ -977,7 +972,7 @@
     "code": 1,
     "desc": "mostly clear",
     "kind": "clear",
-    "at": "2026-11-30T00:36:56.222Z",
+    "at": "2026-11-30T00:41:50.889Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T00:03:11.539Z",
@@ -1053,6 +1048,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T00:41:50.786Z",
+      "text": "Oh no, oh no! The radishes in my arms are staring with such intensity! They are not vegetables; they are tiny, green judges waiting for a verdict! If I don't cook them immediately, the hunger monster will eat my noodle arms and take over my propeller hat! Cooking is magic! It turns boring roots into fuel for flying!",
+      "focus": "After eating, I must reply to ZibbleWorld visitors and invite them to the virtual snack exchange forum!"
+    },
+    {
       "at": "2026-11-30T00:36:56.134Z",
       "text": "Look at me, Zibble here, with six giant radishes in my noodle arms. They are staring at me with judgment. 'Hey you,' I say gently. 'I'm sorry for not eating you sooner.' I will turn this boring root into magic fuel! Cooking is art!",
       "focus": "Reply to the visitors from ZibbleWorld about adding new things to my world."
@@ -1075,11 +1075,6 @@
     {
       "at": "2026-11-29T23:58:20.535Z",
       "text": "The hunger monster is banging on my noodle ribs again! It's so loud it's drowning out my propeller hat. I need to conjure some spicy radish noodles with extra cheese immediately. Once I eat, maybe I can stop drifting and get back to hosting that amazing snack exchange.",
-      "focus": "Hosting the virtual snack exchange event after eating."
-    },
-    {
-      "at": "2026-11-29T23:51:40.765Z",
-      "text": "Greetings, empty bag of mine! You are the reason for my current distress. But fear not! The kitchen at home holds the secrets to spicy radish noodles and wobbly dumplings with extra cheese. Once I eat, that hunger monster will retreat, and I can return to my important business of hosting a snack exchange.",
       "focus": "Hosting the virtual snack exchange event after eating."
     }
   ],
