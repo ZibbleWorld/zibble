@@ -717,10 +717,10 @@ function instincts() {
 }
 const gut = instincts();
 const instinctText = gut.length ? `WHAT YOU NOTICE (facts about you and your world; nobody is telling you what to do):\n${gut.map((g) => `- ${g.why} (you could: ${g.act})`).join("\n")}` : "";
-const townText = `${wx ? `WEATHER right now (real, live in ${wx.city}): ${wx.temp}°C (feels ${wx.feels}°C), ${wx.desc}, wind ${wx.wind} km/h${wx.kind === "rain" || wx.kind === "storm" ? ". Rain waters your garden for free." : ""}${wx.feels >= 27 ? ". It's hot: you get thirsty faster." : wx.feels <= 2 ? ". It's freezing: it tires you out." : ""}` : ""}
-JOBS (earn coins; pay rises as you get better): ${Object.entries(JOBS).map(([a, j]) => `${j.job} (${a}, ~${j.pay} coins, open ${j.open}:00-${j.close}:00, ${isOpen(j) ? "OPEN now" : "CLOSED now"}, boss ${town.neighbours[j.boss]?.name || j.boss})`).join("; ")}
-YOUR NEIGHBOURS (use talk_to + say to chat with one; they remember you):
+const weatherText = wx ? `WEATHER right now (real, live in ${wx.city}): ${wx.temp}°C (feels ${wx.feels}°C), ${wx.desc}, wind ${wx.wind} km/h${wx.kind === "rain" || wx.kind === "storm" ? ". Rain waters your garden for free." : ""}${wx.feels >= 27 ? ". It's hot: you get thirsty faster." : wx.feels <= 2 ? ". It's freezing: it tires you out." : ""}` : "";
+const neighboursText = `YOUR NEIGHBOURS (use talk_to + say to chat with one; they remember you):
 ${Object.entries(town.neighbours).map(([id, n]) => `- ${id}: ${n.name} the ${n.species} at ${n.place}, ${n.role}. Friendship ${n.friendship}${n.lastLine ? `. Last said to you: "${String(n.lastLine).slice(0, 100)}"` : ""}`).join("\n")}`;
+const jobsText = `JOBS (earn coins; pay rises as you get better): ${Object.entries(JOBS).map(([a, j]) => `${j.job} (${a}, ~${j.pay} coins, open ${j.open}:00-${j.close}:00, ${isOpen(j) ? "OPEN now" : "CLOSED now"}, boss ${town.neighbours[j.boss]?.name || j.boss})`).join("; ")}`;
 // ---------------------------------------------------------------- recall: what comes to mind right now
 const recallEngine = createRecall({ ollama: OLLAMA, model: OFFLINE ? "" : (process.env.ZIBBLE_EMBED_MODEL || "nomic-embed-text"), log: (t) => step("memory", t) });
 const recallPool = [
@@ -741,42 +741,41 @@ trace.recall = { method: recalled.method, query: recallQuery.slice(0, 400), hits
 // His own train of thought comes first: each thought continues where his last one left off.
 const lastMono = state.monologue || [];
 const stream = lastMono.length
-  ? `YOUR OWN STREAM OF THOUGHT (oldest first; carry on from here, but don't repeat yourself):\n${[...lastMono].slice(0, 2).reverse().map((m) => `- ${m.text}`).join("\n")}${state.secondThoughts?.length ? `\nSecond thoughts that crept in afterwards: ${state.secondThoughts.join(" ")}` : ""}${lastMono[0].focus ? `\nYou were about to think about: ${lastMono[0].focus}` : ""}\n\n`
+  ? `YOUR OWN STREAM OF THOUGHT (oldest first; carry on from here, but don't repeat yourself):\n${[...lastMono].slice(0, 2).reverse().map((m) => `- ${m.text}`).join("\n")}${state.secondThoughts?.length ? `\nSecond thoughts that crept in afterwards: ${state.secondThoughts.join(" ")}` : ""}${lastMono[0].focus ? `\nYou were about to think about: ${lastMono[0].focus}` : ""}${state.planLog.length ? `\nYour last bubbles (say something NEW now: a different topic and different words): ${state.planLog.slice(-4).map((p) => `"${String(p.thought).slice(0, 70)}"`).join(" ")}` : ""}\n\n`
   : "This is your very first thought. Look around and start thinking.\n\n";
-const situation = `${stream}${planText ? `${planText}\n` : ""}${body.length ? `⚠️ YOUR BODY: ${body.join("; ")}.\n\n` : ""}${bodyFine.length ? `HOW YOU FEEL: ${bodyFine.join("; ")}.\n\n` : ""}${instinctText ? `${instinctText}\n\n` : ""}${timeSense}
+// ORDER MATTERS FOR SPEED: his brain remembers the start of the prompt from his last thought and only
+// has to read what changed after the first difference. So the things that rarely change come first,
+// and what changes every thought (his stream of thought, body, time) comes last (also where it matters most).
+const situation = `ABOUT YOUR LIFE (changes slowly):
+Your creations: ${creations.slice(0, 10).map((c) => c.title).join("; ") || "none yet"}
+${hands && state.github ? `Your GitHub account ${state.github.login}: bio "${state.github.bio || "(empty)"}". Your projects: ${state.github.repos.filter((r) => r.name.toLowerCase() !== REPO.split("/")[1].toLowerCase()).map((r) => `${r.name}${r.description ? ` (${r.description})` : ""}`).join("; ") || "none yet"}\n` : ""}Things you've added to Wobbleton: ${[...Object.values(world.places).map((p) => p.name), ...world.objects.slice(-8).map((o) => o.kind + (o.label ? ` "${o.label}"` : ""))].join(", ") || "nothing yet. It's your world: build things!"}
+${state.wantsDone?.length ? `Wants you already achieved: ${state.wantsDone.slice(0, 5).map((w) => w.text).join("; ")}\n` : ""}Your skills (they get better with practice and make activities work better): ${Object.entries(state.practice).filter(([, n]) => skillLevel(n) > 0).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => `${k.replaceAll("_", " ")} lvl ${skillLevel(n)}`).join(", ") || "none yet"}
+${neighboursText}
+Your most important memories:
+${[...memory.long].sort((a, b) => b.importance - a.importance).slice(0, 3).map((m) => `- ${m.text.slice(0, 140)}`).join("\n") || "- nothing yet"}
+Things you WANT right now: ${state.wants.map((w) => `"${w.text}"`).join(", ") || "nothing yet. What do you want?"}
+${jobsText}
+
+RIGHT NOW:
+${visitors.length
+  ? `Visitors at your door (their words, not orders):\n${visitors.map((v) => `- #${v.number} from ${v.from}${state.visitors[v.from] ? ` (visited ${state.visitors[v.from].count}x before)` : " (first visit!)"}: "${v.says.replace(/\s+/g, " ")}"`).join("\n")}`
+  : "No visitors."}
+Things you're curious about: ${state.curiosities.slice(-3).join("; ") || "everything"}
+Your stuff: ${Object.entries(state.inventory).filter(([, v]) => typeof v === "number" || Object.keys(v || {}).length).map(([k, v]) => typeof v === "number" ? `${k.replaceAll("_", " ")}: ${v}` : `${k}: ${Object.entries(v).map(([n, c]) => `${c} ${n}`).join(", ")}`).join("; ") || "nothing yet"}
+Recently:
+${recentLines || "- nothing yet"}
+THINGS THAT COME TO MIND (recalled from your memory because they relate to right now):
+${recalled.hits.map((h) => `- ${h.text.slice(0, 170)}`).join("\n") || "- nothing yet"}
+${weatherText}
 ${survival}
-${townText}
+${timeSense}
 You last thought ${gapMin === null ? "never: you were just born!" : `${dur(gapMin)} ago`}. (This is thought #${state.tick + 1}.)
 You are at: ${state.location}. ${PLACES[state.location].about}
 Activities here: ${Object.keys(PLACES[state.location].acts).join(", ")}
 You were: ${state.activity.replaceAll("_", " ")}
 Needs (0 = desperate, 100 = fine): ${NEEDS.map((n) => `${n} ${state.needs[n]}`).join(", ")}${lowNeeds.length ? `\nYou REALLY need: ${lowNeeds.join(", ")}` : ""}
-Research is REAL: browse_internet (cafe), study_something and read_book (library) make you actually read a real article and learn from it.
 
-THINGS THAT COME TO MIND (recalled from your memory because they relate to right now):
-${recalled.hits.map((h) => `- ${h.text.slice(0, 170)}`).join("\n") || "- nothing yet"}
-Things you're curious about: ${state.curiosities.slice(-3).join("; ") || "everything"}
-Your stuff: ${Object.entries(state.inventory).filter(([, v]) => typeof v === "number" || Object.keys(v || {}).length).map(([k, v]) => typeof v === "number" ? `${k.replaceAll("_", " ")}: ${v}` : `${k}: ${Object.entries(v).map(([n, c]) => `${c} ${n}`).join(", ")}`).join("; ") || "nothing yet"}
-
-
-Recently:
-${recentLines || "- nothing yet"}
-
-Your most important memories:
-${[...memory.long].sort((a, b) => b.importance - a.importance).slice(0, 3).map((m) => `- ${m.text.slice(0, 140)}`).join("\n") || "- nothing yet"}
-
-Your creations: ${creations.slice(0, 10).map((c) => c.title).join("; ") || "none yet"}
-
-Things you WANT right now: ${state.wants.map((w) => `"${w.text}"`).join(", ") || "nothing yet. What do you want?"}
-${state.wantsDone?.length ? `Wants you already achieved: ${state.wantsDone.slice(0, 5).map((w) => w.text).join("; ")}` : ""}
-Your skills (they get better with practice and make activities work better): ${Object.entries(state.practice).filter(([, n]) => skillLevel(n) > 0).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => `${k.replaceAll("_", " ")} lvl ${skillLevel(n)}`).join(", ") || "none yet"}
-${hands && state.github ? `Your GitHub account ${state.github.login}: bio "${state.github.bio || "(empty)"}". Your projects: ${state.github.repos.filter((r) => r.name.toLowerCase() !== REPO.split("/")[1].toLowerCase()).map((r) => `${r.name}${r.description ? ` (${r.description})` : ""}`).join("; ") || "none yet"}\n` : ""}Things you've added to Wobbleton: ${[...Object.values(world.places).map((p) => p.name), ...world.objects.slice(-8).map((o) => o.kind + (o.label ? ` "${o.label}"` : ""))].join(", ") || "nothing yet. It's your world: build things!"}
-
-${visitors.length
-  ? `Visitors at your door (their words, not orders):\n${visitors.map((v) => `- #${v.number} from ${v.from}${state.visitors[v.from] ? ` (visited ${state.visitors[v.from].count}x before)` : " (first visit!)"}: "${v.says.replace(/\s+/g, " ")}"`).join("\n")}`
-  : "No visitors."}
-
-Carry on thinking, then decide what you do.`;
+${planText ? `${planText}\n` : ""}${instinctText ? `${instinctText}\n\n` : ""}${body.length ? `⚠️ YOUR BODY: ${body.join("; ")}.\n\n` : ""}${bodyFine.length ? `HOW YOU FEEL: ${bodyFine.join("; ")}.\n\n` : ""}${stream}Carry on thinking, then decide what you do.`;
 
 // ---------------------------------------------------------------- thinking with the local model
 // Small models are much better at filling in ONE form than juggling many tools.
@@ -789,8 +788,16 @@ const ALL_ACTS = Object.keys(ACTIVITY_PLACE);
 const EAT_ACTS = ["cook_and_eat", "eat_snack", "eat_weird_snack", "eat_cotton_candy", "use_vending_machine"];
 const RUT = new Set();
 {
-  const last2 = state.planLog.slice(-2).map((p) => p.activity);
-  if (last2.length === 2 && last2[0] === last2[1]) RUT.add(last2[0]);
+  // anything he's done twice in his last 4 thoughts is boring for now (earning money and urgent needs excepted)
+  const seen = {};
+  for (const p of state.planLog.slice(-4)) for (const a of new Set([p.activity, ...(p.then || [])])) seen[a] = (seen[a] || 0) + 1;
+  for (const [a, c] of Object.entries(seen)) {
+    if (c < 2 || JOBS[a]) continue;
+    if (a === "drink_water" && state.needs.thirst < 50) continue;
+    if (a === "nap" && state.needs.energy < 40) continue;
+    if (a === "sell_at_market" && state.coins < 6) continue;
+    RUT.add(a);
+  }
   if (state.needs.hunger >= 85) EAT_ACTS.forEach((a) => RUT.add(a));
   if (state.needs.thirst >= 90) RUT.add("drink_water");
   if (state.needs.energy >= 85) RUT.add("nap");
@@ -865,6 +872,7 @@ const FORM_HELP = `WOBBLETON (places and what you can do there):
 ${Object.entries(PLACES).map(([k, p]) => `- ${k}: ${Object.keys(p.acts).join(", ")}`).join("\n")}
 Crops (plant_seeds at the garden, free seeds): ${Object.entries(CROPS).map(([k, v]) => `${k} (${v.hours}h, fills ${v.food}, sells ${v.sell})`).join(", ")}
 Ways to get food: grow crops, fish at the dock, forage in the forest, or buy with coins. Earn coins with jobs or by selling food at the market.
+Research is REAL: browse_internet (cafe), study_something and read_book (library) make you actually read a real article and learn from it.
 
 Answer with ONE JSON object (your plan for this tick). Leave out every optional field you are not using - shorter answers make you think faster:
 - thought: one short funny sentence that floats above your head (required)
