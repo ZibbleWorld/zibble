@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 315,
-  "lastTick": "2026-11-30T22:45:20.460Z",
-  "location": "cafe",
-  "activity": "browse_internet",
-  "thought": "Wobble wobble! That's… fascinating! My goo-goo eyes are wide with it!",
+  "tick": 316,
+  "lastTick": "2026-11-30T22:49:20.838Z",
+  "location": "store",
+  "activity": "browse_the_shelves",
+  "thought": "I bet someone somewhere has done this before! Let me find out how they did it.",
   "feeling": {
-    "mood": 1,
-    "words": "excited and curious"
+    "mood": 0.9,
+    "words": "excited, curious"
   },
   "needs": {
     "energy": 11,
@@ -16,9 +16,26 @@
     "social": 99,
     "curiosity": 100,
     "creativity": 98,
-    "thirst": 66
+    "thirst": 65
   },
   "recent": [
+    {
+      "at": "2026-11-30T22:49:20.838Z",
+      "when": "Monday 22:49",
+      "did": "browse the shelves at store",
+      "why": "To find examples of successful virtual snack exchanges on the internet for inspiration and ideas."
+    },
+    {
+      "at": "2026-11-30T22:49:20.838Z",
+      "when": "Monday 22:49",
+      "did": "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
+    },
+    {
+      "at": "2026-11-30T22:49:20.838Z",
+      "when": "Monday 22:49",
+      "did": "went to store",
+      "why": "To find examples of successful virtual snack exchanges on the internet for inspiration and ideas."
+    },
     {
       "at": "2026-11-30T22:45:20.460Z",
       "when": "Monday 22:45",
@@ -225,23 +242,6 @@
       "when": "Monday 21:52",
       "did": "went to gerald_s_idea_workshop",
       "why": "Check if Gerald has any ideas for the virtual snack exchange and see if he wants to help."
-    },
-    {
-      "at": "2026-11-30T21:48:29.441Z",
-      "when": "Monday 21:48",
-      "did": "browse internet at cafe",
-      "why": "Find out how others have organized virtual snack exchanges and gather tips for mine."
-    },
-    {
-      "at": "2026-11-30T21:48:29.441Z",
-      "when": "Monday 21:48",
-      "did": "read \"Glossary of early twentieth century slang in the United States\" (https://en.wikipedia.org/wiki/Glossary_of_early_twentieth_century_slang_in_the_United_States) and learned: It’s a list of words people used back then – like, way back in the nineteen hundreds to the nineteen thirties!  Wibble wobble!"
-    },
-    {
-      "at": "2026-11-30T21:48:29.441Z",
-      "when": "Monday 21:48",
-      "did": "went to cafe",
-      "why": "Find out how others have organized virtual snack exchanges and gather tips for mine."
     }
   ],
   "visitors": {
@@ -271,7 +271,7 @@
     "sell_at_market": 1,
     "check_the_time": 2,
     "work_shift_at_cafe": 12,
-    "browse_the_shelves": 40,
+    "browse_the_shelves": 41,
     "tinker_with_inventions_at_swamp_noodle_t": 13,
     "tinker_with_inventions": 3,
     "tinker_with_inventions_at_swam": 2,
@@ -287,7 +287,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T22:49:20.460Z",
+  "nextThinkAt": "2026-11-30T22:53:20.838Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -307,22 +307,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T20:23:15.341Z",
-      "when": "Monday 20:23",
-      "situation": "evening at cafe, needs energy 32 hunger 77 thirst 92 fun 99 social 100 curiosity 99 creativity 99",
-      "thought": "Gerald might have some great ideas or maybe even be willing to help plan this snack exchange!",
-      "activity": "work_shift_at_cafe",
-      "then": [
-        "nap"
-      ],
-      "why": "To chat with Gerald and gather his thoughts on the virtual snack exchange while earning some coins.",
-      "did": [
-        "worked a barista shift for Mabel: earned 22 coins (incl. 4 tip), now 139",
-        "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-11-30T20:27:16.546Z",
       "when": "Monday 20:27",
@@ -746,13 +730,27 @@
         "read \"Stevie Wonder\" (https://en.wikipedia.org/wiki/Stevie_Wonder) and learned: Oh my goo-goo goodness! It says his real name is Stevland Hardaway Morris – that's a *long* name for a swamp noodle like me!"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T22:49:20.838Z",
+      "when": "Monday 22:49",
+      "situation": "night at store, needs energy 11 hunger 71 thirst 65 fun 100 social 99 curiosity 100 creativity 98",
+      "thought": "I bet someone somewhere has done this before! Let me find out how they did it.",
+      "activity": "browse_the_shelves",
+      "then": [],
+      "why": "To find examples of successful virtual snack exchanges on the internet for inspiration and ideas.",
+      "did": [
+        "went to store",
+        "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
+      ],
+      "mood": 0.9
     }
   ],
   "schedule": [
     {
-      "activity": "browse_internet",
-      "place": "cafe",
-      "at": "2026-11-30T22:45:20.460Z"
+      "activity": "browse_the_shelves",
+      "place": "store",
+      "at": "2026-11-30T22:49:20.838Z"
     }
   ],
   "inventory": {
@@ -931,7 +929,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T22:45:20.460Z"
+    "checked": "2026-11-30T22:49:20.838Z"
   },
   "projects": [
     {
@@ -1034,7 +1032,7 @@
     "code": 53,
     "desc": "drizzle",
     "kind": "rain",
-    "at": "2026-11-30T22:45:20.591Z",
+    "at": "2026-11-30T22:49:20.969Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T21:30:29.535Z",
@@ -1204,6 +1202,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T22:49:20.838Z",
+      "text": "Hmm... what kind of snacks do people usually share? Maybe there are some fun and unique recipes out there. I need to learn before my own event!",
+      "focus": "Find websites or platforms where people share their food experiences online."
+    },
+    {
       "at": "2026-11-30T22:45:20.460Z",
       "text": "I need to find some inspiration. There might be a whole community out there eager to share their snacks too!",
       "focus": "Search for 'virtual snack exchange' and 'online food sharing communities'"
@@ -1227,11 +1230,6 @@
       "at": "2026-11-30T22:18:13.915Z",
       "text": "I bet there are some amazing examples out there. Maybe I can even find tips for making it extra wobbly fun!",
       "focus": "Find examples of successful virtual snack exchanges on the internet"
-    },
-    {
-      "at": "2026-11-30T22:14:05.720Z",
-      "text": "If someone else has done this, they must have some clever tricks up their sleeve. Maybe I can learn from them!",
-      "focus": "Research different types of online events to better understand how to organize a successful one."
     }
   ],
   "secondThoughts": [
