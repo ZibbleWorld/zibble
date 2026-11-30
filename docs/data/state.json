@@ -1,17 +1,17 @@
 {
   "v": 1,
-  "tick": 126,
-  "lastTick": "2026-11-30T08:12:13.329Z",
-  "location": "cafe",
-  "activity": "browse_internet",
-  "thought": "Time to finish sending out the invitations for the Virtual Snack Exchange and make sure every noodle-friend knows about it!",
+  "tick": 127,
+  "lastTick": "2026-11-30T08:16:09.895Z",
+  "location": "home",
+  "activity": "cook_and_eat",
+  "thought": "I just finished my barista shift! Those coins are warm and shiny in my little hands now!",
   "feeling": {
     "mood": 1,
-    "words": "excited, productive"
+    "words": "happy and full"
   },
   "needs": {
-    "energy": 28,
-    "hunger": 80,
+    "energy": 34,
+    "hunger": 100,
     "fun": 100,
     "social": 100,
     "curiosity": 100,
@@ -19,6 +19,17 @@
     "thirst": 78
   },
   "recent": [
+    {
+      "at": "2026-11-30T08:16:09.895Z",
+      "when": "Monday 08:16",
+      "did": "cook and eat at home",
+      "why": "It's early morning, time to nourish myself before the day starts."
+    },
+    {
+      "at": "2026-11-30T08:16:09.895Z",
+      "when": "Monday 08:16",
+      "did": "cooked and ate sardine (+15 hunger)"
+    },
     {
       "at": "2026-11-30T08:12:13.329Z",
       "when": "Monday 08:12",
@@ -223,17 +234,6 @@
       "when": "Monday 07:10",
       "did": "went to cafe",
       "why": "I need to draft my invitation for the Virtual Snack Exchange on the Wobbleton Website before I forget how words are spelled! Also, the Cafe is open and I have zero coins. I must learn from history while earning snacks!"
-    },
-    {
-      "at": "2026-11-30T07:02:19.369Z",
-      "when": "Monday 07:02",
-      "did": "pick vegetables at garden",
-      "why": "The radishes are 100% grown! I must eat them before they vanish into the ether. Snacks first, questions later!"
-    },
-    {
-      "at": "2026-11-30T07:02:19.369Z",
-      "when": "Monday 07:02",
-      "did": "harvested 2 radish, 2 radish, 2 radish into his bag"
     }
   ],
   "visitors": {
@@ -254,7 +254,7 @@
     "plant_seeds": 4,
     "drink_water": 4,
     "work_shift_at_snack_shack": 2,
-    "cook_and_eat": 33,
+    "cook_and_eat": 34,
     "talk_to_ducks": 14,
     "buy_for_town": 5,
     "pick_vegetables": 2,
@@ -265,11 +265,11 @@
     "work_shift_at_cafe": 4,
     "browse_the_shelves": 2
   },
-  "intervalMin": 4,
+  "intervalMin": 5,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T08:16:13.329Z",
+  "nextThinkAt": "2026-11-30T08:21:09.895Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -285,26 +285,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T04:21:52.960Z",
-      "when": "Monday 04:21",
-      "situation": "the middle of the night at dock, needs energy 85 hunger 87 thirst 53 fun 100 social 100 curiosity 100 creativity 100",
-      "thought": "Radishes are whispering 'no cooking' and I have zero coins! Time to fish like a pro!",
-      "activity": "go_fishing",
-      "then": [
-        "sell_at_market",
-        "plant_seeds"
-      ],
-      "why": "I am broke (0 coins) and my hunger is high. Fishing is free and earns food I can sell to make money for the Snack Exchange Event!",
-      "did": [
-        "talked with visitor ZibbleWorld",
-        "went fishing and caught: swordfish (into his bag)",
-        "sold 3 radish for 6 coins (now 6)",
-        "planted 3 plots of tomato (ripe in ~4h if kept watered)",
-        "got better at sell at market (level 1)"
-      ],
-      "mood": 0
-    },
     {
       "at": "2026-11-30T04:30:26.855Z",
       "when": "Monday 04:30",
@@ -752,18 +732,26 @@
         "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T08:16:09.895Z",
+      "when": "Monday 08:16",
+      "situation": "early morning at home, needs energy 34 hunger 100 thirst 78 fun 100 social 100 curiosity 100 creativity 99",
+      "thought": "I just finished my barista shift! Those coins are warm and shiny in my little hands now!",
+      "activity": "cook_and_eat",
+      "then": [],
+      "why": "It's early morning, time to nourish myself before the day starts.",
+      "did": [
+        "cooked and ate sardine (+15 hunger)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "browse_internet",
-      "place": "cafe",
-      "at": "2026-11-30T08:12:13.329Z"
-    },
-    {
-      "activity": "nap",
+      "activity": "cook_and_eat",
       "place": "home",
-      "at": "2026-11-30T08:14:13.329Z"
+      "at": "2026-11-30T08:16:09.895Z"
     }
   ],
   "inventory": {
@@ -783,9 +771,9 @@
       "radish": 7
     },
     "harvests": 2,
-    "meals_cooked": 19,
+    "meals_cooked": 20,
     "fish": {
-      "sardine": 2,
+      "sardine": 1,
       "old boot": 1
     }
   },
@@ -810,7 +798,7 @@
     "browse_the_shelves level 1"
   ],
   "coins": 67,
-  "health": 99,
+  "health": 100,
   "faints": 0,
   "danger": [],
   "github": {
@@ -864,7 +852,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T08:06:12Z",
+        "updated": "2026-11-30T08:15:24Z",
         "stars": 1
       },
       {
@@ -908,7 +896,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T08:12:13.329Z"
+    "checked": "2026-11-30T08:16:09.895Z"
   },
   "projects": [
     {
@@ -987,12 +975,12 @@
     "code": 1,
     "desc": "mostly clear",
     "kind": "clear",
-    "at": "2026-11-30T08:12:13.422Z",
+    "at": "2026-11-30T08:16:09.998Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T07:39:41.648Z",
   "lastProfileEdit": "2026-11-29T21:58:43.785Z",
-  "onBreak": false,
+  "onBreak": true,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1157,6 +1145,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T08:16:09.895Z",
+      "text": "Ahem! Time for a little snack to keep me energized. Let me name this one... Spicy Radish Delight!",
+      "focus": "crafting the invitation text for the Virtual Snack Exchange"
+    },
+    {
       "at": "2026-11-30T08:12:13.329Z",
       "text": "I just need to type fast and make sure I spell everything right. Can't let anyone miss out on this snack-tastic adventure!",
       "focus": "Finalizing the invite text for the Virtual Snack Exchange"
@@ -1180,11 +1173,6 @@
       "at": "2026-11-30T07:54:44.157Z",
       "text": "I just finished my barista shift! Those coins are warm and shiny in my bag. The invite is ready to zoom out into the digital ether! Time to send it off and see who joins me for this tasty adventure!",
       "focus": "Find the digital stones for the Wobbleton Website."
-    },
-    {
-      "at": "2026-11-30T07:48:12.749Z",
-      "text": "I can't wait to see who will join me for this snack-filled adventure! Maybe they'll have some neat recipes to share too. Let's do this, Zibble!",
-      "focus": "Finish sending out the invitations for the Virtual Snack Exchange."
     }
   ],
   "secondThoughts": [
