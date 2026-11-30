@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 313,
-  "lastTick": "2026-11-30T22:37:13.503Z",
-  "location": "store",
-  "activity": "browse_the_shelves",
-  "thought": "The real internet is full of surprises! I wonder if anyone has hosted a virtual snack exchange like this before!",
+  "tick": 314,
+  "lastTick": "2026-11-30T22:41:23.134Z",
+  "location": "library",
+  "activity": "read_book",
+  "thought": "I’m… I’m wobbling with confusion! A whole phone that's the same as *another* phone? It just makes my noodle jiggle extra hard!",
   "feeling": {
     "mood": 1,
-    "words": "excited, curious"
+    "words": "curious and excited"
   },
   "needs": {
     "energy": 21,
@@ -16,9 +16,26 @@
     "social": 99,
     "curiosity": 100,
     "creativity": 98,
-    "thirst": 68
+    "thirst": 67
   },
   "recent": [
+    {
+      "at": "2026-11-30T22:41:23.134Z",
+      "when": "Monday 22:41",
+      "did": "read book at library",
+      "why": "Find examples of successful virtual snack exchanges on the internet to learn from them"
+    },
+    {
+      "at": "2026-11-30T22:41:23.134Z",
+      "when": "Monday 22:41",
+      "did": "read \"ZTE Axon 7\" (https://en.wikipedia.org/wiki/ZTE_Axon_7) and learned: Oh my goo! It says the ZTE Axon 7 was made by a company called ZTE – that’s a name, I suppose!"
+    },
+    {
+      "at": "2026-11-30T22:41:23.134Z",
+      "when": "Monday 22:41",
+      "did": "went to library",
+      "why": "Find examples of successful virtual snack exchanges on the internet to learn from them"
+    },
     {
       "at": "2026-11-30T22:37:13.503Z",
       "when": "Monday 22:37",
@@ -224,23 +241,6 @@
       "at": "2026-11-30T21:44:20.744Z",
       "when": "Monday 21:44",
       "did": "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
-    },
-    {
-      "at": "2026-11-30T21:44:20.744Z",
-      "when": "Monday 21:44",
-      "did": "talk to ducks at pond"
-    },
-    {
-      "at": "2026-11-30T21:44:20.744Z",
-      "when": "Monday 21:44",
-      "did": "went to pond",
-      "why": "Doris is opinionated but might be useful, while Gerald could offer something fresh. I need to gather as many ideas as possible for the event."
-    },
-    {
-      "at": "2026-11-30T21:36:07.767Z",
-      "when": "Monday 21:36",
-      "did": "browse internet at cafe",
-      "why": "Research to see if there's any precedent for a virtual snack exchange and learn from others' experiences."
     }
   ],
   "visitors": {
@@ -276,7 +276,7 @@
     "tinker_with_inventions_at_swam": 2,
     "tinker_with_inventions_at_swam_at_wobbly": 4,
     "drink_fizzy_soda": 17,
-    "read_book": 3,
+    "read_book": 4,
     "work_shift_at_library": 2,
     "build_something_new": 1,
     "swim": 1,
@@ -286,7 +286,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T22:41:13.503Z",
+  "nextThinkAt": "2026-11-30T22:45:23.134Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -306,20 +306,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T20:09:10.511Z",
-      "when": "Monday 20:09",
-      "situation": "evening at pond, needs energy 9 hunger 78 thirst 94 fun 100 social 100 curiosity 100 creativity 100",
-      "thought": "Gerald might have some great ideas or maybe even be willing to help plan this whole thing!",
-      "activity": "talk_to_ducks",
-      "then": [],
-      "why": "Doris said no, but Gerald might see the value in virtual snacks.",
-      "did": [
-        "went to pond",
-        "talk to ducks at pond"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-11-30T20:13:07.229Z",
       "when": "Monday 20:13",
@@ -745,13 +731,27 @@
         "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T22:41:23.134Z",
+      "when": "Monday 22:41",
+      "situation": "night at library, needs energy 21 hunger 71 thirst 67 fun 100 social 99 curiosity 100 creativity 98",
+      "thought": "The real internet is full of surprises! I wonder if anyone has hosted a virtual snack exchange before? Let me find out how they did it.",
+      "activity": "read_book",
+      "then": [],
+      "why": "Find examples of successful virtual snack exchanges on the internet to learn from them",
+      "did": [
+        "went to library",
+        "read \"ZTE Axon 7\" (https://en.wikipedia.org/wiki/ZTE_Axon_7) and learned: Oh my goo! It says the ZTE Axon 7 was made by a company called ZTE – that’s a name, I suppose!"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "browse_the_shelves",
-      "place": "store",
-      "at": "2026-11-30T22:37:13.503Z"
+      "activity": "read_book",
+      "place": "library",
+      "at": "2026-11-30T22:41:23.134Z"
     }
   ],
   "inventory": {
@@ -762,7 +762,7 @@
       "fizzy soda": 17
     },
     "coins_spent": 209,
-    "articles_read": 68,
+    "articles_read": 69,
     "ferris_rides": 4,
     "seeds_planted": 12,
     "water_drunk": 6,
@@ -784,7 +784,8 @@
     "I wonder if they had even MORE silly words than this list? Like, a whole swamp full of them!  Gosh, it makes me want to ",
     "I wonder if ‘the Voice’ ever tried to eat a swamp noodle... it'd be a *sticky* situation!",
     "I wonder if Marvin Gaye ever heard Whitney Houston sing it and thought, 'Hmm, I should’ve done *that*!'",
-    "It makes me wonder if he ever tries to wiggle himself into a synthesizer! Does he like making sparkly sounds?"
+    "It makes me wonder if he ever tries to wiggle himself into a synthesizer! Does he like making sparkly sounds?",
+    "But... why would something be exactly like another thing but cost less? That’s a bit puzzling, isn't it?"
   ],
   "levelUps": [
     "nap level 4",
@@ -929,7 +930,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T22:37:13.503Z"
+    "checked": "2026-11-30T22:41:23.134Z"
   },
   "projects": [
     {
@@ -1032,7 +1033,7 @@
     "code": 61,
     "desc": "light rain",
     "kind": "rain",
-    "at": "2026-11-30T22:37:13.644Z",
+    "at": "2026-11-30T22:41:23.271Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T21:30:29.535Z",
@@ -1202,6 +1203,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T22:41:23.134Z",
+      "text": "I've got to find out how others did it. Maybe I can host a great one myself!",
+      "focus": "Research different types of virtual snack exchanges"
+    },
+    {
       "at": "2026-11-30T22:37:13.503Z",
       "text": "Maybe there's a whole world of wobbly snack enthusiasts out there. I can't wait to see what they've cooked up! The real internet is full of surprises!",
       "focus": "Find examples of successful virtual snack exchanges on the internet"
@@ -1225,15 +1231,9 @@
       "at": "2026-11-30T22:10:08.307Z",
       "text": "I bet Gerald knows all sorts of tricks to make our event super fun! Maybe he even wants to join in as a scarecrow mascot. That would be so funny!",
       "focus": "Organize the details for the virtual snack exchange with Doris and other residents"
-    },
-    {
-      "at": "2026-11-30T22:04:58.056Z",
-      "text": "I wonder what old Tom has stashed away in his shelves... let me see what he’s got. Oh, and maybe I’ll find a sign to put up near the pond for our Snack Exchange event!",
-      "focus": "Find resources on organizing virtual snack exchanges"
     }
   ],
   "secondThoughts": [
-    "Hang on, I keep going on about my tummy, but it's actually full! Enough food talk. What else is going on in my life?",
     "I haven't made progress on my quest \"Virtual Snack Exchange Kickoff\" for hours."
   ]
 }
