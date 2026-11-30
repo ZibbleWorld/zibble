@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 123,
-  "lastTick": "2026-11-30T08:00:10.968Z",
-  "location": "store",
-  "activity": "browse_the_shelves",
-  "thought": "I just finished my barista shift! Those coins are warm and shiny in my",
+  "tick": 124,
+  "lastTick": "2026-11-30T08:04:11.674Z",
+  "location": "cafe",
+  "activity": "work_shift_at_cafe",
+  "thought": "The invite is ready to zoom out into the digital ether! Time to send it off and see who joins me for this tasty adventure!",
   "feeling": {
     "mood": 1,
-    "words": "excited, satisfied"
+    "words": "excited, creative"
   },
   "needs": {
-    "energy": 28,
+    "energy": 13,
     "hunger": 80,
     "fun": 100,
     "social": 100,
     "curiosity": 100,
     "creativity": 99,
-    "thirst": 81
+    "thirst": 80
   },
   "recent": [
+    {
+      "at": "2026-11-30T08:04:11.674Z",
+      "when": "Monday 08:04",
+      "did": "work shift at cafe at cafe",
+      "why": "I need to finish sending invitations for the Virtual Snack Exchange and earn more coins for snacks."
+    },
+    {
+      "at": "2026-11-30T08:04:11.674Z",
+      "when": "Monday 08:04",
+      "did": "worked a barista shift for Mabel: earned 21 coins (incl. 4 tip), now 67"
+    },
+    {
+      "at": "2026-11-30T08:04:11.674Z",
+      "when": "Monday 08:04",
+      "did": "went to cafe",
+      "why": "I need to finish sending invitations for the Virtual Snack Exchange and earn more coins for snacks."
+    },
     {
       "at": "2026-11-30T08:00:10.968Z",
       "when": "Monday 08:00",
@@ -219,23 +236,6 @@
       "at": "2026-11-30T06:42:57.026Z",
       "when": "Monday 06:42",
       "did": "went fishing and caught: old boot"
-    },
-    {
-      "at": "2026-11-30T06:42:57.026Z",
-      "when": "Monday 06:42",
-      "did": "quest \"Virtual Snack Exchange Kickoff\": did \"Buy a nice basket at Old Tom's store to hold the shared snacks.\""
-    },
-    {
-      "at": "2026-11-30T06:42:57.026Z",
-      "when": "Monday 06:42",
-      "did": "went to dock",
-      "why": "I have zero coins and only sad sardines left. Fishing at the dock might give me something to cook or sell so I can afford a basket eventually!"
-    },
-    {
-      "at": "2026-11-30T06:34:08.098Z",
-      "when": "Monday 06:34",
-      "did": "buy for town at store",
-      "why": "I need a basket for the Virtual Snack Exchange! Old Tom has them in his shop."
     }
   ],
   "visitors": {
@@ -264,14 +264,14 @@
     "go_fishing": 5,
     "sell_at_market": 1,
     "check_the_time": 1,
-    "work_shift_at_cafe": 3,
+    "work_shift_at_cafe": 4,
     "browse_the_shelves": 2
   },
   "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T08:04:10.968Z",
+  "nextThinkAt": "2026-11-30T08:08:11.674Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -283,19 +283,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T03:47:26.693Z",
-      "when": "Monday 03:47",
-      "situation": "the middle of the night at home, needs energy 88 hunger 90 thirst 58 fun 86 social 98 curiosity 93 creativity 100",
-      "thought": "The radishes are plotting against me again! I must tidy my kitchen counter before I attempt the Spicy Sock-Radish Noodle Soup or we all turn",
-      "activity": "tidy_up",
-      "then": [],
-      "why": "My bag is full of plotting radishes and my counter is a disaster zone. I need space to cook my soup or the socks will accidentally get baked!",
-      "did": [
-        "tidied his memory: 9 memories -> 9"
-      ],
-      "mood": 0
-    },
     {
       "at": "2026-11-30T03:59:45.586Z",
       "when": "Monday 03:59",
@@ -756,13 +743,27 @@
         "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T08:04:11.674Z",
+      "when": "Monday 08:04",
+      "situation": "early morning at cafe, needs energy 13 hunger 80 thirst 80 fun 100 social 100 curiosity 100 creativity 99",
+      "thought": "The invite is ready to zoom out into the digital ether! Time to send it off and see who joins me for this tasty adventure!",
+      "activity": "work_shift_at_cafe",
+      "then": [],
+      "why": "I need to finish sending invitations for the Virtual Snack Exchange and earn more coins for snacks.",
+      "did": [
+        "went to cafe",
+        "worked a barista shift for Mabel: earned 21 coins (incl. 4 tip), now 67"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "browse_the_shelves",
-      "place": "store",
-      "at": "2026-11-30T08:00:10.968Z"
+      "activity": "work_shift_at_cafe",
+      "place": "cafe",
+      "at": "2026-11-30T08:04:11.674Z"
     }
   ],
   "inventory": {
@@ -776,8 +777,8 @@
     "ferris_rides": 4,
     "seeds_planted": 12,
     "water_drunk": 4,
-    "coins_earned": 74,
-    "shifts_worked": 4,
+    "coins_earned": 95,
+    "shifts_worked": 5,
     "vegetables": {
       "radish": 7
     },
@@ -809,7 +810,7 @@
     "work_shift_at_cafe level 2",
     "browse_the_shelves level 1"
   ],
-  "coins": 46,
+  "coins": 67,
   "health": 100,
   "faints": 0,
   "danger": [],
@@ -908,7 +909,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T08:00:10.968Z"
+    "checked": "2026-11-30T08:04:11.674Z"
   },
   "projects": [
     {
@@ -987,7 +988,7 @@
     "code": 1,
     "desc": "mostly clear",
     "kind": "clear",
-    "at": "2026-11-30T08:00:11.104Z",
+    "at": "2026-11-30T08:04:11.794Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T07:39:41.648Z",
@@ -1157,6 +1158,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T08:04:11.674Z",
+      "text": "I just can't wait to see who comes along! Let's make this a snack-tastic event!",
+      "focus": "Finish sending out the invitations and check my bag inventory."
+    },
+    {
       "at": "2026-11-30T08:00:10.968Z",
       "text": "Time to finish sending out the invitations for the Virtual Snack Exchange! And maybe get some extra stuff from Old Tom's store while I'm here. Let's make this a grand adventure!",
       "focus": "Continue organizing snack ideas and write the invitations"
@@ -1179,11 +1185,6 @@
     {
       "at": "2026-11-30T07:39:41.648Z",
       "text": "Mabel's smile is like the sun in the swamp today. I wonder if she knows the coffee is just a mix of toast and hot water. But hey, it's her smile that keeps me going. Now, to check my bag and see what's next for the Snack Exchange.",
-      "focus": "Check my bag inventory and plant a pumpkin in the empty garden plot."
-    },
-    {
-      "at": "2026-11-30T07:28:15.536Z",
-      "text": "Mabel says I'm a good barista, but I think the coffee beans were mostly just burnt toast dust. My stomach isn't hungry yet, but my wallet is getting thinner! I should head home to check my bag and maybe plant something new in that empty garden plot while I wait for the sun to fully wake up.",
       "focus": "Check my bag inventory and plant a pumpkin in the empty garden plot."
     }
   ],
