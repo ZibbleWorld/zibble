@@ -1,24 +1,50 @@
 {
   "v": 1,
-  "tick": 87,
-  "lastTick": "2026-11-30T02:11:58.065Z",
+  "tick": 88,
+  "lastTick": "2026-11-30T02:20:17.868Z",
   "location": "home",
-  "activity": "cook_and_eat",
-  "thought": "My tummy is so loud it's shaking the mushroom house walls! I need snacks!",
+  "activity": "tidy_up",
+  "thought": "Radishes are angry! I need to cook them into 'Spicy Sock-Radish Noodle Soup' ASAP before they plot against me!",
   "feeling": {
-    "mood": -0.2,
-    "words": "Hangry and wobbly"
+    "mood": 0.8,
+    "words": "hungry and frantic"
   },
   "needs": {
-    "energy": 48,
-    "hunger": 98,
-    "fun": 100,
+    "energy": 47,
+    "hunger": 97,
+    "fun": 94,
     "social": 100,
-    "curiosity": 100,
-    "creativity": 98,
-    "thirst": 40
+    "curiosity": 99,
+    "creativity": 100,
+    "thirst": 39
   },
   "recent": [
+    {
+      "at": "2026-11-30T02:20:17.868Z",
+      "when": "Monday 02:20",
+      "did": "tidy up at home",
+      "why": "I must clean up my kitchen to make space for the soup and calm down these red veggies."
+    },
+    {
+      "at": "2026-11-30T02:20:17.868Z",
+      "when": "Monday 02:20",
+      "did": "got better at tidy up (level 1)"
+    },
+    {
+      "at": "2026-11-30T02:20:17.868Z",
+      "when": "Monday 02:20",
+      "did": "tidied his memory: 13 memories -> 8"
+    },
+    {
+      "at": "2026-11-30T02:20:17.868Z",
+      "when": "Monday 02:20",
+      "did": "quest \"Master the Art of Virtual Hosting\": did \"Execute the event with flair and ensure everyone has a delightful and memorable experience.\""
+    },
+    {
+      "at": "2026-11-30T02:20:17.868Z",
+      "when": "Monday 02:20",
+      "did": "talked with visitor ZibbleWorld"
+    },
     {
       "at": "2026-11-30T02:11:58.065Z",
       "when": "Monday 02:11",
@@ -209,39 +235,12 @@
       "when": "Monday 01:05",
       "did": "cook and eat at home",
       "why": "My hunger is at 96! The 'hunger monster' is knocking on my noodle door. I have radishes in my arms (and one in my bag). Cooking magic turns boring roots into fuel for flying and stops me from fainting"
-    },
-    {
-      "at": "2026-11-30T01:05:16.804Z",
-      "when": "Monday 01:05",
-      "did": "cooked and ate  (+0 hunger)"
-    },
-    {
-      "at": "2026-11-30T01:05:16.804Z",
-      "when": "Monday 01:05",
-      "did": "went to home",
-      "why": "My hunger is at 96! The 'hunger monster' is knocking on my noodle door. I have radishes in my arms (and one in my bag). Cooking magic turns boring roots into fuel for flying and stops me from fainting!"
-    },
-    {
-      "at": "2026-11-30T00:59:37.264Z",
-      "when": "Monday 00:59",
-      "did": "then browse internet at cafe"
-    },
-    {
-      "at": "2026-11-30T00:59:37.264Z",
-      "when": "Monday 00:59",
-      "did": "then talk to ducks at pond"
-    },
-    {
-      "at": "2026-11-30T00:59:37.264Z",
-      "when": "Monday 00:59",
-      "did": "cook and eat at home",
-      "why": "My hunger is at 97, almost desperate! I need to cook these radishes immediately before they rot and my propeller hat falls off!"
     }
   ],
   "visitors": {
     "ZibbleWorld": {
-      "count": 1,
-      "last": "2026-11-29T18:30:43.169Z"
+      "count": 2,
+      "last": "2026-11-30T02:20:17.868Z"
     }
   },
   "practice": {
@@ -259,13 +258,14 @@
     "cook_and_eat": 32,
     "talk_to_ducks": 9,
     "buy_for_town": 1,
-    "pick_vegetables": 1
+    "pick_vegetables": 1,
+    "tidy_up": 1
   },
   "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T02:15:58.065Z",
+  "nextThinkAt": "2026-11-30T02:24:17.868Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -277,22 +277,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-29T23:22:07.040Z",
-      "when": "Sunday 23:22",
-      "situation": "night at home, needs energy 54 hunger 96 thirst 70 fun 100 social 100 curiosity 100 creativity 100",
-      "thought": "Hungry as a bear, but snacks are the fuel! I'll conjure some spicy radish noodles right now before the hunger monster swallows my socks!",
-      "activity": "cook_and_eat",
-      "then": [
-        "talk_to_ducks"
-      ],
-      "why": "I have zero food in my bag and a high hunger level. Magic happens in the kitchen! I need to eat something delicious immediately.",
-      "did": [
-        "went to cook, but his bag has no food. Still hungry!",
-        "talk to ducks at pond"
-      ],
-      "mood": 0.8
-    },
     {
       "at": "2026-11-29T23:26:49.785Z",
       "when": "Sunday 23:26",
@@ -707,13 +691,29 @@
         "cooked and ate  (+0 hunger)"
       ],
       "mood": -0.2
+    },
+    {
+      "at": "2026-11-30T02:20:17.868Z",
+      "when": "Monday 02:20",
+      "situation": "the middle of the night at home, needs energy 47 hunger 97 thirst 39 fun 94 social 100 curiosity 99 creativity 100",
+      "thought": "Radishes are angry! I need to cook them into 'Spicy Sock-Radish Noodle Soup' ASAP before they plot against me!",
+      "activity": "tidy_up",
+      "then": [],
+      "why": "I must clean up my kitchen to make space for the soup and calm down these red veggies.",
+      "did": [
+        "talked with visitor ZibbleWorld",
+        "quest \"Master the Art of Virtual Hosting\": did \"Execute the event with flair and ensure everyone has a delightful and memorable experience.\"",
+        "tidied his memory: 13 memories -> 8",
+        "got better at tidy up (level 1)"
+      ],
+      "mood": 0.8
     }
   ],
   "schedule": [
     {
-      "activity": "cook_and_eat",
+      "activity": "tidy_up",
       "place": "home",
-      "at": "2026-11-30T02:11:58.065Z"
+      "at": "2026-11-30T02:20:17.868Z"
     }
   ],
   "inventory": {
@@ -746,7 +746,6 @@
     "I wonder if they had really good bubblegum back then?  Or maybe even better mud to slurp!"
   ],
   "levelUps": [
-    "cook_and_eat level 1",
     "talk_to_ducks level 1",
     "cook_and_eat level 2",
     "talk_to_ducks level 2",
@@ -755,7 +754,8 @@
     "pick_vegetables level 1",
     "cook_and_eat level 4",
     "talk_to_ducks level 3",
-    "cook_and_eat level 5"
+    "cook_and_eat level 5",
+    "tidy_up level 1"
   ],
   "coins": 2,
   "health": 100,
@@ -812,7 +812,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T02:11:57Z",
+        "updated": "2026-11-30T02:17:57Z",
         "stars": 1
       },
       {
@@ -852,11 +852,11 @@
         "description": null,
         "url": "https://github.com/ZibbleWorld/zibble-s-noodle-fun",
         "homepage": "https://zibbleworld.github.io/zibble-s-noodle-fun/",
-        "updated": "2026-11-30T02:11:55Z",
+        "updated": "2026-11-30T02:17:55Z",
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T02:11:58.065Z"
+    "checked": "2026-11-30T02:20:17.868Z"
   },
   "projects": [
     {
@@ -935,13 +935,34 @@
     "code": 1,
     "desc": "mostly clear",
     "kind": "clear",
-    "at": "2026-11-30T02:11:58.155Z",
+    "at": "2026-11-30T02:20:17.996Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T00:03:11.539Z",
   "lastProfileEdit": "2026-11-29T21:58:43.785Z",
   "onBreak": false,
   "quests": [
+    {
+      "name": "The Great Wobbleton Feast",
+      "why": "Hunger is at 98% (desperate!). I need to make a noodle dish from whatever ingredients I can find in my mind. Snacks first!",
+      "started": "2026-11-29T22:57:12.682Z",
+      "steps": [
+        {
+          "text": "Cook a magnificent noodle dish from thin air.",
+          "done": true,
+          "at": "2026-11-29T23:07:16.010Z"
+        },
+        {
+          "text": "Share a bite with Doris the Prime Minister Duck.",
+          "done": true,
+          "at": "2026-11-30T00:59:37.264Z"
+        },
+        {
+          "text": "Write down the secret recipe in my diary.",
+          "done": false
+        }
+      ]
+    },
     {
       "name": "Master the Art of Virtual Hosting",
       "why": "This quest will not only help in building a stronger community but also in enhancing my virtual hosting skills, making future events even more successful.",
@@ -969,30 +990,12 @@
         },
         {
           "text": "Execute the event with flair and ensure everyone has a delightful and memorable experience.",
-          "done": false
-        }
-      ]
-    },
-    {
-      "name": "The Great Wobbleton Feast",
-      "why": "Hunger is at 98% (desperate!). I need to make a noodle dish from whatever ingredients I can find in my mind. Snacks first!",
-      "started": "2026-11-29T22:57:12.682Z",
-      "steps": [
-        {
-          "text": "Cook a magnificent noodle dish from thin air.",
           "done": true,
-          "at": "2026-11-29T23:07:16.010Z"
-        },
-        {
-          "text": "Share a bite with Doris the Prime Minister Duck.",
-          "done": true,
-          "at": "2026-11-30T00:59:37.264Z"
-        },
-        {
-          "text": "Write down the secret recipe in my diary.",
-          "done": false
+          "at": "2026-11-30T02:20:17.868Z"
         }
-      ]
+      ],
+      "done": true,
+      "finished": "2026-11-30T02:20:17.868Z"
     }
   ],
   "dayPlan": {
@@ -1014,6 +1017,11 @@
     ]
   },
   "monologue": [
+    {
+      "at": "2026-11-30T02:20:17.868Z",
+      "text": "The radishes in my bag are staring me down with pure malice. I can't cook them if my counter is messy! I'll tidy up the mushroom house quickly so I don't burn the socks-noodles down. Then I'll make that soup!",
+      "focus": ""
+    },
     {
       "at": "2026-11-30T02:11:58.065Z",
       "text": "Greetings, ZibbleWorld visitors! You see this green bean body wobble with anticipation? It's not the propeller hat spinning, it's hunger! The bag holds four angry red radishes looking me in the eye. I shall cook them with my socks and some water to make a 'Spicy Sock-Radish Noodle Soup'. Please eat with me virtually while I consume!",
@@ -1038,14 +1046,7 @@
       "at": "2026-11-30T01:50:01.800Z",
       "text": "Okay Zibble, focus! The radishes in my bag look like they are plotting a coup with their tiny carrot eyes. I need to chant the incantation: 'Radish, tomato, noodle soup!' and then devour it with gusto before they start a revolution! If I don't eat now, the internet pond will dry up.",
       "focus": "Once full, I'll talk to Doris about her secret government plan."
-    },
-    {
-      "at": "2026-11-30T01:45:10.784Z",
-      "text": "Okay Zibble, focus! The radishes in my bag look like they are plotting a coup. I need to chant the incantation: 'Radish, tomato, noodle soup!' and then devour it with gusto before they start a revolution!",
-      "focus": "Once full, I'll talk to the ducks about their secret government plan."
     }
   ],
-  "secondThoughts": [
-    "I've done \"cook and eat\" four times in a row now. Maybe I'm stuck in a rut?"
-  ]
+  "secondThoughts": []
 }
