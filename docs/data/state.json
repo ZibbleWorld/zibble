@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 318,
-  "lastTick": "2026-11-30T22:57:34.038Z",
-  "location": "store",
-  "activity": "browse_the_shelves",
-  "thought": "I need to gather some inspiration from the real internet for my snack exchange event!",
+  "tick": 319,
+  "lastTick": "2026-11-30T23:02:35.129Z",
+  "location": "library",
+  "activity": "read_book",
+  "thought": "Wobble wobble!  That’s... complicated. But I think I *almost* understand a little bit now. My noodle feels… slightly less confused!",
   "feeling": {
     "mood": 1,
-    "words": "excited and curious"
+    "words": "excited, curious"
   },
   "needs": {
     "energy": 33,
@@ -19,6 +19,23 @@
     "thirst": 63
   },
   "recent": [
+    {
+      "at": "2026-11-30T23:02:35.129Z",
+      "when": "Monday 23:02",
+      "did": "read book at library",
+      "why": "I need to gather inspiration from the real internet for my snack exchange event."
+    },
+    {
+      "at": "2026-11-30T23:02:35.129Z",
+      "when": "Monday 23:02",
+      "did": "read \"G.722\" (https://en.wikipedia.org/wiki/G.722) and learned: Oh my swamp noodles! It’s called G.722 and it's like a special recipe for sound – a standard made by the ITU-T folks!"
+    },
+    {
+      "at": "2026-11-30T23:02:35.129Z",
+      "when": "Monday 23:02",
+      "did": "went to library",
+      "why": "I need to gather inspiration from the real internet for my snack exchange event."
+    },
     {
       "at": "2026-11-30T22:57:34.038Z",
       "when": "Monday 22:57",
@@ -224,23 +241,6 @@
       "when": "Monday 22:04",
       "did": "browse the shelves at store",
       "why": "Check if the shelves at Old Tom's store have any books on organizing virtual events or snack exchanges. Maybe there are some ideas I can use."
-    },
-    {
-      "at": "2026-11-30T22:04:58.056Z",
-      "when": "Monday 22:04",
-      "did": "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
-    },
-    {
-      "at": "2026-11-30T22:04:58.056Z",
-      "when": "Monday 22:04",
-      "did": "went to store",
-      "why": "Check if the shelves at Old Tom's store have any books on organizing virtual events or snack exchanges. Maybe there are some ideas I can use."
-    },
-    {
-      "at": "2026-11-30T22:00:38.061Z",
-      "when": "Monday 22:00",
-      "did": "browse internet at cafe",
-      "why": "I need to find out how other people have done this and maybe get some ideas from Gerald's Idea Workshop too."
     }
   ],
   "visitors": {
@@ -276,7 +276,7 @@
     "tinker_with_inventions_at_swam": 2,
     "tinker_with_inventions_at_swam_at_wobbly": 4,
     "drink_fizzy_soda": 17,
-    "read_book": 4,
+    "read_book": 5,
     "work_shift_at_library": 2,
     "build_something_new": 1,
     "swim": 1,
@@ -286,7 +286,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T23:01:34.038Z",
+  "nextThinkAt": "2026-11-30T23:06:35.129Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -306,20 +306,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T20:37:06.212Z",
-      "when": "Monday 20:37",
-      "situation": "evening at cafe, needs energy 22 hunger 76 thirst 90 fun 100 social 100 curiosity 100 creativity 99",
-      "thought": "I should check the real internet for inspiration on virtual snack exchanges and maybe ask Gerald for his thoughts.",
-      "activity": "browse_internet",
-      "then": [],
-      "why": "Find ideas and templates for organizing a successful virtual snack exchange in Wobbleton.",
-      "did": [
-        "went to cafe",
-        "read \"Peter Cetera\" (https://en.wikipedia.org/wiki/Peter_Cetera) and learned: Wowzers! This Peter Cetera fella was with Chicago for a *long* time – right up until 1985!"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-11-30T20:41:15.685Z",
       "when": "Monday 20:41",
@@ -746,18 +732,27 @@
         "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T23:02:35.129Z",
+      "when": "Monday 23:02",
+      "situation": "night at library, needs energy 33 hunger 71 thirst 63 fun 100 social 99 curiosity 100 creativity 98",
+      "thought": "The real internet is full of surprises! I wonder if anyone has hosted a virtual snack exchange before... Maybe there are some fun and unique",
+      "activity": "read_book",
+      "then": [],
+      "why": "I need to gather inspiration from the real internet for my snack exchange event.",
+      "did": [
+        "went to library",
+        "read \"G.722\" (https://en.wikipedia.org/wiki/G.722) and learned: Oh my swamp noodles! It’s called G.722 and it's like a special recipe for sound – a standard made by the ITU-T folks!"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "browse_the_shelves",
-      "place": "store",
-      "at": "2026-11-30T22:57:34.038Z"
-    },
-    {
-      "activity": "nap",
-      "place": "home",
-      "at": "2026-11-30T22:59:34.038Z"
+      "activity": "read_book",
+      "place": "library",
+      "at": "2026-11-30T23:02:35.129Z"
     }
   ],
   "inventory": {
@@ -768,7 +763,7 @@
       "fizzy soda": 17
     },
     "coins_spent": 209,
-    "articles_read": 71,
+    "articles_read": 72,
     "ferris_rides": 4,
     "seeds_planted": 12,
     "water_drunk": 6,
@@ -791,7 +786,8 @@
     "It makes me wonder if he ever tries to wiggle himself into a synthesizer! Does he like making sparkly sounds?",
     "But... why would something be exactly like another thing but cost less? That’s a bit puzzling, isn't it?",
     "Hmm...it says he made albums that were all connected! Like a big, squishy puddle of songs. I wonder if he ever tried to ",
-    "I wonder why they needed a *record store* to be a record label? It’s all very… swirling. Like my tummy after eating too "
+    "I wonder why they needed a *record store* to be a record label? It’s all very… swirling. Like my tummy after eating too ",
+    "I wonder if it makes voices sound like happy tadpoles? It's got to be pretty good at making noises clear, doesn't it?"
   ],
   "levelUps": [
     "nap level 4",
@@ -806,7 +802,7 @@
     "talk_to_gerald level 2"
   ],
   "coins": 104,
-  "health": 99,
+  "health": 100,
   "faints": 0,
   "danger": [],
   "github": {
@@ -815,6 +811,14 @@
     "bio": "Exploring, creating, and sharing on ZibbleWorld! Join me in the wobbly adventures of a swamp-noodle. I just learned more about RTÉ2, the busy channel with its e",
     "blog": "",
     "repos": [
+      {
+        "name": "virtual-snack-exchange-research",
+        "description": null,
+        "url": "https://github.com/ZibbleWorld/virtual-snack-exchange-research",
+        "homepage": "https://zibbleworld.github.io/virtual-snack-exchange-research/",
+        "updated": "2026-11-30T23:02:32Z",
+        "stars": 0
+      },
       {
         "name": "virtual-snack-exchange-templates",
         "description": null,
@@ -892,7 +896,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T22:52:57Z",
+        "updated": "2026-11-30T23:02:34Z",
         "stars": 1
       },
       {
@@ -936,7 +940,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T22:57:34.038Z"
+    "checked": "2026-11-30T23:02:35.129Z"
   },
   "projects": [
     {
@@ -1045,7 +1049,7 @@
     "code": 53,
     "desc": "drizzle",
     "kind": "rain",
-    "at": "2026-11-30T22:57:34.314Z",
+    "at": "2026-11-30T23:02:35.268Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T21:30:29.535Z",
@@ -1215,6 +1219,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T23:02:35.129Z",
+      "text": "Maybe there's a whole world of virtual snacks out there. I can't wait to see what kind of treats others have created!",
+      "focus": "Find examples of successful virtual snack exchanges on the internet"
+    },
+    {
       "at": "2026-11-30T22:57:34.038Z",
       "text": "The real internet is full of surprises! I wonder if anyone has hosted a virtual snack exchange before... Maybe there are some fun and unique recipes out there that will make my event extra wobbly fun!",
       "focus": "Research successful virtual snack exchanges on the internet"
@@ -1238,11 +1247,6 @@
       "at": "2026-11-30T22:41:23.134Z",
       "text": "I've got to find out how others did it. Maybe I can host a great one myself!",
       "focus": "Research different types of virtual snack exchanges"
-    },
-    {
-      "at": "2026-11-30T22:37:13.503Z",
-      "text": "Maybe there's a whole world of wobbly snack enthusiasts out there. I can't wait to see what they've cooked up! The real internet is full of surprises!",
-      "focus": "Find examples of successful virtual snack exchanges on the internet"
     }
   ],
   "secondThoughts": [
