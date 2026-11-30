@@ -915,12 +915,13 @@ You can't delete things or change the main Wobbleton repo; that's fine.` : ""}`;
 async function askPlan(messages, schema = PLAN_SCHEMA, purpose = "plan") {
   const t = Date.now();
   step("think", `asking his brain: ${purpose}`);
-  const model = FAST_MODEL && /^(talk|learn)/.test(purpose) ? FAST_MODEL : MODEL;
+  let model = FAST_MODEL && /^(talk|learn)/.test(purpose) ? FAST_MODEL : MODEL;
+  let temperature = 0.8;
   // deep thinking only for his nightly reflection (time doesn't matter then); everyday thoughts stay quick
   const deep = /reflection/.test(purpose);
   // cap how much he writes per answer so a huge website can't stall him for half an hour.
   // Uses ollamaStream (plain node:http): no 5-minute "no reply yet" limit like fetch() has.
-  const request = (withThink) => ({ model, messages, format: schema, stream: true, ...(withThink ? { think: deep } : {}), options: { num_ctx: 8192, temperature: 0.8, num_predict: /website/.test(purpose) ? 3000 : /learn/.test(purpose) ? 500 : deep ? 2500 : 2200 } });
+  const request = (withThink) => ({ model, messages, format: schema, stream: true, ...(withThink ? { think: deep } : {}), options: { num_ctx: 8192, temperature, repeat_penalty: 1.1, num_predict: /website/.test(purpose) ? 3000 : /learn/.test(purpose) ? 500 : deep ? 2500 : 2200 } });
   let content = "", body = {};
   const read = async (withThink) => {
     content = ""; body = {};
@@ -932,9 +933,15 @@ async function askPlan(messages, schema = PLAN_SCHEMA, purpose = "plan") {
   };
   try { await read(thinkFlagWorks); }
   catch (e) {
-    if (!(thinkFlagWorks && /think/i.test(e.body || e.message))) throw e;
-    thinkFlagWorks = false; // this brain has no thinking mode: just ask normally
-    await read(false);
+    if (thinkFlagWorks && /think/i.test(e.body || e.message)) {
+      thinkFlagWorks = false; // this brain has no thinking mode: just ask normally
+      await read(false);
+    } else if (/repeat/i.test(e.body || e.message)) {
+      // his brain got stuck saying the same thing over and over: shake it up and try once more with his main brain
+      step("think", `${purpose}: got stuck repeating itself, trying again`);
+      model = MODEL; temperature = 1.0;
+      await read(thinkFlagWorks);
+    } else throw e;
   }
   // real performance numbers from the brain server (durations are in nanoseconds)
   const evalS = (body.eval_duration || 0) / 1e9, promptS = (body.prompt_eval_duration || 0) / 1e9;
