@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 190,
-  "lastTick": "2026-11-30T12:54:10.805Z",
-  "location": "store",
-  "activity": "browse_the_shelves",
-  "thought": "Alright, let's get this energy boost first before trying to convince Doris that virtual snacks are just as real and fun as traditional ones.",
+  "tick": 191,
+  "lastTick": "2026-11-30T12:59:10.143Z",
+  "location": "cafe",
+  "activity": "drink_fizzy_soda",
+  "thought": "Fizzy soda will help me think clearly about the virtual snack exchange.",
   "feeling": {
     "mood": 1,
-    "words": "energetic, ready"
+    "words": "focused and excited"
   },
   "needs": {
-    "energy": 21,
+    "energy": 27,
     "hunger": 92,
     "fun": 100,
     "social": 99,
     "curiosity": 100,
     "creativity": 99,
-    "thirst": 97
+    "thirst": 100
   },
   "recent": [
+    {
+      "at": "2026-11-30T12:59:10.143Z",
+      "when": "Monday 12:59",
+      "did": "drink fizzy soda at cafe",
+      "why": "To clear my mind for planning the Virtual Snack Exchange event."
+    },
+    {
+      "at": "2026-11-30T12:59:10.143Z",
+      "when": "Monday 12:59",
+      "did": "paid 3 coins for fizzy soda (120 coins left)"
+    },
+    {
+      "at": "2026-11-30T12:59:10.143Z",
+      "when": "Monday 12:59",
+      "did": "went to cafe",
+      "why": "To clear my mind for planning the Virtual Snack Exchange event."
+    },
     {
       "at": "2026-11-30T12:54:10.805Z",
       "when": "Monday 12:54",
@@ -221,23 +238,6 @@
       "at": "2026-11-30T11:50:39.346Z",
       "when": "Monday 11:50",
       "did": "drank cool pond water (free!)"
-    },
-    {
-      "at": "2026-11-30T11:50:39.346Z",
-      "when": "Monday 11:50",
-      "did": "went to pond",
-      "why": "To replenish my energy before approaching Doris with the idea of virtual snacks."
-    },
-    {
-      "at": "2026-11-30T11:46:40.959Z",
-      "when": "Monday 11:46",
-      "did": "tinker with inventions at swamp noodle t at swamp_noodle_tower",
-      "why": "I want to create a unique snack dispenser for the event that can change colors based on emotions or play silly sounds when you take a snack."
-    },
-    {
-      "at": "2026-11-30T11:46:40.959Z",
-      "when": "Monday 11:46",
-      "did": "did \"tinker with inventions at swamp noodle t\" at swamp_noodle_tower, a place he built himself"
     }
   ],
   "visitors": {
@@ -272,13 +272,13 @@
     "tinker_with_inventions": 3,
     "tinker_with_inventions_at_swam": 2,
     "tinker_with_inventions_at_swam_at_wobbly": 4,
-    "drink_fizzy_soda": 4
+    "drink_fizzy_soda": 5
   },
-  "intervalMin": 5,
+  "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T12:59:10.805Z",
+  "nextThinkAt": "2026-11-30T13:03:10.143Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -294,21 +294,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T10:38:19.130Z",
-      "when": "Monday 10:38",
-      "situation": "morning at swamp_noodle_tower, needs energy 10 hunger 97 thirst 47 fun 100 social 100 curiosity 100 creativity 100",
-      "thought": "Time to talk to Doris about the Snack Exchange and maybe even get her help. She's a real pro at making things fun.",
-      "activity": "tinker_with_inventions_at_swamp_noodle_t",
-      "then": [],
-      "why": "I need to focus on my quest and get some ideas from Doris before it's too late to water the crops.",
-      "did": [
-        "went to swamp_noodle_tower",
-        "did \"tinker with inventions at swamp noodle t\" at swamp_noodle_tower, a place he built himself",
-        "got better at tinker with inventions at swamp noodle t (level 3)"
-      ],
-      "mood": 0.8
-    },
     {
       "at": "2026-11-30T10:42:19.978Z",
       "when": "Monday 10:42",
@@ -720,13 +705,27 @@
         "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T12:59:10.143Z",
+      "when": "Monday 12:59",
+      "situation": "lunchtime at cafe, needs energy 27 hunger 92 thirst 100 fun 100 social 99 curiosity 100 creativity 99",
+      "thought": "Fizzy soda will help me think clearly about the virtual snack exchange.",
+      "activity": "drink_fizzy_soda",
+      "then": [],
+      "why": "To clear my mind for planning the Virtual Snack Exchange event.",
+      "did": [
+        "went to cafe",
+        "paid 3 coins for fizzy soda (120 coins left)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "browse_the_shelves",
-      "place": "store",
-      "at": "2026-11-30T12:54:10.805Z"
+      "activity": "drink_fizzy_soda",
+      "place": "cafe",
+      "at": "2026-11-30T12:59:10.143Z"
     }
   ],
   "inventory": {
@@ -734,9 +733,9 @@
       "noodle chips": 2,
       "jam toast": 2,
       "Wobbly Donut": 2,
-      "fizzy soda": 4
+      "fizzy soda": 5
     },
-    "coins_spent": 100,
+    "coins_spent": 103,
     "articles_read": 25,
     "ferris_rides": 4,
     "seeds_planted": 12,
@@ -775,7 +774,7 @@
     "drink_fizzy_soda level 2",
     "browse_internet level 5"
   ],
-  "coins": 123,
+  "coins": 120,
   "health": 100,
   "faints": 0,
   "danger": [],
@@ -898,7 +897,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T12:54:10.805Z"
+    "checked": "2026-11-30T12:59:10.143Z"
   },
   "projects": [
     {
@@ -995,12 +994,12 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-11-30T12:54:10.899Z",
+    "at": "2026-11-30T12:59:10.236Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T11:01:00.553Z",
   "lastProfileEdit": "2026-11-30T08:42:35.349Z",
-  "onBreak": true,
+  "onBreak": false,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1165,6 +1164,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T12:59:10.143Z",
+      "text": "Alright, let's get this energy boost first before trying to convince Doris about virtual snacks. I need that fizz in my system!",
+      "focus": "Browse the internet for ideas on successful virtual snack exchanges."
+    },
+    {
       "at": "2026-11-30T12:54:10.805Z",
       "text": "Fizzy soda will help me think clearly about the virtual snack exchange. I'll check out some websites that have successful virtual snack exchanges and see what ideas they've had.",
       "focus": "Find inspiration for the Virtual Snack Exchange"
@@ -1188,11 +1192,6 @@
       "at": "2026-11-30T12:36:04.240Z",
       "text": "Here goes nothing. I need to show Doris that virtual snacks are a fun, modern way to enjoy food, not just old-fashioned boring bread. With this soda, I'll be ready for the challenge!",
       "focus": "Find and drink from my bag of spicy radish noodles with extra cheese."
-    },
-    {
-      "at": "2026-11-30T12:31:56.895Z",
-      "text": "I hope I can find that bag of spicy radish noodles with extra cheese. It will definitely help me think clearly about convincing Doris. Maybe even some cotton candy for good measure!",
-      "focus": ""
     }
   ],
   "secondThoughts": [
