@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 278,
-  "lastTick": "2026-11-30T19:43:38.944Z",
-  "location": "cafe",
-  "activity": "drink_fizzy_soda",
-  "thought": "I need to make some noise and attract Gerald's attention. He might have ideas about organizing events or even want to help.",
+  "tick": 279,
+  "lastTick": "2026-11-30T19:47:39.409Z",
+  "location": "store",
+  "activity": "browse_the_shelves",
+  "thought": "The internet is full of surprises! I wonder if anyone has hosted a virtual snack exchange before?",
   "feeling": {
-    "mood": 1,
-    "words": "excited, curious"
+    "mood": 0,
+    "words": "curious, excited"
   },
   "needs": {
     "energy": 29,
@@ -16,9 +16,26 @@
     "social": 100,
     "curiosity": 100,
     "creativity": 100,
-    "thirst": 100
+    "thirst": 99
   },
   "recent": [
+    {
+      "at": "2026-11-30T19:47:39.409Z",
+      "when": "Monday 19:47",
+      "did": "browse the shelves at store",
+      "why": "I need to find inspiration for organizing the Virtual Snack Exchange event. Maybe there are books or articles that can help."
+    },
+    {
+      "at": "2026-11-30T19:47:39.409Z",
+      "when": "Monday 19:47",
+      "did": "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
+    },
+    {
+      "at": "2026-11-30T19:47:39.409Z",
+      "when": "Monday 19:47",
+      "did": "went to store",
+      "why": "I need to find inspiration for organizing the Virtual Snack Exchange event. Maybe there are books or articles that can help."
+    },
     {
       "at": "2026-11-30T19:43:38.944Z",
       "when": "Monday 19:43",
@@ -223,22 +240,6 @@
       "when": "Monday 18:53",
       "did": "went to pond",
       "why": "Dorothy the duck said something about proper arrangements involving bread and distribution schedules. Maybe Gerald has some gardening tips I can use for organizing a snack exchange."
-    },
-    {
-      "at": "2026-11-30T18:49:26.216Z",
-      "when": "Monday 18:49",
-      "did": "then nap at home"
-    },
-    {
-      "at": "2026-11-30T18:49:26.216Z",
-      "when": "Monday 18:49",
-      "did": "browse the shelves at store",
-      "why": "Researching potential ideas for the Virtual Snack Exchange event to make it better."
-    },
-    {
-      "at": "2026-11-30T18:49:26.216Z",
-      "when": "Monday 18:49",
-      "did": "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
     }
   ],
   "visitors": {
@@ -268,7 +269,7 @@
     "sell_at_market": 1,
     "check_the_time": 2,
     "work_shift_at_cafe": 11,
-    "browse_the_shelves": 31,
+    "browse_the_shelves": 32,
     "tinker_with_inventions_at_swamp_noodle_t": 13,
     "tinker_with_inventions": 3,
     "tinker_with_inventions_at_swam": 2,
@@ -283,7 +284,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T19:47:38.944Z",
+  "nextThinkAt": "2026-11-30T19:51:39.409Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -299,19 +300,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T17:16:17.268Z",
-      "when": "Monday 17:16",
-      "situation": "evening at cafe, needs energy 12 hunger 84 thirst 81 fun 100 social 100 curiosity 100 creativity 99",
-      "thought": "The internet is full of surprises! I wonder if anyone has hosted a virtual snack exchange before... or at least written about it.",
-      "activity": "browse_internet",
-      "then": [],
-      "why": "Research ideas for the Virtual Snack Exchange event to ensure its success and uniqueness.",
-      "did": [
-        "read \"Stevie Wonder\" (https://en.wikipedia.org/wiki/Stevie_Wonder) and learned: Oh my stars! Stevie Wonder’s real name is Stevland Hardaway Morris – that's a *long* name for a singer!"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-11-30T17:20:46.297Z",
       "when": "Monday 17:20",
@@ -731,13 +719,27 @@
         "paid 3 coins for fizzy soda (117 coins left)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T19:47:39.409Z",
+      "when": "Monday 19:47",
+      "situation": "evening at store, needs energy 29 hunger 78 thirst 99 fun 100 social 100 curiosity 100 creativity 100",
+      "thought": "The internet is full of surprises! I wonder if anyone has hosted a virtual snack exchange before?",
+      "activity": "browse_the_shelves",
+      "then": [],
+      "why": "I need to find inspiration for organizing the Virtual Snack Exchange event. Maybe there are books or articles that can help.",
+      "did": [
+        "went to store",
+        "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
+      ],
+      "mood": 0
     }
   ],
   "schedule": [
     {
-      "activity": "drink_fizzy_soda",
-      "place": "cafe",
-      "at": "2026-11-30T19:43:38.944Z"
+      "activity": "browse_the_shelves",
+      "place": "store",
+      "at": "2026-11-30T19:47:39.409Z"
     }
   ],
   "inventory": {
@@ -863,7 +865,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T19:38:51Z",
+        "updated": "2026-11-30T19:47:08Z",
         "stars": 1
       },
       {
@@ -907,7 +909,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T19:43:38.944Z"
+    "checked": "2026-11-30T19:47:39.409Z"
   },
   "projects": [
     {
@@ -1004,7 +1006,7 @@
     "code": 53,
     "desc": "drizzle",
     "kind": "rain",
-    "at": "2026-11-30T19:43:39.076Z",
+    "at": "2026-11-30T19:47:39.537Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T18:57:22.111Z",
@@ -1174,6 +1176,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T19:47:39.409Z",
+      "text": "Hmm, I should look through some of these old books. Maybe they have a chapter on hosting events like this.",
+      "focus": ""
+    },
+    {
       "at": "2026-11-30T19:43:38.944Z",
       "text": "I just need to make a bit of noise. Maybe a little splash in the pond will do it. Let's see if Gerald notices!",
       "focus": "Get Gerald's attention by making some noise in the garden."
@@ -1197,14 +1204,10 @@
       "at": "2026-11-30T19:20:22.636Z",
       "text": "Okay, Zibble, let's make some splashes! Maybe that will be enough to get Gerald's attention. And who knows? He might even have a useful tip or two.",
       "focus": "Find out if Gerald has any gardening advice for the virtual snack exchange event."
-    },
-    {
-      "at": "2026-11-30T19:15:19.402Z",
-      "text": "Doris is such a stickler. But if I can just get her to shut up long enough, maybe Gerald will come out of his shed. Ducks are surprisingly good at interrupting stubborn ducks.",
-      "focus": "Research virtual snack exchange events on the internet"
     }
   ],
   "secondThoughts": [
+    "Hang on, I keep going on about my tummy, but it's actually full! Enough food talk. What else is going on in my life?",
     "I haven't made progress on my quest \"Virtual Snack Exchange Kickoff\" for hours."
   ]
 }
