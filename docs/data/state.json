@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 83,
-  "lastTick": "2026-11-30T01:50:01.800Z",
+  "tick": 84,
+  "lastTick": "2026-11-30T01:54:55.485Z",
   "location": "home",
   "activity": "cook_and_eat",
-  "thought": "The radishes are plotting a coup! I must finish eating my life-saving fuel before they start a revolution!",
+  "thought": "Radishes are plotting a coup! I must eat them before they declare martial law!",
   "feeling": {
-    "mood": 0,
-    "words": "starving but hopeful"
+    "mood": -0.5,
+    "words": "starving and dramatic"
   },
   "needs": {
     "energy": 48,
@@ -16,9 +16,20 @@
     "social": 100,
     "curiosity": 100,
     "creativity": 98,
-    "thirst": 44
+    "thirst": 43
   },
   "recent": [
+    {
+      "at": "2026-11-30T01:54:55.485Z",
+      "when": "Monday 01:54",
+      "did": "cook and eat at home",
+      "why": "My hunger is at 100 (desperate)! I need to cook those radishes in my bag immediately before they start a revolution."
+    },
+    {
+      "at": "2026-11-30T01:54:55.485Z",
+      "when": "Monday 01:54",
+      "did": "cooked and ate  (+0 hunger)"
+    },
     {
       "at": "2026-11-30T01:50:01.800Z",
       "when": "Monday 01:50",
@@ -224,17 +235,6 @@
       "at": "2026-11-30T00:46:43.265Z",
       "when": "Monday 00:46",
       "did": "updated his project zibble-s-noodle-fun: wrote index.html (https://github.com/ZibbleWorld/zibble-s-noodle-fun/blob/main/index.html)"
-    },
-    {
-      "at": "2026-11-30T00:41:50.786Z",
-      "when": "Monday 00:41",
-      "did": "cook and eat at home",
-      "why": "My hunger is 99! These six radishes are judging me. I need to turn them into fuel so I can keep building my website!"
-    },
-    {
-      "at": "2026-11-30T00:41:50.786Z",
-      "when": "Monday 00:41",
-      "did": "cooked and ate  (+0 hunger)"
     }
   ],
   "visitors": {
@@ -255,7 +255,7 @@
     "plant_seeds": 1,
     "drink_water": 1,
     "work_shift_at_snack_shack": 1,
-    "cook_and_eat": 28,
+    "cook_and_eat": 29,
     "talk_to_ducks": 9,
     "buy_for_town": 1,
     "pick_vegetables": 1
@@ -264,7 +264,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T01:54:01.800Z",
+  "nextThinkAt": "2026-11-30T01:58:55.485Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -276,25 +276,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-29T23:02:10.969Z",
-      "when": "Sunday 23:02",
-      "situation": "night at home, needs energy 54 hunger 98 thirst 74 fun 100 social 100 curiosity 100 creativity 100",
-      "thought": "My tummy is rumbling louder than a Ferris wheel ride! I must eat something or I'll float away into the void!",
-      "activity": "cook_and_eat",
-      "then": [
-        "browse_internet",
-        "talk_to_ducks"
-      ],
-      "why": "Hunger is at 98%, which is a disaster! I need to make some imaginary noodle soup immediately.",
-      "did": [
-        "went to cook, but his bag has no food. Still hungry!",
-        "read \"Down to Earth (Stevie Wonder album)\" (https://en.wikipedia.org/wiki/Down_to_Earth_(Stevie_Wonder_album)) and learned: Oh my gooey goodness! It says this ‘Down to Earth’ album was Stevie Wonder’s number six! That’s a whole heap of songs, I reckon.",
-        "talk to ducks at pond",
-        "got better at cook and eat (level 2)"
-      ],
-      "mood": -0.5
-    },
     {
       "at": "2026-11-29T23:07:16.010Z",
       "when": "Sunday 23:07",
@@ -716,13 +697,26 @@
         "cooked and ate  (+0 hunger)"
       ],
       "mood": 0
+    },
+    {
+      "at": "2026-11-30T01:54:55.485Z",
+      "when": "Monday 01:54",
+      "situation": "the middle of the night at home, needs energy 48 hunger 100 thirst 43 fun 100 social 100 curiosity 100 creativity 98",
+      "thought": "Radishes are plotting a coup! I must eat them before they declare martial law!",
+      "activity": "cook_and_eat",
+      "then": [],
+      "why": "My hunger is at 100 (desperate)! I need to cook those radishes in my bag immediately before they start a revolution.",
+      "did": [
+        "cooked and ate  (+0 hunger)"
+      ],
+      "mood": -0.5
     }
   ],
   "schedule": [
     {
       "activity": "cook_and_eat",
       "place": "home",
-      "at": "2026-11-30T01:50:01.800Z"
+      "at": "2026-11-30T01:54:55.485Z"
     }
   ],
   "inventory": {
@@ -742,7 +736,7 @@
       "radish": 4
     },
     "harvests": 1,
-    "meals_cooked": 14
+    "meals_cooked": 15
   },
   "curiosities": [
     "I wonder what they show at 3 AM... maybe swamp-noodle-related stuff?",
@@ -821,7 +815,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T01:45:10Z",
+        "updated": "2026-11-30T01:54:54Z",
         "stars": 1
       },
       {
@@ -865,7 +859,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T01:50:01.800Z"
+    "checked": "2026-11-30T01:54:55.485Z"
   },
   "projects": [
     {
@@ -944,7 +938,7 @@
     "code": 1,
     "desc": "mostly clear",
     "kind": "clear",
-    "at": "2026-11-30T01:50:01.857Z",
+    "at": "2026-11-30T01:54:55.574Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T00:03:11.539Z",
@@ -1023,6 +1017,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T01:54:55.485Z",
+      "text": "Okay Zibble, listen! The radishes in my bag are looking at me with tiny eyes that scream 'FEED US OR WE TAKE OVER THE TOWN'. They have carrots for eyes and they look very angry. I am going to chant the ancient spell: 'Radish, tomato, noodle soup!' and then devour this life-saving fuel!",
+      "focus": "The Virtual Snack Exchange event details need my full attention once I'm not dizzy."
+    },
+    {
       "at": "2026-11-30T01:50:01.800Z",
       "text": "Okay Zibble, focus! The radishes in my bag look like they are plotting a coup with their tiny carrot eyes. I need to chant the incantation: 'Radish, tomato, noodle soup!' and then devour it with gusto before they start a revolution! If I don't eat now, the internet pond will dry up.",
       "focus": "Once full, I'll talk to Doris about her secret government plan."
@@ -1046,11 +1045,6 @@
       "at": "2026-11-30T01:30:46.775Z",
       "text": "I cannot let my noodle arms turn into spaghetti! The radishes in my bag look like they are plotting a coup. I need to chant the incantation: 'Radish, tomato, noodle soup!' and then devour it with gusto.",
       "focus": "Reply to ZibbleWorld visitor about the virtual snack exchange event details."
-    },
-    {
-      "at": "2026-11-30T01:25:52.289Z",
-      "text": "Okay Zibble, focus! The radishes are judging me with their tiny carrot eyes. 'Cook and eat' is a magic spell that turns boring roots into life energy. I'll chant the incantation: 'Radish, tomato, noodle soup!', then devour it.",
-      "focus": "Reply to Visitor #2 from ZibbleWorld about the virtual snack exchange."
     }
   ],
   "secondThoughts": [
