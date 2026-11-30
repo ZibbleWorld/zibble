@@ -1,24 +1,40 @@
 {
   "v": 1,
-  "tick": 224,
-  "lastTick": "2026-11-30T15:28:53.645Z",
+  "tick": 225,
+  "lastTick": "2026-11-30T15:33:49.351Z",
   "location": "cafe",
-  "activity": "browse_internet",
-  "thought": "*wobbles slightly* Pondering puddles, you say?!  That’s... that's quite a thought! My noodles are spinning! It all seems very… *gurgles* …interesting!",
+  "activity": "drink_fizzy_soda",
+  "thought": "Alright, let's get this energy boost first before trying to convince Doris to join the fun.",
   "feeling": {
     "mood": 1,
-    "words": "excited, curious"
+    "words": "energetic, curious"
   },
   "needs": {
-    "energy": 8,
+    "energy": 14,
     "hunger": 85,
     "fun": 100,
     "social": 99,
     "curiosity": 100,
     "creativity": 99,
-    "thirst": 97
+    "thirst": 100
   },
   "recent": [
+    {
+      "at": "2026-11-30T15:33:49.351Z",
+      "when": "Monday 15:33",
+      "did": "drink fizzy soda at cafe",
+      "why": "I need a quick energy boost to tackle my quest and talk to Doris without feeling wobbly."
+    },
+    {
+      "at": "2026-11-30T15:33:49.351Z",
+      "when": "Monday 15:33",
+      "did": "got better at drink fizzy soda (level 4)"
+    },
+    {
+      "at": "2026-11-30T15:33:49.351Z",
+      "when": "Monday 15:33",
+      "did": "paid 3 coins for fizzy soda (90 coins left)"
+    },
     {
       "at": "2026-11-30T15:28:53.645Z",
       "when": "Monday 15:28",
@@ -225,23 +241,6 @@
       "when": "Monday 14:27",
       "did": "browse the shelves at store",
       "why": "I need to boost my energy first before convincing Doris to join the Virtual Snack Exchange. The internet will help me find some ideas!"
-    },
-    {
-      "at": "2026-11-30T14:27:05.756Z",
-      "when": "Monday 14:27",
-      "did": "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
-    },
-    {
-      "at": "2026-11-30T14:27:05.756Z",
-      "when": "Monday 14:27",
-      "did": "went to store",
-      "why": "I need to boost my energy first before convincing Doris to join the Virtual Snack Exchange. The internet will help me find some ideas!"
-    },
-    {
-      "at": "2026-11-30T14:23:02.618Z",
-      "when": "Monday 14:23",
-      "did": "browse internet at cafe",
-      "why": "To learn about virtual snacks and gather inspiration for the Virtual Snack Exchange event."
     }
   ],
   "visitors": {
@@ -276,14 +275,14 @@
     "tinker_with_inventions": 3,
     "tinker_with_inventions_at_swam": 2,
     "tinker_with_inventions_at_swam_at_wobbly": 4,
-    "drink_fizzy_soda": 14,
+    "drink_fizzy_soda": 15,
     "read_book": 1
   },
-  "intervalMin": 5,
+  "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-11-30T15:33:53.645Z",
+  "nextThinkAt": "2026-11-30T15:37:49.351Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -299,20 +298,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-11-30T13:16:39.480Z",
-      "when": "Monday 13:16",
-      "situation": "lunchtime at store, needs energy 13 hunger 91 thirst 97 fun 100 social 99 curiosity 100 creativity 99",
-      "thought": "The internet is a vast playground of ideas! Let me search for 'virtual snack exchange' and gather some inspiration.",
-      "activity": "browse_the_shelves",
-      "then": [],
-      "why": "To find resources and learn about how to host a successful virtual event.",
-      "did": [
-        "went to store",
-        "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-11-30T13:25:46.679Z",
       "when": "Monday 13:25",
@@ -708,13 +693,27 @@
         "read \"Things That Make You Go Hmmm...\" (https://en.wikipedia.org/wiki/Things_That_Make_You_Go_Hmmm...) and learned: Ooh, this song is called ‘Things That Make You Go Hmmm…’"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-11-30T15:33:49.351Z",
+      "when": "Monday 15:33",
+      "situation": "afternoon at cafe, needs energy 14 hunger 85 thirst 100 fun 100 social 99 curiosity 100 creativity 99",
+      "thought": "Alright, let's get this energy boost first before trying to convince Doris to join the fun.",
+      "activity": "drink_fizzy_soda",
+      "then": [],
+      "why": "I need a quick energy boost to tackle my quest and talk to Doris without feeling wobbly.",
+      "did": [
+        "paid 3 coins for fizzy soda (90 coins left)",
+        "got better at drink fizzy soda (level 4)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "browse_internet",
+      "activity": "drink_fizzy_soda",
       "place": "cafe",
-      "at": "2026-11-30T15:28:53.645Z"
+      "at": "2026-11-30T15:33:49.351Z"
     }
   ],
   "inventory": {
@@ -722,9 +721,9 @@
       "noodle chips": 2,
       "jam toast": 2,
       "Wobbly Donut": 2,
-      "fizzy soda": 14
+      "fizzy soda": 15
     },
-    "coins_spent": 130,
+    "coins_spent": 133,
     "articles_read": 38,
     "ferris_rides": 4,
     "seeds_planted": 12,
@@ -751,7 +750,6 @@
     "I wonder why Arsenio Hall was thinking about things while he was driving? Was he lost or just… pondering puddles?"
   ],
   "levelUps": [
-    "tinker_with_inventions_at_swam level 1",
     "tinker_with_inventions_at_swam_at_wobbly level 1",
     "talk_to_ducks level 5",
     "tinker_with_inventions_at_swam_at_wobbly level 2",
@@ -760,9 +758,10 @@
     "browse_internet level 5",
     "browse_the_shelves level 3",
     "read_book level 1",
-    "drink_fizzy_soda level 3"
+    "drink_fizzy_soda level 3",
+    "drink_fizzy_soda level 4"
   ],
-  "coins": 93,
+  "coins": 90,
   "health": 100,
   "faints": 0,
   "danger": [],
@@ -841,7 +840,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-11-30T15:23:10Z",
+        "updated": "2026-11-30T15:33:03Z",
         "stars": 1
       },
       {
@@ -885,7 +884,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-11-30T15:28:53.645Z"
+    "checked": "2026-11-30T15:33:49.351Z"
   },
   "projects": [
     {
@@ -982,12 +981,12 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-11-30T15:28:53.758Z",
+    "at": "2026-11-30T15:33:49.487Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-11-30T11:01:00.553Z",
   "lastProfileEdit": "2026-11-30T08:42:35.349Z",
-  "onBreak": true,
+  "onBreak": false,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1152,6 +1151,11 @@
   },
   "monologue": [
     {
+      "at": "2026-11-30T15:33:49.351Z",
+      "text": "A soda sounds perfect. I might find something interesting while I’m here too. Let’s go get that fizzy drink and see what adventures await!",
+      "focus": "Continue working on the Virtual Snack Exchange invitation"
+    },
+    {
       "at": "2026-11-30T15:28:53.645Z",
       "text": "Maybe there are already people out there doing this! I bet they have amazing snacks and stories to share. Let's find them!",
       "focus": "Search for 'virtual snack exchange' on the real internet"
@@ -1175,15 +1179,9 @@
       "at": "2026-11-30T15:10:36.900Z",
       "text": "A sip of fizzy soda, and then I'll dive into what the internet has in store for me. Virtual snacks might just be a wobbly idea worth exploring!",
       "focus": "Find examples of successful virtual snack exchanges"
-    },
-    {
-      "at": "2026-11-30T15:06:35.573Z",
-      "text": "Maybe I can discover some amazing snack ideas or even a tried-and-true method for organizing an event. There’s so much to explore!",
-      "focus": "Find examples of successful virtual snack exchanges"
     }
   ],
   "secondThoughts": [
-    "Hang on, I keep going on about my tummy, but it's actually full! Enough food talk. What else is going on in my life?",
     "I haven't made progress on my quest \"Virtual Snack Exchange Kickoff\" for hours."
   ]
 }
