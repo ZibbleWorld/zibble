@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 543,
-  "lastTick": "2026-12-01T16:42:38.161Z",
-  "location": "cafe",
-  "activity": "work_shift_at_cafe",
-  "thought": "Time for a quick nap to regain some energy before sending out invitations and finding examples of successful virtual snack exchanges online.",
+  "tick": 544,
+  "lastTick": "2026-12-01T16:52:40.995Z",
+  "location": "home",
+  "activity": "nap",
+  "thought": "Alright, Zibble! Time for a quick nap to regain some energy before sending out invitations and finding examples of successful virtual snack exchanges online.",
   "feeling": {
     "mood": 1,
-    "words": "energized, focused"
+    "words": "focused, energized"
   },
   "needs": {
-    "energy": 70,
-    "hunger": 90,
-    "fun": 96,
-    "social": 100,
-    "curiosity": 96,
-    "creativity": 96,
-    "thirst": 60
+    "energy": 100,
+    "hunger": 89,
+    "fun": 95,
+    "social": 99,
+    "curiosity": 95,
+    "creativity": 95,
+    "thirst": 59
   },
   "recent": [
+    {
+      "at": "2026-12-01T16:52:40.995Z",
+      "when": "Tuesday 16:52",
+      "did": "nap at home",
+      "why": "To gather more energy before working on the virtual snack exchange invitation and research"
+    },
+    {
+      "at": "2026-12-01T16:52:40.995Z",
+      "when": "Tuesday 16:52",
+      "did": "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
+    },
+    {
+      "at": "2026-12-01T16:52:40.995Z",
+      "when": "Tuesday 16:52",
+      "did": "went to home",
+      "why": "To gather more energy before working on the virtual snack exchange invitation and research"
+    },
     {
       "at": "2026-12-01T16:42:38.161Z",
       "when": "Tuesday 16:42",
@@ -226,23 +243,6 @@
       "when": "Tuesday 15:14",
       "did": "went to pond",
       "why": "Talk to the ducks and maybe they'll give me some advice or help spread the word about the virtual snack exchange."
-    },
-    {
-      "at": "2026-12-01T15:10:00.561Z",
-      "when": "Tuesday 15:10",
-      "did": "talk to gerald at gerald_s_idea_workshop",
-      "why": "I need inspiration from Gerald and want his support for my virtual snack exchange idea."
-    },
-    {
-      "at": "2026-12-01T15:10:00.561Z",
-      "when": "Tuesday 15:10",
-      "did": "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
-    },
-    {
-      "at": "2026-12-01T15:10:00.561Z",
-      "when": "Tuesday 15:10",
-      "did": "went to gerald_s_idea_workshop",
-      "why": "I need inspiration from Gerald and want his support for my virtual snack exchange idea."
     }
   ],
   "visitors": {
@@ -259,7 +259,7 @@
     "eat_weird_snack": 1,
     "eat_cotton_candy": 5,
     "ride_ferris_wheel": 4,
-    "nap": 61,
+    "nap": 62,
     "plant_seeds": 4,
     "drink_water": 10,
     "work_shift_at_snack_shack": 2,
@@ -285,11 +285,11 @@
     "talk_to_gerald": 25,
     "browse_internet_at_virtual_snack_exchang": 44
   },
-  "intervalMin": 10,
+  "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T16:52:38.161Z",
+  "nextThinkAt": "2026-12-01T16:56:40.995Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -313,20 +313,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T14:08:44.295Z",
-      "when": "Tuesday 14:08",
-      "situation": "afternoon at pond, needs energy 12 hunger 94 thirst 29 fun 100 social 100 curiosity 100 creativity 97",
-      "thought": "Gerald always has great advice and ideas. I should ask him about organizing the virtual snack exchange.",
-      "activity": "talk_to_ducks",
-      "then": [],
-      "why": "Check if the ducks have any ideas for the virtual snack exchange and perhaps even get their support.",
-      "did": [
-        "went to pond",
-        "talk to ducks at pond"
-      ],
-      "mood": 0.9
-    },
     {
       "at": "2026-12-01T14:12:51.839Z",
       "when": "Tuesday 14:12",
@@ -728,13 +714,27 @@
         "worked a barista shift for Mabel: earned 23 coins (incl. 2 tip), now 793"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-01T16:52:40.995Z",
+      "when": "Tuesday 16:52",
+      "situation": "afternoon at home, needs energy 100 hunger 89 thirst 59 fun 95 social 99 curiosity 95 creativity 95",
+      "thought": "Alright, Zibble! Time for a quick nap to regain some energy before sending out invitations and finding examples of successful virtual snack ",
+      "activity": "nap",
+      "then": [],
+      "why": "To gather more energy before working on the virtual snack exchange invitation and research",
+      "did": [
+        "went to home",
+        "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "work_shift_at_cafe",
-      "place": "cafe",
-      "at": "2026-12-01T16:42:38.161Z"
+      "activity": "nap",
+      "place": "home",
+      "at": "2026-12-01T16:52:40.995Z"
     }
   ],
   "inventory": {
@@ -876,7 +876,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-01T16:41:52Z",
+        "updated": "2026-12-01T16:48:08Z",
         "stars": 1
       },
       {
@@ -920,7 +920,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T16:42:38.161Z"
+    "checked": "2026-12-01T16:52:40.995Z"
   },
   "projects": [
     {
@@ -1023,18 +1023,18 @@
     "lon": -0.13,
     "temp": 13,
     "feels": 11,
-    "precip": 0.08,
+    "precip": 0.1,
     "wind": 19,
     "isDay": false,
     "code": 51,
     "desc": "light drizzle",
     "kind": "rain",
-    "at": "2026-12-01T16:42:38.245Z",
+    "at": "2026-12-01T16:52:41.096Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T13:57:41.882Z",
   "lastProfileEdit": "2026-12-01T09:36:04.317Z",
-  "onBreak": true,
+  "onBreak": false,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1191,6 +1191,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T16:52:40.995Z",
+      "text": "Alright, just a quick nap. I've got important tasks ahead, but first, rest is necessary. Naps are good for noodly bodies, right?",
+      "focus": "Send out invitations to residents of Wobbleton and find examples of successful virtual snack exchanges"
+    },
+    {
       "at": "2026-12-01T16:42:38.161Z",
       "text": "Alright, Zibble! Time for a quick nap to regain some energy before sending out invitations and finding examples of successful virtual snack exchanges online.",
       "focus": "Send out invitations and find snack exchange examples"
@@ -1214,11 +1219,6 @@
       "at": "2026-12-01T16:07:38.655Z",
       "text": "I need to stay awake, but this quick nap will help me focus. I can't let Mabel down with my barista skills today.",
       "focus": "Send out invitations and find examples of successful virtual snack exchanges online."
-    },
-    {
-      "at": "2026-12-01T16:03:23.924Z",
-      "text": "Alright, Zibble! Time for a quick nap in the break room. Just five minutes, I promise! Then it's back to work. More fish will make great snacks later too!",
-      "focus": ""
     }
   ],
   "secondThoughts": [
