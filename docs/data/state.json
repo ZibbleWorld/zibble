@@ -1,16 +1,16 @@
 {
   "v": 1,
-  "tick": 539,
-  "lastTick": "2026-12-01T16:07:38.655Z",
-  "location": "home",
-  "activity": "nap",
-  "thought": "Alright, Zibble! Time for a quick nap to regain some energy before sending out invitations and finding examples of virtual snack exchanges online.",
+  "tick": 540,
+  "lastTick": "2026-12-01T16:13:39.876Z",
+  "location": "cafe",
+  "activity": "work_shift_at_cafe",
+  "thought": "Time for a quick nap to regain some energy before sending out the invitations and finding those snack exchange examples.",
   "feeling": {
     "mood": 0,
-    "words": "tired but focused"
+    "words": "focused, energetic"
   },
   "needs": {
-    "energy": 100,
+    "energy": 85,
     "hunger": 92,
     "fun": 98,
     "social": 100,
@@ -19,6 +19,23 @@
     "thirst": 63
   },
   "recent": [
+    {
+      "at": "2026-12-01T16:13:39.876Z",
+      "when": "Tuesday 16:13",
+      "did": "work shift at cafe at cafe",
+      "why": "I need to stay awake but I'm so tired! Maybe a short nap in the break room will help me focus for the tasks ahead."
+    },
+    {
+      "at": "2026-12-01T16:13:39.876Z",
+      "when": "Tuesday 16:13",
+      "did": "worked a barista shift for Mabel: earned 25 coins (incl. 4 tip), now 738"
+    },
+    {
+      "at": "2026-12-01T16:13:39.876Z",
+      "when": "Tuesday 16:13",
+      "did": "went to cafe",
+      "why": "I need to stay awake but I'm so tired! Maybe a short nap in the break room will help me focus for the tasks ahead."
+    },
     {
       "at": "2026-12-01T16:07:38.655Z",
       "when": "Tuesday 16:07",
@@ -226,23 +243,6 @@
       "at": "2026-12-01T14:57:51.275Z",
       "when": "Tuesday 14:57",
       "did": "talk to ducks at pond"
-    },
-    {
-      "at": "2026-12-01T14:53:55.648Z",
-      "when": "Tuesday 14:53",
-      "did": "talk to ducks at pond",
-      "why": "Check in with Doris; she might have some ideas or support for my virtual snack exchange."
-    },
-    {
-      "at": "2026-12-01T14:53:55.648Z",
-      "when": "Tuesday 14:53",
-      "did": "talk to ducks at pond"
-    },
-    {
-      "at": "2026-12-01T14:53:55.648Z",
-      "when": "Tuesday 14:53",
-      "did": "went to pond",
-      "why": "Check in with Doris; she might have some ideas or support for my virtual snack exchange."
     }
   ],
   "visitors": {
@@ -271,7 +271,7 @@
     "go_fishing": 10,
     "sell_at_market": 1,
     "check_the_time": 2,
-    "work_shift_at_cafe": 34,
+    "work_shift_at_cafe": 35,
     "browse_the_shelves": 71,
     "tinker_with_inventions_at_swamp_noodle_t": 13,
     "tinker_with_inventions": 3,
@@ -285,11 +285,11 @@
     "talk_to_gerald": 25,
     "browse_internet_at_virtual_snack_exchang": 44
   },
-  "intervalMin": 4,
+  "intervalMin": 5,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T16:11:38.655Z",
+  "nextThinkAt": "2026-12-01T16:18:39.876Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -313,20 +313,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T13:48:36.038Z",
-      "when": "Tuesday 13:48",
-      "situation": "lunchtime at cafe, needs energy 22 hunger 96 thirst 33 fun 100 social 100 curiosity 100 creativity 97",
-      "thought": "Alright, Zibble! Time to get moving! I need to send out those invitations today before it's too late.",
-      "activity": "work_shift_at_cafe",
-      "then": [],
-      "why": "Mabel at the Byte Bite cafe can help me send out the invitations via email and social media platforms.",
-      "did": [
-        "went to cafe",
-        "worked a barista shift for Mabel: earned 26 coins (incl. 6 tip), now 538"
-      ],
-      "mood": 0.9
-    },
     {
       "at": "2026-12-01T13:52:37.212Z",
       "when": "Tuesday 13:52",
@@ -729,13 +715,27 @@
         "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
       ],
       "mood": 0
+    },
+    {
+      "at": "2026-12-01T16:13:39.876Z",
+      "when": "Tuesday 16:13",
+      "situation": "afternoon at cafe, needs energy 85 hunger 92 thirst 63 fun 98 social 100 curiosity 98 creativity 96",
+      "thought": "Time for a quick nap to regain some energy before sending out the invitations and finding those snack exchange examples.",
+      "activity": "work_shift_at_cafe",
+      "then": [],
+      "why": "I need to stay awake but I'm so tired! Maybe a short nap in the break room will help me focus for the tasks ahead.",
+      "did": [
+        "went to cafe",
+        "worked a barista shift for Mabel: earned 25 coins (incl. 4 tip), now 738"
+      ],
+      "mood": 0
     }
   ],
   "schedule": [
     {
-      "activity": "nap",
-      "place": "home",
-      "at": "2026-12-01T16:07:38.655Z"
+      "activity": "work_shift_at_cafe",
+      "place": "cafe",
+      "at": "2026-12-01T16:13:39.876Z"
     }
   ],
   "inventory": {
@@ -750,8 +750,8 @@
     "ferris_rides": 4,
     "seeds_planted": 12,
     "water_drunk": 10,
-    "coins_earned": 932,
-    "shifts_worked": 44,
+    "coins_earned": 957,
+    "shifts_worked": 45,
     "vegetables": {
       "radish": 4
     },
@@ -782,7 +782,7 @@
     "talk_to_ducks level 6",
     "work_shift_at_cafe level 5"
   ],
-  "coins": 713,
+  "coins": 738,
   "health": 100,
   "faints": 0,
   "danger": [],
@@ -877,7 +877,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-01T16:07:37Z",
+        "updated": "2026-12-01T16:11:49Z",
         "stars": 1
       },
       {
@@ -921,7 +921,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T16:07:38.655Z"
+    "checked": "2026-12-01T16:13:39.876Z"
   },
   "projects": [
     {
@@ -1030,12 +1030,12 @@
     "code": 51,
     "desc": "light drizzle",
     "kind": "rain",
-    "at": "2026-12-01T16:07:38.742Z",
+    "at": "2026-12-01T16:13:39.965Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T13:57:41.882Z",
   "lastProfileEdit": "2026-12-01T09:36:04.317Z",
-  "onBreak": false,
+  "onBreak": true,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1192,6 +1192,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T16:13:39.876Z",
+      "text": "Alright, Zibble! Time for a quick nap to regain some energy before sending out the invitations and finding those snack exchange examples. I can't let Mabel down with my barista skills today. Quick nap, then back to work!",
+      "focus": "Send out invitations and find examples of successful virtual snack exchanges online"
+    },
+    {
       "at": "2026-12-01T16:07:38.655Z",
       "text": "I need to stay awake, but this quick nap will help me focus. I can't let Mabel down with my barista skills today.",
       "focus": "Send out invitations and find examples of successful virtual snack exchanges online."
@@ -1215,11 +1220,6 @@
       "at": "2026-12-01T15:34:27.336Z",
       "text": "A quick nap will do wonders. Plus, fishing could be fun. I might catch something interesting! And then I'll rest up properly before sending out those invitations.",
       "focus": ""
-    },
-    {
-      "at": "2026-12-01T15:30:24.967Z",
-      "text": "Maybe they have some ideas or know someone else who might be interested in this event. And hey, I can finally share that bag of spicy radish noodles with them too!",
-      "focus": "Check on the garden and see if any new vegetables are ready to pick."
     }
   ],
   "secondThoughts": [
