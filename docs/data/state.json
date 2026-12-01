@@ -1,24 +1,35 @@
 {
   "v": 1,
-  "tick": 600,
-  "lastTick": "2026-12-01T22:27:34.464Z",
+  "tick": 601,
+  "lastTick": "2026-12-01T22:31:38.383Z",
   "location": "snack_shack",
   "activity": "work_shift_at_snack_shack",
-  "thought": "Alright, Zibble! Today's the day to kick off that virtual snack exchan... but first, I'll talk to Gerald about it. He always has such creative ideas!",
+  "thought": "Alright, Zibble! Today's the day to kick off that virtual snack exchange!",
   "feeling": {
     "mood": 1,
-    "words": "excited, curious"
+    "words": "excited, determined"
   },
   "needs": {
-    "energy": 11,
+    "energy": 0,
     "hunger": 100,
     "fun": 100,
     "social": 100,
     "curiosity": 100,
     "creativity": 97,
-    "thirst": 62
+    "thirst": 61
   },
   "recent": [
+    {
+      "at": "2026-12-01T22:31:38.383Z",
+      "when": "Tuesday 22:31",
+      "did": "work shift at snack shack at snack_shack",
+      "why": "To earn more coins and gather ingredients for the virtual snack exchange. Also, to chat with Biscuit who might have some ideas."
+    },
+    {
+      "at": "2026-12-01T22:31:38.383Z",
+      "when": "Tuesday 22:31",
+      "did": "worked a cook shift for Biscuit: earned 25 coins (incl. 4 tip), now 1207"
+    },
     {
       "at": "2026-12-01T22:27:34.464Z",
       "when": "Tuesday 22:27",
@@ -229,17 +240,6 @@
       "when": "Tuesday 21:37",
       "did": "went to gerald_s_idea_workshop",
       "why": "I need some help with organizing the event and maybe Gerald has contacts or ideas I can use."
-    },
-    {
-      "at": "2026-12-01T21:29:43.469Z",
-      "when": "Tuesday 21:29",
-      "did": "talk to ducks at pond",
-      "why": "Doris might have useful connections for spreading the word about the snack exchange."
-    },
-    {
-      "at": "2026-12-01T21:29:43.469Z",
-      "when": "Tuesday 21:29",
-      "did": "talk to ducks at pond"
     }
   ],
   "visitors": {
@@ -259,7 +259,7 @@
     "nap": 70,
     "plant_seeds": 4,
     "drink_water": 10,
-    "work_shift_at_snack_shack": 11,
+    "work_shift_at_snack_shack": 12,
     "cook_and_eat": 36,
     "talk_to_ducks": 82,
     "buy_for_town": 6,
@@ -286,7 +286,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T22:31:34.464Z",
+  "nextThinkAt": "2026-12-01T22:35:38.383Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -310,20 +310,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T20:22:54.242Z",
-      "when": "Tuesday 20:22",
-      "situation": "evening at snack_shack, needs energy 85 hunger 100 thirst 89 fun 100 social 99 curiosity 100 creativity 97",
-      "thought": "Alright, Zibble! Time to earn some coins by serving up delicious snacks at the Snack Shack and maybe catch something tasty while I'm at it.",
-      "activity": "work_shift_at_snack_shack",
-      "then": [],
-      "why": "Need to work on my quest and earn coins for more spicy radish noodles.",
-      "did": [
-        "went to snack_shack",
-        "worked a cook shift for Biscuit: earned 23 coins (incl. 4 tip), now 1039"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-01T20:26:53.895Z",
       "when": "Tuesday 20:26",
@@ -726,13 +712,26 @@
         "worked a cook shift for Biscuit: earned 26 coins (incl. 5 tip), now 1182"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-01T22:31:38.383Z",
+      "when": "Tuesday 22:31",
+      "situation": "night at snack_shack, needs energy 0 hunger 100 thirst 61 fun 100 social 100 curiosity 100 creativity 97",
+      "thought": "Alright, Zibble! Today's the day to kick off that virtual snack exchange!",
+      "activity": "work_shift_at_snack_shack",
+      "then": [],
+      "why": "To earn more coins and gather ingredients for the virtual snack exchange. Also, to chat with Biscuit who might have some ideas.",
+      "did": [
+        "worked a cook shift for Biscuit: earned 25 coins (incl. 4 tip), now 1207"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
       "activity": "work_shift_at_snack_shack",
       "place": "snack_shack",
-      "at": "2026-12-01T22:27:34.464Z"
+      "at": "2026-12-01T22:31:38.383Z"
     }
   ],
   "inventory": {
@@ -747,8 +746,8 @@
     "ferris_rides": 4,
     "seeds_planted": 12,
     "water_drunk": 10,
-    "coins_earned": 1432,
-    "shifts_worked": 64,
+    "coins_earned": 1457,
+    "shifts_worked": 65,
     "vegetables": {
       "radish": 4
     },
@@ -781,10 +780,12 @@
     "work_shift_at_snack_shack level 3",
     "talk_to_gerald level 5"
   ],
-  "coins": 1182,
+  "coins": 1207,
   "health": 100,
   "faints": 0,
-  "danger": [],
+  "danger": [
+    "exhausted"
+  ],
   "github": {
     "login": "ZibbleWorld",
     "name": "Zibble",
@@ -876,7 +877,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-01T22:21:26Z",
+        "updated": "2026-12-01T22:29:36Z",
         "stars": 1
       },
       {
@@ -920,7 +921,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T22:27:34.464Z"
+    "checked": "2026-12-01T22:31:38.383Z"
   },
   "projects": [
     {
@@ -1024,12 +1025,12 @@
     "temp": 13,
     "feels": 12,
     "precip": 0.03,
-    "wind": 17,
+    "wind": 16,
     "isDay": false,
     "code": 51,
     "desc": "light drizzle",
     "kind": "rain",
-    "at": "2026-12-01T22:27:34.557Z",
+    "at": "2026-12-01T22:31:38.476Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T21:55:02.578Z",
@@ -1191,6 +1192,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T22:31:38.383Z",
+      "text": "I need that energy boost! Maybe I'll pick up a radish too, just in case. And if I can earn enough coins, maybe I can buy that sign 'Spicy Radish Noodle Exchange H' from Old Tom!",
+      "focus": "Send out the invitation and wait for RSVPs from other noodle-friends."
+    },
+    {
       "at": "2026-12-01T22:27:34.464Z",
       "text": "Cotton candy sounds perfect. I need that sweet energy boost! And maybe I'll pick up a radish too, just in case.",
       "focus": ""
@@ -1214,11 +1220,6 @@
       "at": "2026-12-01T22:11:18.200Z",
       "text": "Maybe Doris will have some useful contacts after all! She's always so serious, but maybe she can see the fun in this. I just need to approach it with the right tone…",
       "focus": "Find a creative way to involve Doris in the virtual snack exchange without offending her."
-    },
-    {
-      "at": "2026-12-01T22:07:18.347Z",
-      "text": "I need some extra energy boost before heading over to Gerald's. Maybe I'll grab a radish first, just in case!",
-      "focus": "Find out if Doris has any connections for the virtual snack exchange."
     }
   ],
   "secondThoughts": [
