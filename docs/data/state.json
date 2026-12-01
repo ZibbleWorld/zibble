@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 534,
-  "lastTick": "2026-12-01T15:30:24.967Z",
-  "location": "pond",
-  "activity": "talk_to_ducks",
-  "thought": "Alright, Zibble! Time for a quick nap to regain some energy before sending out those invitations.",
+  "tick": 535,
+  "lastTick": "2026-12-01T15:34:27.336Z",
+  "location": "dock",
+  "activity": "go_fishing",
+  "thought": "Alright, Zibble! Time for a quick nap to regain some energy before sending out the invitations and creating that playlist.",
   "feeling": {
-    "mood": 1,
-    "words": "refreshed and ready"
+    "mood": 0.8,
+    "words": "relaxed, refreshed"
   },
   "needs": {
     "energy": 100,
@@ -16,9 +16,26 @@
     "social": 100,
     "curiosity": 100,
     "creativity": 97,
-    "thirst": 69
+    "thirst": 68
   },
   "recent": [
+    {
+      "at": "2026-12-01T15:34:27.336Z",
+      "when": "Tuesday 15:34",
+      "did": "go fishing at dock",
+      "why": "Catch some fish to add variety to my snacks later and perhaps find a shiny coin or two for the event setup."
+    },
+    {
+      "at": "2026-12-01T15:34:27.336Z",
+      "when": "Tuesday 15:34",
+      "did": "went fishing and caught: sardine (into his bag)"
+    },
+    {
+      "at": "2026-12-01T15:34:27.336Z",
+      "when": "Tuesday 15:34",
+      "did": "went to dock",
+      "why": "Catch some fish to add variety to my snacks later and perhaps find a shiny coin or two for the event setup."
+    },
     {
       "at": "2026-12-01T15:30:24.967Z",
       "when": "Tuesday 15:30",
@@ -224,23 +241,6 @@
       "at": "2026-12-01T14:41:20.787Z",
       "when": "Tuesday 14:41",
       "did": "worked a barista shift for Mabel: earned 24 coins (incl. 4 tip), now 639"
-    },
-    {
-      "at": "2026-12-01T14:37:17.611Z",
-      "when": "Tuesday 14:37",
-      "did": "work shift at cafe at cafe",
-      "why": "I need to earn coins to buy more snacks and plan the Snack Exchange Event. Plus, Mabel might have some ideas for invitations."
-    },
-    {
-      "at": "2026-12-01T14:37:17.611Z",
-      "when": "Tuesday 14:37",
-      "did": "worked a barista shift for Mabel: earned 30 coins (incl. 10 tip), now 615"
-    },
-    {
-      "at": "2026-12-01T14:37:17.611Z",
-      "when": "Tuesday 14:37",
-      "did": "went to cafe",
-      "why": "I need to earn coins to buy more snacks and plan the Snack Exchange Event. Plus, Mabel might have some ideas for invitations."
     }
   ],
   "visitors": {
@@ -266,7 +266,7 @@
     "buy_for_town": 6,
     "pick_vegetables": 2,
     "tidy_up": 17,
-    "go_fishing": 8,
+    "go_fishing": 9,
     "sell_at_market": 1,
     "check_the_time": 2,
     "work_shift_at_cafe": 32,
@@ -287,7 +287,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T15:34:24.967Z",
+  "nextThinkAt": "2026-12-01T15:38:27.336Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -311,19 +311,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T13:27:11.819Z",
-      "when": "Tuesday 13:27",
-      "situation": "lunchtime at pond, needs energy 47 hunger 96 thirst 38 fun 100 social 100 curiosity 100 creativity 97",
-      "thought": "Doris might have some useful tips since we're both interested in snacks. Let’s talk to her before going to Gerald.",
-      "activity": "swim",
-      "then": [],
-      "why": "Swimming at the pond feels refreshing, especially with a full tummy.",
-      "did": [
-        "swim at pond"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-01T13:31:15.409Z",
       "when": "Tuesday 13:31",
@@ -727,13 +714,27 @@
         "talk to ducks at pond"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-01T15:34:27.336Z",
+      "when": "Tuesday 15:34",
+      "situation": "afternoon at dock, needs energy 100 hunger 94 thirst 68 fun 100 social 100 curiosity 100 creativity 97",
+      "thought": "Alright, Zibble! Time for a quick nap to regain some energy before sending out the invitations and creating that playlist.",
+      "activity": "go_fishing",
+      "then": [],
+      "why": "Catch some fish to add variety to my snacks later and perhaps find a shiny coin or two for the event setup.",
+      "did": [
+        "went to dock",
+        "went fishing and caught: sardine (into his bag)"
+      ],
+      "mood": 0.8
     }
   ],
   "schedule": [
     {
-      "activity": "talk_to_ducks",
-      "place": "pond",
-      "at": "2026-12-01T15:30:24.967Z"
+      "activity": "go_fishing",
+      "place": "dock",
+      "at": "2026-12-01T15:34:27.336Z"
     }
   ],
   "inventory": {
@@ -758,7 +759,8 @@
     "fish": {
       "old boot": 1,
       "goldfish": 1,
-      "minnow": 2
+      "minnow": 2,
+      "sardine": 1
     }
   },
   "curiosities": [
@@ -918,7 +920,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T15:30:24.967Z"
+    "checked": "2026-12-01T15:34:27.336Z"
   },
   "projects": [
     {
@@ -1027,7 +1029,7 @@
     "code": 53,
     "desc": "drizzle",
     "kind": "rain",
-    "at": "2026-12-01T15:30:25.051Z",
+    "at": "2026-12-01T15:34:27.433Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T13:57:41.882Z",
@@ -1189,6 +1191,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T15:34:27.336Z",
+      "text": "A quick nap will do wonders. Plus, fishing could be fun. I might catch something interesting! And then I'll rest up properly before sending out those invitations.",
+      "focus": ""
+    },
+    {
       "at": "2026-12-01T15:30:24.967Z",
       "text": "Maybe they have some ideas or know someone else who might be interested in this event. And hey, I can finally share that bag of spicy radish noodles with them too!",
       "focus": "Check on the garden and see if any new vegetables are ready to pick."
@@ -1212,15 +1219,9 @@
       "at": "2026-12-01T15:14:06.225Z",
       "text": "I wonder if Doris was just being grumpy. Ducks are much more approachable, right? Maybe they can help with something!",
       "focus": "Finish organizing the virtual snack exchange and get it off the ground."
-    },
-    {
-      "at": "2026-12-01T15:10:00.561Z",
-      "text": "Maybe this is the magic ingredient I've been looking for. Gerald always knows just what to say.",
-      "focus": "Send out invitations and set up the event details"
     }
   ],
   "secondThoughts": [
-    "Hang on, I keep going on about my tummy, but it's actually full! Enough food talk. What else is going on in my life?",
     "I haven't made progress on my quest \"Virtual Snack Exchange Kickoff\" for hours."
   ]
 }
