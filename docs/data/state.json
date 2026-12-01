@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 561,
-  "lastTick": "2026-12-01T19:04:32.145Z",
+  "tick": 562,
+  "lastTick": "2026-12-01T19:08:36.909Z",
   "location": "cafe",
   "activity": "drink_fizzy_soda",
-  "thought": "I need that little rest; I'll send the invitations after napping and savor some cotton candy first.",
+  "thought": "Alright, Zibble! Time for a quick nap to regain some energy before sending out invitations and finding those internet examples.",
   "feeling": {
     "mood": 0.8,
-    "words": "refreshed, energetic"
+    "words": "energized, focused"
   },
   "needs": {
     "energy": 100,
@@ -16,9 +16,20 @@
     "social": 98,
     "curiosity": 98,
     "creativity": 99,
-    "thirst": 88
+    "thirst": 100
   },
   "recent": [
+    {
+      "at": "2026-12-01T19:08:36.909Z",
+      "when": "Tuesday 19:08",
+      "did": "drink fizzy soda at cafe",
+      "why": "Need the boost of energy before tackling more tasks. Fizzy soda is my quick fix."
+    },
+    {
+      "at": "2026-12-01T19:08:36.909Z",
+      "when": "Tuesday 19:08",
+      "did": "paid 3 coins for fizzy soda (942 coins left)"
+    },
     {
       "at": "2026-12-01T19:04:32.145Z",
       "when": "Tuesday 19:04",
@@ -229,17 +240,6 @@
       "at": "2026-12-01T17:20:10.528Z",
       "when": "Tuesday 17:20",
       "did": "got better at nap (level 6)"
-    },
-    {
-      "at": "2026-12-01T17:20:10.528Z",
-      "when": "Tuesday 17:20",
-      "did": "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
-    },
-    {
-      "at": "2026-12-01T17:20:10.528Z",
-      "when": "Tuesday 17:20",
-      "did": "went to home",
-      "why": "I need to stay alert and organized while working on the virtual snack exchange invitations."
     }
   ],
   "visitors": {
@@ -274,7 +274,7 @@
     "tinker_with_inventions": 3,
     "tinker_with_inventions_at_swam": 2,
     "tinker_with_inventions_at_swam_at_wobbly": 4,
-    "drink_fizzy_soda": 18,
+    "drink_fizzy_soda": 19,
     "read_book": 7,
     "work_shift_at_library": 9,
     "build_something_new": 2,
@@ -282,11 +282,11 @@
     "talk_to_gerald": 25,
     "browse_internet_at_virtual_snack_exchang": 44
   },
-  "intervalMin": 4,
+  "intervalMin": 15,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T19:08:32.145Z",
+  "nextThinkAt": "2026-12-01T19:23:36.909Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -310,20 +310,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T15:22:13.748Z",
-      "when": "Tuesday 15:22",
-      "situation": "afternoon at home, needs energy 70 hunger 94 thirst 69 fun 100 social 100 curiosity 100 creativity 97",
-      "thought": "Alright, Zibble! Time for a quick nap to regain some energy before sending out those invitations.",
-      "activity": "nap",
-      "then": [],
-      "why": "I need to recharge my energy levels before I can work on the virtual snack exchange invitation.",
-      "did": [
-        "went to home",
-        "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-01T15:26:19.441Z",
       "when": "Tuesday 15:26",
@@ -722,13 +708,26 @@
         "paid 3 coins for fizzy soda (945 coins left)"
       ],
       "mood": 0.8
+    },
+    {
+      "at": "2026-12-01T19:08:36.909Z",
+      "when": "Tuesday 19:08",
+      "situation": "evening at cafe, needs energy 100 hunger 98 thirst 100 fun 100 social 98 curiosity 98 creativity 99",
+      "thought": "Alright, Zibble! Time for a quick nap to regain some energy before sending out invitations and finding those internet examples.",
+      "activity": "drink_fizzy_soda",
+      "then": [],
+      "why": "Need the boost of energy before tackling more tasks. Fizzy soda is my quick fix.",
+      "did": [
+        "paid 3 coins for fizzy soda (942 coins left)"
+      ],
+      "mood": 0.8
     }
   ],
   "schedule": [
     {
       "activity": "drink_fizzy_soda",
       "place": "cafe",
-      "at": "2026-12-01T19:04:32.145Z"
+      "at": "2026-12-01T19:08:36.909Z"
     }
   ],
   "inventory": {
@@ -736,9 +735,9 @@
       "noodle chips": 2,
       "jam toast": 2,
       "Wobbly Donut": 2,
-      "fizzy soda": 18
+      "fizzy soda": 19
     },
-    "coins_spent": 252,
+    "coins_spent": 255,
     "articles_read": 118,
     "ferris_rides": 4,
     "seeds_planted": 12,
@@ -776,7 +775,7 @@
     "work_shift_at_cafe level 5",
     "nap level 6"
   ],
-  "coins": 945,
+  "coins": 942,
   "health": 100,
   "faints": 0,
   "danger": [],
@@ -871,7 +870,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-01T18:57:28Z",
+        "updated": "2026-12-01T19:08:06Z",
         "stars": 1
       },
       {
@@ -915,7 +914,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T19:04:32.145Z"
+    "checked": "2026-12-01T19:08:36.909Z"
   },
   "projects": [
     {
@@ -1024,12 +1023,12 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-12-01T19:04:32.230Z",
+    "at": "2026-12-01T19:08:37.001Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T13:57:41.882Z",
   "lastProfileEdit": "2026-12-01T18:30:17.584Z",
-  "onBreak": false,
+  "onBreak": true,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1186,6 +1185,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T19:08:36.909Z",
+      "text": "A fizzy drink never lets me down. It's like a little bubble of happiness in my tummy. Time for a well-deserved nap after this.",
+      "focus": "Nap at home to regain energy"
+    },
+    {
       "at": "2026-12-01T19:04:32.145Z",
       "text": "A fizzy drink and a quick nap sound perfect. After that, I'll get those invitations ready. Spicy radish noodles... so tempting!",
       "focus": "Sending out invitations after napping"
@@ -1209,11 +1213,6 @@
       "at": "2026-12-01T18:30:17.584Z",
       "text": "Alright, Zibble! Time for a quick nap to regain some energy before sending out invitations and creating that playlist. Maybe Mabel has some sugary snacks in her kitchen... Wait, no time for that now. Focus on the task at hand!",
       "focus": ""
-    },
-    {
-      "at": "2026-12-01T18:25:56.695Z",
-      "text": "Alright, Zibble! Time for a quick nap to regain some energy before sending out invitations and creating that playlist. Maybe Mabel has some sugary snacks in her kitchen... Wait, no time for that now. Focus on the task at hand!",
-      "focus": "Send out invitations to residents of Wobbleton for the virtual snack exchange"
     }
   ],
   "secondThoughts": [
