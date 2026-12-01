@@ -1,24 +1,35 @@
 {
   "v": 1,
-  "tick": 559,
-  "lastTick": "2026-12-01T18:50:17.070Z",
+  "tick": 560,
+  "lastTick": "2026-12-01T18:54:24.168Z",
   "location": "home",
   "activity": "tidy_up",
-  "thought": "Time for a quick nap to regain some energy before sending out invitations and creating that playlist.",
+  "thought": "Alright, time for a quick nap to regain some energy before sending out invitations and creating the playlist.",
   "feeling": {
     "mood": 1,
-    "words": "energized, focused"
+    "words": "focused, energetic"
   },
   "needs": {
     "energy": 100,
     "hunger": 99,
-    "fun": 94,
+    "fun": 89,
     "social": 99,
     "curiosity": 99,
-    "creativity": 98,
-    "thirst": 44
+    "creativity": 100,
+    "thirst": 43
   },
   "recent": [
+    {
+      "at": "2026-12-01T18:54:24.168Z",
+      "when": "Tuesday 18:54",
+      "did": "tidy up at home",
+      "why": "To create a clean space that will help me think more clearly about organizing the virtual snack exchange."
+    },
+    {
+      "at": "2026-12-01T18:54:24.168Z",
+      "when": "Tuesday 18:54",
+      "did": "tidied his memory: 12 memories -> 12"
+    },
     {
       "at": "2026-12-01T18:50:17.070Z",
       "when": "Tuesday 18:50",
@@ -229,17 +240,6 @@
       "when": "Tuesday 17:01",
       "did": "go fishing at dock",
       "why": "Catch some fish for coins, then take a short nap at home."
-    },
-    {
-      "at": "2026-12-01T17:01:08.446Z",
-      "when": "Tuesday 17:01",
-      "did": "went fishing and caught: swordfish (into his bag)"
-    },
-    {
-      "at": "2026-12-01T17:01:08.446Z",
-      "when": "Tuesday 17:01",
-      "did": "went to dock",
-      "why": "Catch some fish for coins, then take a short nap at home."
     }
   ],
   "visitors": {
@@ -264,7 +264,7 @@
     "talk_to_ducks": 72,
     "buy_for_town": 6,
     "pick_vegetables": 2,
-    "tidy_up": 18,
+    "tidy_up": 19,
     "go_fishing": 12,
     "sell_at_market": 1,
     "check_the_time": 2,
@@ -282,11 +282,11 @@
     "talk_to_gerald": 25,
     "browse_internet_at_virtual_snack_exchang": 44
   },
-  "intervalMin": 4,
+  "intervalMin": 10,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T18:54:17.070Z",
+  "nextThinkAt": "2026-12-01T19:04:24.168Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -310,20 +310,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T15:14:06.225Z",
-      "when": "Tuesday 15:14",
-      "situation": "afternoon at pond, needs energy 14 hunger 94 thirst 15 fun 100 social 100 curiosity 100 creativity 97",
-      "thought": "Alright, Zibble! Time to get this show on the road! I've been putting off sending out invitations long enough.",
-      "activity": "talk_to_ducks",
-      "then": [],
-      "why": "Talk to the ducks and maybe they'll give me some advice or help spread the word about the virtual snack exchange.",
-      "did": [
-        "went to pond",
-        "talk to ducks at pond"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-01T15:18:03.913Z",
       "when": "Tuesday 15:18",
@@ -722,13 +708,26 @@
         "tidied his memory: 12 memories -> 12"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-01T18:54:24.168Z",
+      "when": "Tuesday 18:54",
+      "situation": "evening at home, needs energy 100 hunger 99 thirst 43 fun 89 social 99 curiosity 99 creativity 100",
+      "thought": "Alright, time for a quick nap to regain some energy before sending out invitations and creating the playlist.",
+      "activity": "tidy_up",
+      "then": [],
+      "why": "To create a clean space that will help me think more clearly about organizing the virtual snack exchange.",
+      "did": [
+        "tidied his memory: 12 memories -> 12"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
       "activity": "tidy_up",
       "place": "home",
-      "at": "2026-12-01T18:50:17.070Z"
+      "at": "2026-12-01T18:54:24.168Z"
     }
   ],
   "inventory": {
@@ -915,7 +914,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T18:50:17.070Z"
+    "checked": "2026-12-01T18:54:24.168Z"
   },
   "projects": [
     {
@@ -1024,12 +1023,12 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-12-01T18:50:17.158Z",
+    "at": "2026-12-01T18:54:24.254Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T13:57:41.882Z",
   "lastProfileEdit": "2026-12-01T18:30:17.584Z",
-  "onBreak": false,
+  "onBreak": true,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1186,6 +1185,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T18:54:24.168Z",
+      "text": "A tidy home is a happy home. Let's start with the bed first; it needs fluffing up after last night's shenanigans.",
+      "focus": "Sending out invitations after napping"
+    },
+    {
       "at": "2026-12-01T18:50:17.070Z",
       "text": "A tidy space helps me think better. Let's get this place in order first!",
       "focus": "Sending out invitations after napping"
@@ -1209,11 +1213,6 @@
       "at": "2026-12-01T18:21:48.956Z",
       "text": "A quick nap will do wonders. I can't wait to see their faces when they RSVP! And I'll treat myself to a fizzy soda from Mabel's after this.",
       "focus": ""
-    },
-    {
-      "at": "2026-12-01T18:17:46.438Z",
-      "text": "A quick nap will do wonders. I can't wait to see their faces when they RSVP! And I'll treat myself to a fizzy soda from Mabel's after this.",
-      "focus": "Send out invitations to residents of Wobbleton via email and social media platforms."
     }
   ],
   "secondThoughts": [
