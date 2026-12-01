@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 499,
-  "lastTick": "2026-12-01T13:01:52.966Z",
-  "location": "pond",
-  "activity": "talk_to_ducks",
-  "thought": "Gerald always knows what works, and she might even have some fun suggestions. Maybe she'll tell me a funny story to cheer up my spirits!",
+  "tick": 500,
+  "lastTick": "2026-12-01T13:05:48.674Z",
+  "location": "dock",
+  "activity": "go_fishing",
+  "thought": "Alright, Zibble! Time to get moving! I need to send out those invitations first, but maybe Gerald can give me some tips or ideas for the virtual snack exchange.",
   "feeling": {
-    "mood": 0.8,
-    "words": "energetic, hopeful"
+    "mood": 1,
+    "words": "excited and curious"
   },
   "needs": {
     "energy": 72,
     "hunger": 97,
     "fun": 100,
     "social": 100,
-    "curiosity": 99,
+    "curiosity": 100,
     "creativity": 97,
-    "thirst": 44
+    "thirst": 43
   },
   "recent": [
+    {
+      "at": "2026-12-01T13:05:48.674Z",
+      "when": "Tuesday 13:05",
+      "did": "go fishing at dock",
+      "why": "I'll check if there are any interesting fish in the pond that might have some advice, even if it's just to catch them for lunch. Maybe they can help with ideas too!"
+    },
+    {
+      "at": "2026-12-01T13:05:48.674Z",
+      "when": "Tuesday 13:05",
+      "did": "went fishing and caught: minnow (into his bag)"
+    },
+    {
+      "at": "2026-12-01T13:05:48.674Z",
+      "when": "Tuesday 13:05",
+      "did": "went to dock",
+      "why": "I'll check if there are any interesting fish in the pond that might have some advice, even if it's just to catch them for lunch. Maybe they can help with ideas too!"
+    },
     {
       "at": "2026-12-01T13:01:52.966Z",
       "when": "Tuesday 13:01",
@@ -227,23 +244,6 @@
       "when": "Tuesday 11:50",
       "did": "went to home",
       "why": "Need to boost energy before working on the event, and I have some radishes ready to munch on."
-    },
-    {
-      "at": "2026-12-01T11:46:17.822Z",
-      "when": "Tuesday 11:46",
-      "did": "talk to gerald at gerald_s_idea_workshop",
-      "why": "Gerald is a guardian of the garden and might have useful insights into organizing events."
-    },
-    {
-      "at": "2026-12-01T11:46:17.822Z",
-      "when": "Tuesday 11:46",
-      "did": "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
-    },
-    {
-      "at": "2026-12-01T11:46:17.822Z",
-      "when": "Tuesday 11:46",
-      "did": "went to gerald_s_idea_workshop",
-      "why": "Gerald is a guardian of the garden and might have useful insights into organizing events."
     }
   ],
   "visitors": {
@@ -269,7 +269,7 @@
     "buy_for_town": 6,
     "pick_vegetables": 2,
     "tidy_up": 17,
-    "go_fishing": 7,
+    "go_fishing": 8,
     "sell_at_market": 1,
     "check_the_time": 2,
     "work_shift_at_cafe": 26,
@@ -290,7 +290,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T13:05:52.966Z",
+  "nextThinkAt": "2026-12-01T13:09:48.674Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -314,20 +314,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T10:18:19.091Z",
-      "when": "Tuesday 10:18",
-      "situation": "morning at virtual_snack_exchange_templat, needs energy 29 hunger 50 thirst 73 fun 100 social 100 curiosity 100 creativity 100",
-      "thought": "Alright, Zibble! Time to get moving! I need to send out those invitations first before anything else. This event needs to be a hit!",
-      "activity": "browse_internet_at_virtual_snack_exchang",
-      "then": [],
-      "why": "To find examples of successful virtual snack exchanges on the internet for inspiration.",
-      "did": [
-        "went to virtual_snack_exchange_templat",
-        "did \"browse internet at virtual snack exchang\" at virtual_snack_exchange_template, a place he built himself"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-01T10:22:23.922Z",
       "when": "Tuesday 10:22",
@@ -729,13 +715,27 @@
         "talk to ducks at pond"
       ],
       "mood": 0.8
+    },
+    {
+      "at": "2026-12-01T13:05:48.674Z",
+      "when": "Tuesday 13:05",
+      "situation": "lunchtime at dock, needs energy 72 hunger 97 thirst 43 fun 100 social 100 curiosity 100 creativity 97",
+      "thought": "Alright, Zibble! Time to get moving! I need to send out those invitations first, but maybe Gerald can give me some tips or ideas for the vir",
+      "activity": "go_fishing",
+      "then": [],
+      "why": "I'll check if there are any interesting fish in the pond that might have some advice, even if it's just to catch them for lunch. Maybe they can help with ideas ",
+      "did": [
+        "went to dock",
+        "went fishing and caught: minnow (into his bag)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "talk_to_ducks",
-      "place": "pond",
-      "at": "2026-12-01T13:01:52.966Z"
+      "activity": "go_fishing",
+      "place": "dock",
+      "at": "2026-12-01T13:05:48.674Z"
     }
   ],
   "inventory": {
@@ -760,7 +760,7 @@
     "fish": {
       "old boot": 1,
       "goldfish": 1,
-      "minnow": 1
+      "minnow": 2
     }
   },
   "curiosities": [
@@ -876,7 +876,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-01T12:56:47Z",
+        "updated": "2026-12-01T13:05:02Z",
         "stars": 1
       },
       {
@@ -920,7 +920,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T13:01:52.966Z"
+    "checked": "2026-12-01T13:05:48.674Z"
   },
   "projects": [
     {
@@ -1191,6 +1191,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T13:05:48.674Z",
+      "text": "Time for a little fishing. Who knows what funny fish I might encounter! And hey, if I get lucky, I can snag a snack or two for later.",
+      "focus": "Check the status of my quest 'Virtual Snack Exchange Kickoff' and get started on sending out invitations."
+    },
+    {
       "at": "2026-12-01T13:01:52.966Z",
       "text": "I wonder if she'll have any tips or maybe even some jokes to lighten my mood. Maybe that spicy radish noodle will do the trick too!",
       "focus": "Check on the status of my quest 'Virtual Snack Exchange Kickoff' and get started on sending out invitations."
@@ -1214,11 +1219,6 @@
       "at": "2026-12-01T12:45:33.243Z",
       "text": "I'll just close my eyes for a bit. My mind will be fresh when I wake up.",
       "focus": ""
-    },
-    {
-      "at": "2026-12-01T12:41:35.332Z",
-      "text": "I need to stop by Doris at the pond. She's always got a quack or two that can cheer me up, and who knows, she might even have some input on organizing virtual events too!",
-      "focus": "Find out if Doris has any ideas for my virtual snack exchange."
     }
   ],
   "secondThoughts": [
