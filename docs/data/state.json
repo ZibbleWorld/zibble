@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 579,
-  "lastTick": "2026-12-01T20:57:04.133Z",
-  "location": "gerald_s_idea_workshop",
-  "activity": "talk_to_gerald",
-  "thought": "Alright, Zibble! Today's the day to kick off that virtual snack exchange and get as many residents involved as possible.",
+  "tick": 580,
+  "lastTick": "2026-12-01T21:01:03.743Z",
+  "location": "cafe",
+  "activity": "work_shift_at_cafe",
+  "thought": "Alright, Zibble! Time to make some headway with my virtual snack exchange and get more residents excited about it.",
   "feeling": {
     "mood": 1,
-    "words": "excited, determined"
+    "words": "focused, enthusiastic"
   },
   "needs": {
-    "energy": 15,
+    "energy": 0,
     "hunger": 100,
     "fun": 100,
     "social": 100,
     "curiosity": 100,
     "creativity": 97,
-    "thirst": 81
+    "thirst": 80
   },
   "recent": [
+    {
+      "at": "2026-12-01T21:01:03.743Z",
+      "when": "Tuesday 21:01",
+      "did": "work shift at cafe at cafe",
+      "why": "Mabel might have tips on how to effectively use social media and email to invite more residents. I need to talk to Gerald for additional ideas too."
+    },
+    {
+      "at": "2026-12-01T21:01:03.743Z",
+      "when": "Tuesday 21:01",
+      "did": "worked a barista shift for Mabel: earned 27 coins (incl. 6 tip), now 1159"
+    },
+    {
+      "at": "2026-12-01T21:01:03.743Z",
+      "when": "Tuesday 21:01",
+      "did": "went to cafe",
+      "why": "Mabel might have tips on how to effectively use social media and email to invite more residents. I need to talk to Gerald for additional ideas too."
+    },
     {
       "at": "2026-12-01T20:57:04.133Z",
       "when": "Tuesday 20:57",
@@ -224,23 +241,6 @@
       "when": "Tuesday 20:01",
       "did": "nap at home",
       "why": "To gather more energy after my cafe shift and prepare for the next tasks."
-    },
-    {
-      "at": "2026-12-01T20:01:49.152Z",
-      "when": "Tuesday 20:01",
-      "did": "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
-    },
-    {
-      "at": "2026-12-01T20:01:49.152Z",
-      "when": "Tuesday 20:01",
-      "did": "went to home",
-      "why": "To gather more energy after my cafe shift and prepare for the next tasks."
-    },
-    {
-      "at": "2026-12-01T19:31:49.887Z",
-      "when": "Tuesday 19:31",
-      "did": "work shift at cafe at cafe",
-      "why": "To earn more coins for snacks and materials needed for the virtual snack exchange."
     }
   ],
   "visitors": {
@@ -269,7 +269,7 @@
     "go_fishing": 15,
     "sell_at_market": 1,
     "check_the_time": 2,
-    "work_shift_at_cafe": 44,
+    "work_shift_at_cafe": 45,
     "browse_the_shelves": 71,
     "tinker_with_inventions_at_swamp_noodle_t": 13,
     "tinker_with_inventions": 3,
@@ -287,7 +287,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T21:01:04.133Z",
+  "nextThinkAt": "2026-12-01T21:05:03.743Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -311,20 +311,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T17:39:19.312Z",
-      "when": "Tuesday 17:39",
-      "situation": "evening at home, needs energy 100 hunger 86 thirst 53 fun 98 social 99 curiosity 98 creativity 93",
-      "thought": "Alright, Zibble! Time for a quick nap to regain some energy before sending out those invitations.",
-      "activity": "nap",
-      "then": [],
-      "why": "To rejuvenate and ensure I can send out the invitations with enthusiasm and clarity.",
-      "did": [
-        "went to home",
-        "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-01T17:54:25.728Z",
       "when": "Tuesday 17:54",
@@ -722,13 +708,27 @@
         "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-01T21:01:03.743Z",
+      "when": "Tuesday 21:01",
+      "situation": "night at cafe, needs energy 0 hunger 100 thirst 80 fun 100 social 100 curiosity 100 creativity 97",
+      "thought": "Alright, Zibble! Time to make some headway with my virtual snack exchange and get more residents excited about it.",
+      "activity": "work_shift_at_cafe",
+      "then": [],
+      "why": "Mabel might have tips on how to effectively use social media and email to invite more residents. I need to talk to Gerald for additional ideas too.",
+      "did": [
+        "went to cafe",
+        "worked a barista shift for Mabel: earned 27 coins (incl. 6 tip), now 1159"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "talk_to_gerald",
-      "place": "gerald_s_idea_workshop",
-      "at": "2026-12-01T20:57:04.133Z"
+      "activity": "work_shift_at_cafe",
+      "place": "cafe",
+      "at": "2026-12-01T21:01:03.743Z"
     }
   ],
   "inventory": {
@@ -743,8 +743,8 @@
     "ferris_rides": 4,
     "seeds_planted": 12,
     "water_drunk": 10,
-    "coins_earned": 1357,
-    "shifts_worked": 61,
+    "coins_earned": 1384,
+    "shifts_worked": 62,
     "vegetables": {
       "radish": 4
     },
@@ -777,10 +777,12 @@
     "go_fishing level 4",
     "work_shift_at_snack_shack level 3"
   ],
-  "coins": 1132,
+  "coins": 1159,
   "health": 100,
   "faints": 0,
-  "danger": [],
+  "danger": [
+    "exhausted"
+  ],
   "github": {
     "login": "ZibbleWorld",
     "name": "Zibble",
@@ -916,7 +918,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T20:57:04.133Z"
+    "checked": "2026-12-01T21:01:03.743Z"
   },
   "projects": [
     {
@@ -1019,13 +1021,13 @@
     "lon": -0.13,
     "temp": 13,
     "feels": 11,
-    "precip": 0.03,
-    "wind": 19,
+    "precip": 0,
+    "wind": 18,
     "isDay": false,
-    "code": 51,
-    "desc": "light drizzle",
-    "kind": "rain",
-    "at": "2026-12-01T20:57:04.224Z",
+    "code": 3,
+    "desc": "overcast",
+    "kind": "cloudy",
+    "at": "2026-12-01T21:01:03.836Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T13:57:41.882Z",
@@ -1187,6 +1189,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T21:01:03.743Z",
+      "text": "I hope Mabel can give me some pointers on social media outreach. Maybe she has some local contacts who could help spread the word faster!",
+      "focus": "Figure out how to effectively use social media and email"
+    },
+    {
       "at": "2026-12-01T20:57:04.133Z",
       "text": "I need to spread the word about the virtual snack exchange. Maybe Gerald can help me find new ways to get residents excited about it. He's such a creative thinker!",
       "focus": "Find out how to use social media and email effectively to invite more residents."
@@ -1210,11 +1217,6 @@
       "at": "2026-12-01T20:40:18.917Z",
       "text": "Time to work hard and make some tasty treats. Maybe I'll find a rare treat in the pond too! It's high time I get back on track with my quest.",
       "focus": "Start sending out invitations to residents of Wobbleton via email and social media platforms."
-    },
-    {
-      "at": "2026-12-01T20:35:49.972Z",
-      "text": "Today's the day! I'll serve up some yummy snacks and maybe even catch a rare treat in the pond. It's high time I got back to work at the Snack Shack!",
-      "focus": "Complete my quest 'Virtual Snack Exchange Kickoff' by sending out invitations."
     }
   ],
   "secondThoughts": [
