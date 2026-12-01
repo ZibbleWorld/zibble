@@ -1,24 +1,35 @@
 {
   "v": 1,
-  "tick": 571,
-  "lastTick": "2026-12-01T20:22:54.242Z",
+  "tick": 572,
+  "lastTick": "2026-12-01T20:26:53.895Z",
   "location": "snack_shack",
   "activity": "work_shift_at_snack_shack",
-  "thought": "Alright, Zibble! Time to earn some coins by serving up delicious snacks at the Snack Shack and maybe catch something tasty while I'm at it.",
+  "thought": "Alright, Zibble! Time to earn some coins by serving up delicious snacks at the Snack Shack and maybe catch something tasty before sending out those invitations.",
   "feeling": {
     "mood": 1,
     "words": "energetic, focused"
   },
   "needs": {
-    "energy": 85,
+    "energy": 70,
     "hunger": 100,
     "fun": 100,
     "social": 99,
     "curiosity": 100,
     "creativity": 97,
-    "thirst": 89
+    "thirst": 88
   },
   "recent": [
+    {
+      "at": "2026-12-01T20:26:53.895Z",
+      "when": "Tuesday 20:26",
+      "did": "work shift at snack shack at snack_shack",
+      "why": "Need to earn coins for snacks and stay productive towards my quest"
+    },
+    {
+      "at": "2026-12-01T20:26:53.895Z",
+      "when": "Tuesday 20:26",
+      "did": "worked a cook shift for Biscuit: earned 25 coins (incl. 6 tip), now 1064"
+    },
     {
       "at": "2026-12-01T20:22:54.242Z",
       "when": "Tuesday 20:22",
@@ -231,17 +242,6 @@
       "when": "Tuesday 18:45",
       "did": "nap at home",
       "why": "To regain energy and prepare for the tasks ahead."
-    },
-    {
-      "at": "2026-12-01T18:45:16.733Z",
-      "when": "Tuesday 18:45",
-      "did": "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
-    },
-    {
-      "at": "2026-12-01T18:45:16.733Z",
-      "when": "Tuesday 18:45",
-      "did": "went to home",
-      "why": "To regain energy and prepare for the tasks ahead."
     }
   ],
   "visitors": {
@@ -261,7 +261,7 @@
     "nap": 68,
     "plant_seeds": 4,
     "drink_water": 10,
-    "work_shift_at_snack_shack": 5,
+    "work_shift_at_snack_shack": 6,
     "cook_and_eat": 36,
     "talk_to_ducks": 72,
     "buy_for_town": 6,
@@ -288,7 +288,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T20:26:54.242Z",
+  "nextThinkAt": "2026-12-01T20:30:53.895Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -312,20 +312,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T16:38:32.350Z",
-      "when": "Tuesday 16:38",
-      "situation": "afternoon at cafe, needs energy 85 hunger 90 thirst 61 fun 96 social 100 curiosity 96 creativity 96",
-      "thought": "I need to stay awake but I'm so tired! Maybe a short nap in the break",
-      "activity": "work_shift_at_cafe",
-      "then": [],
-      "why": "Mabel expects me at work and I want to finish the barista shift before tackling my quests.",
-      "did": [
-        "went to cafe",
-        "worked a barista shift for Mabel: earned 32 coins (incl. 11 tip), now 770"
-      ],
-      "mood": 0
-    },
     {
       "at": "2026-12-01T16:42:38.161Z",
       "when": "Tuesday 16:42",
@@ -727,13 +713,26 @@
         "worked a cook shift for Biscuit: earned 23 coins (incl. 4 tip), now 1039"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-01T20:26:53.895Z",
+      "when": "Tuesday 20:26",
+      "situation": "evening at snack_shack, needs energy 70 hunger 100 thirst 88 fun 100 social 99 curiosity 100 creativity 97",
+      "thought": "Alright, Zibble! Time to earn some coins by serving up delicious snacks at the Snack Shack and maybe catch something tasty before sending ou",
+      "activity": "work_shift_at_snack_shack",
+      "then": [],
+      "why": "Need to earn coins for snacks and stay productive towards my quest",
+      "did": [
+        "worked a cook shift for Biscuit: earned 25 coins (incl. 6 tip), now 1064"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
       "activity": "work_shift_at_snack_shack",
       "place": "snack_shack",
-      "at": "2026-12-01T20:22:54.242Z"
+      "at": "2026-12-01T20:26:53.895Z"
     }
   ],
   "inventory": {
@@ -748,8 +747,8 @@
     "ferris_rides": 4,
     "seeds_planted": 12,
     "water_drunk": 10,
-    "coins_earned": 1264,
-    "shifts_worked": 57,
+    "coins_earned": 1289,
+    "shifts_worked": 58,
     "vegetables": {
       "radish": 4
     },
@@ -782,7 +781,7 @@
     "work_shift_at_snack_shack level 2",
     "go_fishing level 4"
   ],
-  "coins": 1039,
+  "coins": 1064,
   "health": 100,
   "faints": 0,
   "danger": [],
@@ -921,7 +920,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T20:22:54.242Z"
+    "checked": "2026-12-01T20:26:53.895Z"
   },
   "projects": [
     {
@@ -1030,7 +1029,7 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-12-01T20:22:54.328Z",
+    "at": "2026-12-01T20:26:53.982Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T13:57:41.882Z",
@@ -1192,6 +1191,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T20:26:53.895Z",
+      "text": "Time to get back to work! Serving up delicious snacks will keep me busy and ensure I have enough energy to send out those invitations. Plus, who knows what tasty treats I might catch in the pond tonight?",
+      "focus": "Find a variety of snacks to serve at the Snack Shack before working on my quest"
+    },
+    {
       "at": "2026-12-01T20:22:54.242Z",
       "text": "I must keep moving! Work hard at the Snack Shack and maybe catch something tasty. Then it's straight to sending out those invitations!",
       "focus": "Work at the Snack Shack and then send out invitations"
@@ -1215,11 +1219,6 @@
       "at": "2026-12-01T20:06:24.657Z",
       "text": "Alright, Zibble! Time to earn some coins by serving up delicious snacks at the Snack Shack. Maybe Biscuit will have some tips on how to make this snack exchange a success!",
       "focus": "Prepare for sending out invitations to residents of Wobbleton via email and social media platforms"
-    },
-    {
-      "at": "2026-12-01T20:01:49.152Z",
-      "text": "Ah, a good nap will do wonders. I'll stretch these noodly limbs and drift off into dreamland for a bit. Afterward, I can work on organizing the snack exchange with all the clarity of fresh noodles.",
-      "focus": "Sending out invitations to residents of Wobbleton via email and social media platforms."
     }
   ],
   "secondThoughts": [
