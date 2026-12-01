@@ -1,24 +1,46 @@
 {
   "v": 1,
-  "tick": 567,
-  "lastTick": "2026-12-01T20:06:24.657Z",
-  "location": "snack_shack",
-  "activity": "work_shift_at_snack_shack",
-  "thought": "A quick nap sounds perfect after that fizzy soda. I'll just fish for a bit first and then get those invitations ready.",
+  "tick": 568,
+  "lastTick": "2026-12-01T20:10:22.810Z",
+  "location": "dock",
+  "activity": "go_fishing",
+  "thought": "A quick nap sounds perfect after that fizzy soda. I’ll just fish for a bit to pass the time.",
   "feeling": {
     "mood": 1,
-    "words": "relaxed, refreshed"
+    "words": "energized, relaxed"
   },
   "needs": {
     "energy": 85,
     "hunger": 100,
-    "fun": 98,
+    "fun": 100,
     "social": 99,
-    "curiosity": 98,
+    "curiosity": 100,
     "creativity": 97,
-    "thirst": 92
+    "thirst": 91
   },
   "recent": [
+    {
+      "at": "2026-12-01T20:10:22.810Z",
+      "when": "Tuesday 20:10",
+      "did": "go fishing at dock",
+      "why": "Relax and catch some minnows before sending out invitations"
+    },
+    {
+      "at": "2026-12-01T20:10:22.810Z",
+      "when": "Tuesday 20:10",
+      "did": "got better at go fishing (level 4)"
+    },
+    {
+      "at": "2026-12-01T20:10:22.810Z",
+      "when": "Tuesday 20:10",
+      "did": "went fishing and caught: legendary noodle eel (into his bag)"
+    },
+    {
+      "at": "2026-12-01T20:10:22.810Z",
+      "when": "Tuesday 20:10",
+      "did": "went to dock",
+      "why": "Relax and catch some minnows before sending out invitations"
+    },
     {
       "at": "2026-12-01T20:06:24.657Z",
       "when": "Tuesday 20:06",
@@ -217,29 +239,6 @@
       "at": "2026-12-01T18:21:48.956Z",
       "when": "Tuesday 18:21",
       "did": "worked a barista shift for Mabel: earned 28 coins (incl. 7 tip), now 918"
-    },
-    {
-      "at": "2026-12-01T18:21:48.956Z",
-      "when": "Tuesday 18:21",
-      "did": "went to cafe",
-      "why": "I need to rest to ensure I'm sharp when sending out the invitations. Mabel's fizzy soda will keep me alert."
-    },
-    {
-      "at": "2026-12-01T18:17:46.438Z",
-      "when": "Tuesday 18:17",
-      "did": "cook and eat at home",
-      "why": "I need to replenish my energy before I send out the important invitations. Naps are my friend!"
-    },
-    {
-      "at": "2026-12-01T18:17:46.438Z",
-      "when": "Tuesday 18:17",
-      "did": "cooked and ate swordfish (+40 hunger)"
-    },
-    {
-      "at": "2026-12-01T18:13:31.365Z",
-      "when": "Tuesday 18:13",
-      "did": "nap at home",
-      "why": "To regain energy before sending out invitations for the virtual snack exchange event."
     }
   ],
   "visitors": {
@@ -265,7 +264,7 @@
     "buy_for_town": 6,
     "pick_vegetables": 2,
     "tidy_up": 19,
-    "go_fishing": 14,
+    "go_fishing": 15,
     "sell_at_market": 1,
     "check_the_time": 2,
     "work_shift_at_cafe": 44,
@@ -286,7 +285,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T20:10:24.657Z",
+  "nextThinkAt": "2026-12-01T20:14:22.810Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -310,19 +309,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T16:03:23.924Z",
-      "when": "Tuesday 16:03",
-      "situation": "afternoon at cafe, needs energy 68 hunger 92 thirst 64 fun 98 social 100 curiosity 98 creativity 96",
-      "thought": "I need to stay awake but I'm so tired! Maybe a short nap in the break room won't hurt... Wait, Mabel will be disappointed if I don't work to",
-      "activity": "work_shift_at_cafe",
-      "then": [],
-      "why": "Mabel is counting on me to do a good job here and earn more coins for the snack exchange event.",
-      "did": [
-        "worked a barista shift for Mabel: earned 25 coins (incl. 4 tip), now 713"
-      ],
-      "mood": 0.8
-    },
     {
       "at": "2026-12-01T16:07:38.655Z",
       "when": "Tuesday 16:07",
@@ -723,13 +709,28 @@
         "got better at work shift at snack shack (level 2)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-01T20:10:22.810Z",
+      "when": "Tuesday 20:10",
+      "situation": "evening at dock, needs energy 85 hunger 100 thirst 91 fun 100 social 99 curiosity 100 creativity 97",
+      "thought": "A quick nap sounds perfect after that fizzy soda. I’ll just fish for a bit to pass the time.",
+      "activity": "go_fishing",
+      "then": [],
+      "why": "Relax and catch some minnows before sending out invitations",
+      "did": [
+        "went to dock",
+        "went fishing and caught: legendary noodle eel (into his bag)",
+        "got better at go fishing (level 4)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "work_shift_at_snack_shack",
-      "place": "snack_shack",
-      "at": "2026-12-01T20:06:24.657Z"
+      "activity": "go_fishing",
+      "place": "dock",
+      "at": "2026-12-01T20:10:22.810Z"
     }
   ],
   "inventory": {
@@ -756,7 +757,8 @@
       "goldfish": 2,
       "minnow": 3,
       "sardine": 2,
-      "glowing jellyfish": 1
+      "glowing jellyfish": 1,
+      "legendary noodle eel": 1
     }
   },
   "curiosities": [
@@ -766,7 +768,6 @@
     "But... why 2007 to 2009?! Was there a big swamp-noodle convention back then? Did everyone suddenly decide Simon Dark was"
   ],
   "levelUps": [
-    "work_shift_at_cafe level 4",
     "browse_internet level 7",
     "work_shift_at_library level 2",
     "work_shift_at_library level 3",
@@ -775,7 +776,8 @@
     "talk_to_ducks level 6",
     "work_shift_at_cafe level 5",
     "nap level 6",
-    "work_shift_at_snack_shack level 2"
+    "work_shift_at_snack_shack level 2",
+    "go_fishing level 4"
   ],
   "coins": 995,
   "health": 100,
@@ -916,7 +918,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T20:06:24.657Z"
+    "checked": "2026-12-01T20:10:22.810Z"
   },
   "projects": [
     {
@@ -1025,7 +1027,7 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-12-01T20:06:24.744Z",
+    "at": "2026-12-01T20:10:22.895Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T13:57:41.882Z",
@@ -1187,6 +1189,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T20:10:22.810Z",
+      "text": "Ah, the fish are just as wobbly as me. They probably like to play in the water too! Maybe one day they'll join my virtual snack exchange party!",
+      "focus": ""
+    },
+    {
       "at": "2026-12-01T20:06:24.657Z",
       "text": "Alright, Zibble! Time to earn some coins by serving up delicious snacks at the Snack Shack. Maybe Biscuit will have some tips on how to make this snack exchange a success!",
       "focus": "Prepare for sending out invitations to residents of Wobbleton via email and social media platforms"
@@ -1210,11 +1217,6 @@
       "at": "2026-12-01T19:23:37.019Z",
       "text": "A quick nap sounds perfect after that fizzy soda. I'll just fish for a bit first; the pond is so calm today, I might even catch a big one!",
       "focus": "Send out invitations to residents of Wobbleton via email and social media platforms."
-    },
-    {
-      "at": "2026-12-01T19:08:36.909Z",
-      "text": "A fizzy drink never lets me down. It's like a little bubble of happiness in my tummy. Time for a well-deserved nap after this.",
-      "focus": "Nap at home to regain energy"
     }
   ],
   "secondThoughts": [
