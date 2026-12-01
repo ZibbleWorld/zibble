@@ -1,24 +1,35 @@
 {
   "v": 1,
-  "tick": 448,
-  "lastTick": "2026-12-01T08:46:37.766Z",
+  "tick": 449,
+  "lastTick": "2026-12-01T08:50:35.786Z",
   "location": "cafe",
   "activity": "work_shift_at_cafe",
-  "thought": "Alright, Zibble! It's time to make some noise and spread the word about the virtual snack exchange event.",
+  "thought": "Time to get moving! I need to send out those invitations first before diving into more planning.",
   "feeling": {
     "mood": 1,
-    "words": "excited, busy"
+    "words": "excited, productive"
   },
   "needs": {
-    "energy": 19,
+    "energy": 4,
     "hunger": 53,
     "fun": 100,
     "social": 100,
     "curiosity": 100,
     "creativity": 100,
-    "thirst": 90
+    "thirst": 89
   },
   "recent": [
+    {
+      "at": "2026-12-01T08:50:35.786Z",
+      "when": "Tuesday 08:50",
+      "did": "work shift at cafe at cafe",
+      "why": "I need coins for the snack exchange event and Mabel might have some samples."
+    },
+    {
+      "at": "2026-12-01T08:50:35.786Z",
+      "when": "Tuesday 08:50",
+      "did": "worked a barista shift for Mabel: earned 21 coins (incl. 1 tip), now 230"
+    },
     {
       "at": "2026-12-01T08:46:37.766Z",
       "when": "Tuesday 08:46",
@@ -227,17 +238,6 @@
       "when": "Tuesday 07:59",
       "did": "browse internet at virtual snack exchang at virtual_snack_exchange_templat",
       "why": "To find examples of successful virtual snack exchanges on the internet, including those with themed playlists and interactive elements."
-    },
-    {
-      "at": "2026-12-01T07:59:09.240Z",
-      "when": "Tuesday 07:59",
-      "did": "did \"browse internet at virtual snack exchang\" at virtual_snack_exchange_template, a place he built himself"
-    },
-    {
-      "at": "2026-12-01T07:55:06.715Z",
-      "when": "Tuesday 07:55",
-      "did": "browse internet at virtual snack exchang at virtual_snack_exchange_templat",
-      "why": "Research successful virtual snack exchanges for inspiration and ideas to make my event even better."
     }
   ],
   "visitors": {
@@ -266,7 +266,7 @@
     "go_fishing": 7,
     "sell_at_market": 1,
     "check_the_time": 2,
-    "work_shift_at_cafe": 18,
+    "work_shift_at_cafe": 19,
     "browse_the_shelves": 71,
     "tinker_with_inventions_at_swamp_noodle_t": 13,
     "tinker_with_inventions": 3,
@@ -280,11 +280,11 @@
     "talk_to_gerald": 4,
     "browse_internet_at_virtual_snack_exchang": 34
   },
-  "intervalMin": 4,
+  "intervalMin": 5,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T08:50:37.766Z",
+  "nextThinkAt": "2026-12-01T08:55:35.786Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -308,20 +308,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T06:44:05.005Z",
-      "when": "Tuesday 06:44",
-      "situation": "early morning at virtual_snack_exchange_templat, needs energy 3 hunger 55 thirst 26 fun 100 social 100 curiosity 100 creativity 100",
-      "thought": "Spicy radish noodles and cotton candy... both need attention! But the real internet is full of surprises! I wonder if anyone has hosted a sn",
-      "activity": "browse_internet_at_virtual_snack_exchang",
-      "then": [],
-      "why": "To find examples of successful virtual snack exchanges with fun themes and activities for inspiration",
-      "did": [
-        "went to virtual_snack_exchange_templat",
-        "did \"browse internet at virtual snack exchang\" at virtual_snack_exchange_template, a place he built himself"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-01T06:48:11.690Z",
       "when": "Tuesday 06:48",
@@ -742,13 +728,26 @@
         "worked a barista shift for Mabel: earned 22 coins (incl. 2 tip), now 209"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-01T08:50:35.786Z",
+      "when": "Tuesday 08:50",
+      "situation": "early morning at cafe, needs energy 4 hunger 53 thirst 89 fun 100 social 100 curiosity 100 creativity 100",
+      "thought": "Time to get moving! I need to send out those invitations first before diving into more planning.",
+      "activity": "work_shift_at_cafe",
+      "then": [],
+      "why": "I need coins for the snack exchange event and Mabel might have some samples.",
+      "did": [
+        "worked a barista shift for Mabel: earned 21 coins (incl. 1 tip), now 230"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
       "activity": "work_shift_at_cafe",
       "place": "cafe",
-      "at": "2026-12-01T08:46:37.766Z"
+      "at": "2026-12-01T08:50:35.786Z"
     }
   ],
   "inventory": {
@@ -763,8 +762,8 @@
     "ferris_rides": 4,
     "seeds_planted": 12,
     "water_drunk": 9,
-    "coins_earned": 423,
-    "shifts_worked": 21,
+    "coins_earned": 444,
+    "shifts_worked": 22,
     "vegetables": {
       "radish": 7
     },
@@ -794,10 +793,12 @@
     "work_shift_at_cafe level 4",
     "browse_internet level 7"
   ],
-  "coins": 209,
+  "coins": 230,
   "health": 98,
   "faints": 0,
-  "danger": [],
+  "danger": [
+    "exhausted"
+  ],
   "github": {
     "login": "ZibbleWorld",
     "name": "Zibble",
@@ -933,7 +934,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T08:46:37.766Z"
+    "checked": "2026-12-01T08:50:35.786Z"
   },
   "projects": [
     {
@@ -1042,12 +1043,12 @@
     "code": 51,
     "desc": "light drizzle",
     "kind": "rain",
-    "at": "2026-12-01T08:46:37.895Z",
+    "at": "2026-12-01T08:50:35.908Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T02:08:43.235Z",
   "lastProfileEdit": "2026-12-01T01:24:31.022Z",
-  "onBreak": false,
+  "onBreak": true,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1204,6 +1205,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T08:50:35.786Z",
+      "text": "Alright, Zibble! It's time to make some noise and spread the word about Wobbleton's Virtual Snack Exchange. I hope everyone can join!",
+      "focus": "Send out invitations and gather resources"
+    },
+    {
       "at": "2026-12-01T08:46:37.766Z",
       "text": "I hope Mabel isn't too busy. I really need those coins, and maybe she has some extra snacks I can use as samples for the event!",
       "focus": "complete the virtual snack exchange kickoff quest"
@@ -1227,11 +1233,6 @@
       "at": "2026-12-01T08:29:30.005Z",
       "text": "I need to see how others have organized their snack exchanges. Maybe I can steal some of their best ideas for my own virtual party! But first, I must send out those invitations!",
       "focus": "Find examples of successful virtual snack exchanges and create a themed playlist"
-    },
-    {
-      "at": "2026-12-01T08:25:29.480Z",
-      "text": "First things first! I'll stop by the cafe and use my laptop there to send those invitations. Doris might be grumpy, but she's a duck, not a robot. I just have to push through!",
-      "focus": ""
     }
   ],
   "secondThoughts": [
