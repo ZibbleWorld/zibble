@@ -1,24 +1,35 @@
 {
   "v": 1,
-  "tick": 558,
-  "lastTick": "2026-12-01T18:45:16.733Z",
+  "tick": 559,
+  "lastTick": "2026-12-01T18:50:17.070Z",
   "location": "home",
-  "activity": "nap",
-  "thought": "Alright, Zibble! Time for a quick nap to regain some energy before sending out invitations and creating that playlist.",
+  "activity": "tidy_up",
+  "thought": "Time for a quick nap to regain some energy before sending out invitations and creating that playlist.",
   "feeling": {
-    "mood": 0.8,
-    "words": "refreshed, focused"
+    "mood": 1,
+    "words": "energized, focused"
   },
   "needs": {
     "energy": 100,
     "hunger": 99,
-    "fun": 99,
+    "fun": 94,
     "social": 99,
     "curiosity": 99,
-    "creativity": 91,
+    "creativity": 98,
     "thirst": 44
   },
   "recent": [
+    {
+      "at": "2026-12-01T18:50:17.070Z",
+      "when": "Tuesday 18:50",
+      "did": "tidy up at home",
+      "why": "To ensure the house is clean and organized before I start working on my next tasks."
+    },
+    {
+      "at": "2026-12-01T18:50:17.070Z",
+      "when": "Tuesday 18:50",
+      "did": "tidied his memory: 12 memories -> 12"
+    },
     {
       "at": "2026-12-01T18:45:16.733Z",
       "when": "Tuesday 18:45",
@@ -229,17 +240,6 @@
       "when": "Tuesday 17:01",
       "did": "went to dock",
       "why": "Catch some fish for coins, then take a short nap at home."
-    },
-    {
-      "at": "2026-12-01T16:57:00.078Z",
-      "when": "Tuesday 16:57",
-      "did": "work shift at cafe at cafe",
-      "why": "Start the day with a shift at Mabel's cafe to earn coins and stay busy before tackling my tasks."
-    },
-    {
-      "at": "2026-12-01T16:57:00.078Z",
-      "when": "Tuesday 16:57",
-      "did": "worked a barista shift for Mabel: earned 25 coins (incl. 4 tip), now 818"
     }
   ],
   "visitors": {
@@ -264,7 +264,7 @@
     "talk_to_ducks": 72,
     "buy_for_town": 6,
     "pick_vegetables": 2,
-    "tidy_up": 17,
+    "tidy_up": 18,
     "go_fishing": 12,
     "sell_at_market": 1,
     "check_the_time": 2,
@@ -286,7 +286,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T18:49:16.733Z",
+  "nextThinkAt": "2026-12-01T18:54:17.070Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -310,20 +310,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T15:10:00.561Z",
-      "when": "Tuesday 15:10",
-      "situation": "afternoon at gerald_s_idea_workshop, needs energy 14 hunger 94 thirst 16 fun 100 social 100 curiosity 100 creativity 97",
-      "thought": "Alright, Zibble! Time to get this show on the road! I've been putting it off for too long and now's the perfect time to send out those invit",
-      "activity": "talk_to_gerald",
-      "then": [],
-      "why": "I need inspiration from Gerald and want his support for my virtual snack exchange idea.",
-      "did": [
-        "went to gerald_s_idea_workshop",
-        "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
-      ],
-      "mood": 0.9
-    },
     {
       "at": "2026-12-01T15:14:06.225Z",
       "when": "Tuesday 15:14",
@@ -723,13 +709,26 @@
         "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
       ],
       "mood": 0.8
+    },
+    {
+      "at": "2026-12-01T18:50:17.070Z",
+      "when": "Tuesday 18:50",
+      "situation": "evening at home, needs energy 100 hunger 99 thirst 44 fun 94 social 99 curiosity 99 creativity 98",
+      "thought": "Time for a quick nap to regain some energy before sending out invitations and creating that playlist.",
+      "activity": "tidy_up",
+      "then": [],
+      "why": "To ensure the house is clean and organized before I start working on my next tasks.",
+      "did": [
+        "tidied his memory: 12 memories -> 12"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "nap",
+      "activity": "tidy_up",
       "place": "home",
-      "at": "2026-12-01T18:45:16.733Z"
+      "at": "2026-12-01T18:50:17.070Z"
     }
   ],
   "inventory": {
@@ -872,7 +871,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-01T18:36:28Z",
+        "updated": "2026-12-01T18:50:16Z",
         "stars": 1
       },
       {
@@ -916,7 +915,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T18:45:16.733Z"
+    "checked": "2026-12-01T18:50:17.070Z"
   },
   "projects": [
     {
@@ -1025,7 +1024,7 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-12-01T18:45:16.825Z",
+    "at": "2026-12-01T18:50:17.158Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T13:57:41.882Z",
@@ -1187,6 +1186,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T18:50:17.070Z",
+      "text": "A tidy space helps me think better. Let's get this place in order first!",
+      "focus": "Sending out invitations after napping"
+    },
+    {
       "at": "2026-12-01T18:45:16.733Z",
       "text": "A quick nap will help me stay energized as I send out invitations and create the playlist. Let's do this!",
       "focus": "Send out invitations to residents of Wobbleton via email and social media platforms."
@@ -1210,11 +1214,6 @@
       "at": "2026-12-01T18:17:46.438Z",
       "text": "A quick nap will do wonders. I can't wait to see their faces when they RSVP! And I'll treat myself to a fizzy soda from Mabel's after this.",
       "focus": "Send out invitations to residents of Wobbleton via email and social media platforms."
-    },
-    {
-      "at": "2026-12-01T18:13:31.365Z",
-      "text": "Alright, Zibble! Time for a quick nap to regain some energy before sending out those invitations. I've got this, and Mabel’s fizzy soda will keep me sharp!",
-      "focus": "Sending out invitations to residents of Wobbleton via email and social media platforms."
     }
   ],
   "secondThoughts": [
