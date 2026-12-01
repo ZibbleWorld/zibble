@@ -1,16 +1,16 @@
 {
   "v": 1,
-  "tick": 439,
-  "lastTick": "2026-12-01T08:07:23.055Z",
+  "tick": 440,
+  "lastTick": "2026-12-01T08:12:25.016Z",
   "location": "cafe",
   "activity": "work_shift_at_cafe",
   "thought": "Time to get moving! I need to send out those invitations first before anything else.",
   "feeling": {
     "mood": 1,
-    "words": "determined, excited"
+    "words": "determined and excited"
   },
   "needs": {
-    "energy": 34,
+    "energy": 19,
     "hunger": 53,
     "fun": 100,
     "social": 100,
@@ -19,6 +19,28 @@
     "thirst": 96
   },
   "recent": [
+    {
+      "at": "2026-12-01T08:12:25.016Z",
+      "when": "Tuesday 08:12",
+      "did": "work shift at cafe at cafe",
+      "why": "I need to earn coins for snacks and start sending out invitations."
+    },
+    {
+      "at": "2026-12-01T08:12:25.016Z",
+      "when": "Tuesday 08:12",
+      "did": "got better at work shift at cafe (level 4)"
+    },
+    {
+      "at": "2026-12-01T08:12:25.016Z",
+      "when": "Tuesday 08:12",
+      "did": "worked a barista shift for Mabel: earned 20 coins (incl. 2 tip), now 133"
+    },
+    {
+      "at": "2026-12-01T08:12:25.016Z",
+      "when": "Tuesday 08:12",
+      "did": "went to cafe",
+      "why": "I need to earn coins for snacks and start sending out invitations."
+    },
     {
       "at": "2026-12-01T08:07:23.055Z",
       "when": "Tuesday 08:07",
@@ -218,29 +240,6 @@
       "when": "Tuesday 07:25",
       "did": "went to virtual_snack_exchange_templat",
       "why": "To find examples of successful virtual snack exchanges on the internet to inspire my event and learn from them."
-    },
-    {
-      "at": "2026-12-01T07:22:00.175Z",
-      "when": "Tuesday 07:22",
-      "did": "browse the shelves at store",
-      "why": "I need inspiration for the playlist, and maybe find examples of successful virtual snack exchanges to learn from."
-    },
-    {
-      "at": "2026-12-01T07:22:00.175Z",
-      "when": "Tuesday 07:22",
-      "did": "browsed Old Tom's shelves: rock 2, flower 3, mushroom 4, flag 5, sign 5, tree 6"
-    },
-    {
-      "at": "2026-12-01T07:22:00.175Z",
-      "when": "Tuesday 07:22",
-      "did": "went to store",
-      "why": "I need inspiration for the playlist, and maybe find examples of successful virtual snack exchanges to learn from."
-    },
-    {
-      "at": "2026-12-01T07:17:53.289Z",
-      "when": "Tuesday 07:17",
-      "did": "browse internet at virtual snack exchang at virtual_snack_exchange_templat",
-      "why": "To find examples of successful virtual snack exchanges for inspiration and ideas."
     }
   ],
   "visitors": {
@@ -269,7 +268,7 @@
     "go_fishing": 7,
     "sell_at_market": 1,
     "check_the_time": 2,
-    "work_shift_at_cafe": 14,
+    "work_shift_at_cafe": 15,
     "browse_the_shelves": 71,
     "tinker_with_inventions_at_swamp_noodle_t": 13,
     "tinker_with_inventions": 3,
@@ -283,11 +282,11 @@
     "talk_to_gerald": 4,
     "browse_internet_at_virtual_snack_exchang": 33
   },
-  "intervalMin": 5,
+  "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T08:12:23.055Z",
+  "nextThinkAt": "2026-12-01T08:16:25.016Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -311,19 +310,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T06:05:36.526Z",
-      "when": "Tuesday 06:05",
-      "situation": "early morning at cafe, needs energy 19 hunger 56 thirst 34 fun 100 social 100 curiosity 100 creativity 100",
-      "thought": "Spicy radish noodles and cotton candy... both need attention! But the virtual snack exchange requires more than just snacks.",
-      "activity": "browse_internet",
-      "then": [],
-      "why": "Find examples of themed playlists for virtual snack exchanges to inspire my own event.",
-      "did": [
-        "went to cafe"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-01T06:09:43.551Z",
       "when": "Tuesday 06:09",
@@ -740,18 +726,28 @@
         "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-01T08:12:25.016Z",
+      "when": "Tuesday 08:12",
+      "situation": "early morning at cafe, needs energy 19 hunger 53 thirst 96 fun 100 social 100 curiosity 100 creativity 100",
+      "thought": "Time to get moving! I need to send out those invitations first before anything else.",
+      "activity": "work_shift_at_cafe",
+      "then": [],
+      "why": "I need to earn coins for snacks and start sending out invitations.",
+      "did": [
+        "went to cafe",
+        "worked a barista shift for Mabel: earned 20 coins (incl. 2 tip), now 133",
+        "got better at work shift at cafe (level 4)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
       "activity": "work_shift_at_cafe",
       "place": "cafe",
-      "at": "2026-12-01T08:07:23.055Z"
-    },
-    {
-      "activity": "nap",
-      "place": "home",
-      "at": "2026-12-01T08:09:53.055Z"
+      "at": "2026-12-01T08:12:25.016Z"
     }
   ],
   "inventory": {
@@ -766,8 +762,8 @@
     "ferris_rides": 4,
     "seeds_planted": 12,
     "water_drunk": 9,
-    "coins_earned": 327,
-    "shifts_worked": 17,
+    "coins_earned": 347,
+    "shifts_worked": 18,
     "vegetables": {
       "radish": 7
     },
@@ -786,7 +782,6 @@
     "Wait...it's a song about F1? What even IS an F1? Does it involve speedy things? I hope there’s splashing!"
   ],
   "levelUps": [
-    "read_book level 3",
     "build_website level 3",
     "drink_water level 3",
     "nap level 5",
@@ -795,10 +790,11 @@
     "browse_internet_at_virtual_snack_exchang level 3",
     "browse_the_shelves level 6",
     "browse_internet_at_virtual_snack_exchang level 4",
-    "browse_internet_at_virtual_snack_exchang level 5"
+    "browse_internet_at_virtual_snack_exchang level 5",
+    "work_shift_at_cafe level 4"
   ],
-  "coins": 113,
-  "health": 96,
+  "coins": 133,
+  "health": 97,
   "faints": 0,
   "danger": [],
   "github": {
@@ -892,7 +888,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-01T08:04:51Z",
+        "updated": "2026-12-01T08:10:54Z",
         "stars": 1
       },
       {
@@ -936,7 +932,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T08:07:23.055Z"
+    "checked": "2026-12-01T08:12:25.016Z"
   },
   "projects": [
     {
@@ -1045,12 +1041,12 @@
     "code": 51,
     "desc": "light drizzle",
     "kind": "rain",
-    "at": "2026-12-01T08:07:23.200Z",
+    "at": "2026-12-01T08:12:25.110Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T02:08:43.235Z",
   "lastProfileEdit": "2026-12-01T01:24:31.022Z",
-  "onBreak": true,
+  "onBreak": false,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1207,6 +1203,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T08:12:25.016Z",
+      "text": "Alright, Zibble! First things first. Let's make this virtual snack exchange happen!",
+      "focus": "Prepare the list of residents to invite and craft a friendly invitation email."
+    },
+    {
       "at": "2026-12-01T08:07:23.055Z",
       "text": "Okay, Zibble, focus. First things first: send those invitations! Let's get this party started!",
       "focus": "Organize a list of residents to invite"
@@ -1229,11 +1230,6 @@
     {
       "at": "2026-12-01T07:51:08.721Z",
       "text": "Alright, Zibble, let's get this done! I need to talk to Mabel at the cafe first and then head over to my laptop to start composing those emails.",
-      "focus": "Finish sending out invitations and find more snack exchange examples."
-    },
-    {
-      "at": "2026-12-01T07:47:11.894Z",
-      "text": "Time for a quick sip of water. I need to stay hydrated and focused on my quest!",
       "focus": "Finish sending out invitations and find more snack exchange examples."
     }
   ],
