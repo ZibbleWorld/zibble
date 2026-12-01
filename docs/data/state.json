@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 606,
-  "lastTick": "2026-12-01T22:52:07.512Z",
-  "location": "swamp_noodle_tower",
-  "activity": "tinker_with_inventions_at_swamp_noodle_t",
-  "thought": "Maybe Doris has some contacts I can use to get the word out faster!",
+  "tick": 607,
+  "lastTick": "2026-12-01T22:56:27.073Z",
+  "location": "pond",
+  "activity": "talk_to_ducks",
+  "thought": "I need a sign for my event, and maybe some help spreading the word! Quack!",
   "feeling": {
     "mood": 1,
-    "words": "excited, curious"
+    "words": "excited and determined"
   },
   "needs": {
     "energy": 21,
@@ -16,9 +16,26 @@
     "social": 100,
     "curiosity": 100,
     "creativity": 97,
-    "thirst": 57
+    "thirst": 56
   },
   "recent": [
+    {
+      "at": "2026-12-01T22:56:27.073Z",
+      "when": "Tuesday 22:56",
+      "did": "talk to ducks at pond",
+      "why": "To ask Doris and her duck friends to spread the word about the virtual snack exchange."
+    },
+    {
+      "at": "2026-12-01T22:56:27.073Z",
+      "when": "Tuesday 22:56",
+      "did": "talk to ducks at pond"
+    },
+    {
+      "at": "2026-12-01T22:56:27.073Z",
+      "when": "Tuesday 22:56",
+      "did": "went to pond",
+      "why": "To ask Doris and her duck friends to spread the word about the virtual snack exchange."
+    },
     {
       "at": "2026-12-01T22:52:07.512Z",
       "when": "Tuesday 22:52",
@@ -222,23 +239,6 @@
       "at": "2026-12-01T22:07:18.347Z",
       "when": "Tuesday 22:07",
       "did": "worked a cook shift for Biscuit: earned 22 coins (incl. 1 tip), now 1156"
-    },
-    {
-      "at": "2026-12-01T22:07:18.347Z",
-      "when": "Tuesday 22:07",
-      "did": "went to snack_shack",
-      "why": "Earning more coins to buy snacks and spread the word about the snack exchange."
-    },
-    {
-      "at": "2026-12-01T22:03:08.325Z",
-      "when": "Tuesday 22:03",
-      "did": "talk to gerald at gerald_s_idea_workshop",
-      "why": "Gerald might have useful contacts for my virtual snack exchange and could help me spread the word more effectively."
-    },
-    {
-      "at": "2026-12-01T22:03:08.325Z",
-      "when": "Tuesday 22:03",
-      "did": "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
     }
   ],
   "visitors": {
@@ -260,7 +260,7 @@
     "drink_water": 10,
     "work_shift_at_snack_shack": 12,
     "cook_and_eat": 36,
-    "talk_to_ducks": 84,
+    "talk_to_ducks": 85,
     "buy_for_town": 6,
     "pick_vegetables": 2,
     "tidy_up": 19,
@@ -285,7 +285,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T22:56:07.512Z",
+  "nextThinkAt": "2026-12-01T23:00:27.073Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -309,19 +309,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T20:49:10.699Z",
-      "when": "Tuesday 20:49",
-      "situation": "evening at pond, needs energy 25 hunger 100 thirst 83 fun 100 social 100 curiosity 100 creativity 97",
-      "thought": "Alright, Zibble! Time to make some headway with my virtual snack exchange. I need to talk to Doris for her contacts and start sending out th",
-      "activity": "talk_to_ducks",
-      "then": [],
-      "why": "Doris might have useful contacts to spread the word about the virtual snack exchange faster than social media alone. Plus, I owe her a proper hello after our la",
-      "did": [
-        "talk to ducks at pond"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-01T20:53:08.363Z",
       "when": "Tuesday 20:53",
@@ -731,13 +718,27 @@
         "got better at tinker with inventions at swamp noodle t (level 4)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-01T22:56:27.073Z",
+      "when": "Tuesday 22:56",
+      "situation": "night at pond, needs energy 21 hunger 100 thirst 56 fun 100 social 100 curiosity 100 creativity 97",
+      "thought": "I need a sign for my event, and maybe some help spreading the word! Quack!",
+      "activity": "talk_to_ducks",
+      "then": [],
+      "why": "To ask Doris and her duck friends to spread the word about the virtual snack exchange.",
+      "did": [
+        "went to pond",
+        "talk to ducks at pond"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "tinker_with_inventions_at_swamp_noodle_t",
-      "place": "swamp_noodle_tower",
-      "at": "2026-12-01T22:52:07.512Z"
+      "activity": "talk_to_ducks",
+      "place": "pond",
+      "at": "2026-12-01T22:56:27.073Z"
     }
   ],
   "inventory": {
@@ -881,7 +882,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-01T22:45:59Z",
+        "updated": "2026-12-01T22:56:26Z",
         "stars": 1
       },
       {
@@ -925,7 +926,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T22:52:07.512Z"
+    "checked": "2026-12-01T22:56:27.073Z"
   },
   "projects": [
     {
@@ -1034,7 +1035,7 @@
     "code": 51,
     "desc": "light drizzle",
     "kind": "rain",
-    "at": "2026-12-01T22:52:07.605Z",
+    "at": "2026-12-01T22:56:27.183Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T22:48:00.919Z",
@@ -1196,6 +1197,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T22:56:27.073Z",
+      "text": "Doris, I really need your help with this. Can you use your contacts and charm to get everyone excited about our event? And maybe we can make some signs too! Quack!",
+      "focus": "Complete the next step of my quest 'Virtual Snack Exchange Kickoff'."
+    },
+    {
       "at": "2026-12-01T22:52:07.512Z",
       "text": "Alright, Zibble! Today's the day to kick off that virtual snack exchange. I need to stop by Doris at the pond first though; she might have some contacts to get the word out faster. Maybe some of her duck friends can spread the message far and wide!",
       "focus": "talk_to_doris_at_pond"
@@ -1219,15 +1225,9 @@
       "at": "2026-12-01T22:35:48.634Z",
       "text": "I need to make some progress on my quest. Maybe Doris has some contacts I can use to get the word out faster! Quack, quack!",
       "focus": "Make a list of all the residents who might be interested in this event."
-    },
-    {
-      "at": "2026-12-01T22:31:38.383Z",
-      "text": "I need that energy boost! Maybe I'll pick up a radish too, just in case. And if I can earn enough coins, maybe I can buy that sign 'Spicy Radish Noodle Exchange H' from Old Tom!",
-      "focus": "Send out the invitation and wait for RSVPs from other noodle-friends."
     }
   ],
   "secondThoughts": [
-    "Hang on, I keep going on about my tummy, but it's actually full! Enough food talk. What else is going on in my life?",
     "I haven't made progress on my quest \"Virtual Snack Exchange Kickoff\" for hours."
   ]
 }
