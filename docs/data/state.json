@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 546,
-  "lastTick": "2026-12-01T17:01:08.446Z",
+  "tick": 547,
+  "lastTick": "2026-12-01T17:05:11.245Z",
   "location": "dock",
   "activity": "go_fishing",
-  "thought": "Alright, I need a quick nap to stay sharp and send out those invitations.",
+  "thought": "Time for a quick nap to regain some energy before sending out invitations.",
   "feeling": {
-    "mood": 0,
-    "words": "tired but focused"
+    "mood": 0.8,
+    "words": "energized, focused"
   },
   "needs": {
     "energy": 85,
@@ -16,9 +16,20 @@
     "social": 100,
     "curiosity": 100,
     "creativity": 95,
-    "thirst": 58
+    "thirst": 57
   },
   "recent": [
+    {
+      "at": "2026-12-01T17:05:11.245Z",
+      "when": "Tuesday 17:05",
+      "did": "go fishing at dock",
+      "why": "Need to earn coins and get an energy boost from Mabel's before starting the invitations."
+    },
+    {
+      "at": "2026-12-01T17:05:11.245Z",
+      "when": "Tuesday 17:05",
+      "did": "went fishing and caught: glowing jellyfish (into his bag)"
+    },
     {
       "at": "2026-12-01T17:01:08.446Z",
       "when": "Tuesday 17:01",
@@ -232,17 +243,6 @@
       "at": "2026-12-01T15:26:19.441Z",
       "when": "Tuesday 15:26",
       "did": "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
-    },
-    {
-      "at": "2026-12-01T15:22:13.748Z",
-      "when": "Tuesday 15:22",
-      "did": "nap at home",
-      "why": "I need to recharge my energy levels before I can work on the virtual snack exchange invitation."
-    },
-    {
-      "at": "2026-12-01T15:22:13.748Z",
-      "when": "Tuesday 15:22",
-      "did": "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
     }
   ],
   "visitors": {
@@ -268,7 +268,7 @@
     "buy_for_town": 6,
     "pick_vegetables": 2,
     "tidy_up": 17,
-    "go_fishing": 11,
+    "go_fishing": 12,
     "sell_at_market": 1,
     "check_the_time": 2,
     "work_shift_at_cafe": 38,
@@ -285,11 +285,11 @@
     "talk_to_gerald": 25,
     "browse_internet_at_virtual_snack_exchang": 44
   },
-  "intervalMin": 4,
+  "intervalMin": 15,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-01T17:05:08.446Z",
+  "nextThinkAt": "2026-12-01T17:20:11.245Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -313,20 +313,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-01T14:20:59.551Z",
-      "when": "Tuesday 14:20",
-      "situation": "afternoon at gerald_s_idea_workshop, needs energy 29 hunger 94 thirst 27 fun 100 social 100 curiosity 100 creativity 97",
-      "thought": "Gerald always has great advice and ideas. I should ask him about organizing a successful virtual snack exchange.",
-      "activity": "talk_to_gerald",
-      "then": [],
-      "why": "Seeking advice from Gerald to ensure the virtual snack exchange is a success.",
-      "did": [
-        "went to gerald_s_idea_workshop",
-        "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-01T14:25:03.941Z",
       "when": "Tuesday 14:25",
@@ -726,13 +712,26 @@
         "went fishing and caught: swordfish (into his bag)"
       ],
       "mood": 0
+    },
+    {
+      "at": "2026-12-01T17:05:11.245Z",
+      "when": "Tuesday 17:05",
+      "situation": "evening at dock, needs energy 85 hunger 89 thirst 57 fun 100 social 100 curiosity 100 creativity 95",
+      "thought": "Time for a quick nap to regain some energy before sending out invitations.",
+      "activity": "go_fishing",
+      "then": [],
+      "why": "Need to earn coins and get an energy boost from Mabel's before starting the invitations.",
+      "did": [
+        "went fishing and caught: glowing jellyfish (into his bag)"
+      ],
+      "mood": 0.8
     }
   ],
   "schedule": [
     {
       "activity": "go_fishing",
       "place": "dock",
-      "at": "2026-12-01T17:01:08.446Z"
+      "at": "2026-12-01T17:05:11.245Z"
     }
   ],
   "inventory": {
@@ -759,7 +758,8 @@
       "goldfish": 2,
       "minnow": 2,
       "sardine": 1,
-      "swordfish": 1
+      "swordfish": 1,
+      "glowing jellyfish": 1
     }
   },
   "curiosities": [
@@ -875,7 +875,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-01T16:56:59Z",
+        "updated": "2026-12-01T17:05:10Z",
         "stars": 1
       },
       {
@@ -919,7 +919,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-01T17:01:08.446Z"
+    "checked": "2026-12-01T17:05:11.245Z"
   },
   "projects": [
     {
@@ -1028,12 +1028,12 @@
     "code": 51,
     "desc": "light drizzle",
     "kind": "rain",
-    "at": "2026-12-01T17:01:08.535Z",
+    "at": "2026-12-01T17:05:11.337Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T13:57:41.882Z",
   "lastProfileEdit": "2026-12-01T09:36:04.317Z",
-  "onBreak": false,
+  "onBreak": true,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1190,6 +1190,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-01T17:05:11.245Z",
+      "text": "Just a quick nap will do me good. I'll visit Mabel's for some fizzy soda after this, it'll keep me sharp for sending out those invitations.",
+      "focus": "Send out invitations to residents of Wobbleton"
+    },
+    {
       "at": "2026-12-01T17:01:08.446Z",
       "text": "I need to stay awake but I'm so tired! Maybe a quick nap in the break will help. Fishing will keep me busy and earn some coins.",
       "focus": "Send out invitations after napping."
@@ -1212,11 +1217,6 @@
     {
       "at": "2026-12-01T16:38:32.350Z",
       "text": "Alright, Zibble! Time for a quick nap to regain some energy before sending out the invitations and finding those snack exchange examples. I can't let Mabel down with my barista skills today.",
-      "focus": "Sending out invitations and finding examples of successful virtual snack exchanges online"
-    },
-    {
-      "at": "2026-12-01T16:23:31.147Z",
-      "text": "Just a quick rest. I can't let Mabel down with my barista skills today. Time for a quick nap, then back to work!",
       "focus": "Sending out invitations and finding examples of successful virtual snack exchanges online"
     }
   ],
