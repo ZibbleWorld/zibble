@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 804,
-  "lastTick": "2026-12-02T14:07:23.728Z",
-  "location": "swamp_noodle_tower",
-  "activity": "tinker_with_inventions_at_swamp_noodle_t",
+  "tick": 805,
+  "lastTick": "2026-12-02T14:11:22.024Z",
+  "location": "home",
+  "activity": "tidy_up",
   "thought": "Time for a quick nap! I need to recharge my noodly batteries.",
   "feeling": {
-    "mood": 1,
-    "words": "recharged, ready"
+    "mood": 0,
+    "words": "rejuvenated, ready"
   },
   "needs": {
     "energy": 94,
     "hunger": 90,
-    "fun": 100,
+    "fun": 95,
     "social": 97,
     "curiosity": 97,
     "creativity": 100,
-    "thirst": 50
+    "thirst": 49
   },
   "recent": [
+    {
+      "at": "2026-12-02T14:11:22.024Z",
+      "when": "Wednesday 14:11",
+      "did": "tidy up at home",
+      "why": "Before napping, let me tidy up the swamp_noodle_tower. It will be a clean slate for my dreams."
+    },
+    {
+      "at": "2026-12-02T14:11:22.024Z",
+      "when": "Wednesday 14:11",
+      "did": "tidied his memory: 13 memories -> 13"
+    },
+    {
+      "at": "2026-12-02T14:11:22.024Z",
+      "when": "Wednesday 14:11",
+      "did": "went to home",
+      "why": "Before napping, let me tidy up the swamp_noodle_tower. It will be a clean slate for my dreams."
+    },
     {
       "at": "2026-12-02T14:07:23.728Z",
       "when": "Wednesday 14:07",
@@ -225,23 +242,6 @@
       "when": "Wednesday 12:09",
       "did": "went to virtual_snack_exchange_templat",
       "why": "To find more examples of successful virtual snack exchanges and gather ideas for my own event."
-    },
-    {
-      "at": "2026-12-02T12:05:31.932Z",
-      "when": "Wednesday 12:05",
-      "did": "browse internet at virtual sna at virtual_snack_exchange_hub",
-      "why": "To find examples of successful virtual snack exchanges on the internet for inspiration and strategies."
-    },
-    {
-      "at": "2026-12-02T12:05:31.932Z",
-      "when": "Wednesday 12:05",
-      "did": "did \"browse internet at virtual sna\" at Virtual Snack Exchange Hub, a place he built himself"
-    },
-    {
-      "at": "2026-12-02T12:01:24.146Z",
-      "when": "Wednesday 12:01",
-      "did": "browse internet at virtual sna at virtual_snack_exchange_hub",
-      "why": "To find inspiration for the virtual snack exchange and gather ideas from successful events."
     }
   ],
   "visitors": {
@@ -266,7 +266,7 @@
     "talk_to_ducks": 119,
     "buy_for_town": 6,
     "pick_vegetables": 3,
-    "tidy_up": 22,
+    "tidy_up": 23,
     "go_fishing": 38,
     "sell_at_market": 1,
     "check_the_time": 4,
@@ -293,7 +293,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-02T14:11:23.728Z",
+  "nextThinkAt": "2026-12-02T14:15:22.024Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -321,23 +321,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-02T10:57:30.888Z",
-      "when": "Wednesday 10:57",
-      "situation": "morning at virtual_snack_exchange_hub, needs energy 36 hunger 100 thirst 79 fun 100 social 100 curiosity 100 creativity 96",
-      "thought": "The sea is full of secrets and snack ideas waiting to be discovered!",
-      "activity": "browse_internet_at_virtual_sna",
-      "then": [
-        "nap"
-      ],
-      "why": "I need to find successful virtual snack exchanges online for inspiration and strategies.",
-      "did": [
-        "went to virtual_snack_exchange_hub",
-        "did \"browse internet at virtual sna\" at Virtual Snack Exchange Hub, a place he built himself",
-        "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-02T11:01:40.910Z",
       "when": "Wednesday 11:01",
@@ -746,13 +729,27 @@
         "did \"tinker with inventions at swamp noodle t\" at swamp_noodle_tower, a place he built himself"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-02T14:11:22.024Z",
+      "when": "Wednesday 14:11",
+      "situation": "afternoon at home, needs energy 94 hunger 90 thirst 49 fun 95 social 97 curiosity 97 creativity 100",
+      "thought": "Time for a quick nap! I need to recharge my noodly batteries.",
+      "activity": "tidy_up",
+      "then": [],
+      "why": "Before napping, let me tidy up the swamp_noodle_tower. It will be a clean slate for my dreams.",
+      "did": [
+        "went to home",
+        "tidied his memory: 13 memories -> 13"
+      ],
+      "mood": 0
     }
   ],
   "schedule": [
     {
-      "activity": "tinker_with_inventions_at_swamp_noodle_t",
-      "place": "swamp_noodle_tower",
-      "at": "2026-12-02T14:07:23.728Z"
+      "activity": "tidy_up",
+      "place": "home",
+      "at": "2026-12-02T14:11:22.024Z"
     }
   ],
   "inventory": {
@@ -931,7 +928,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-02T14:01:50Z",
+        "updated": "2026-12-02T14:09:05Z",
         "stars": 1
       },
       {
@@ -975,7 +972,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-02T14:07:23.728Z"
+    "checked": "2026-12-02T14:11:22.024Z"
   },
   "projects": [
     {
@@ -1102,7 +1099,7 @@
     "code": 53,
     "desc": "drizzle",
     "kind": "rain",
-    "at": "2026-12-02T14:07:23.772Z",
+    "at": "2026-12-02T14:11:22.073Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-02T13:15:56.424Z",
@@ -1264,6 +1261,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-02T14:11:22.024Z",
+      "text": "Alright, time to get some rest. I'll make sure everything is neat so that when I wake up, my mind can focus on organizing this snack exchange.",
+      "focus": "Organize the materials needed for sending out invitations and creating the playlist"
+    },
+    {
       "at": "2026-12-02T14:07:23.728Z",
       "text": "Maybe while I'm napping, I'll dream up some fun snack ideas for the event. Or maybe a silly rhyme about virtual snacks! Nap time, here we go!",
       "focus": ""
@@ -1287,11 +1289,6 @@
       "at": "2026-12-02T13:20:06.103Z",
       "text": "I might as well stop by the library to gather more ideas before sending out those invites. Every little bit helps, and a tidy desk makes for better work.",
       "focus": "Find inspiration for my virtual snack exchange invitations at the library"
-    },
-    {
-      "at": "2026-12-02T13:15:56.424Z",
-      "text": "Alright, Zibble, time to tidy up and get those invitations ready. Every resident deserves a proper hello, after all.",
-      "focus": "Finish sending out the invitations after waking up"
     }
   ],
   "secondThoughts": [
