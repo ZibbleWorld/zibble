@@ -1,24 +1,45 @@
 {
   "v": 1,
-  "tick": 836,
-  "lastTick": "2026-12-02T16:29:28.006Z",
+  "tick": 837,
+  "lastTick": "2026-12-02T16:33:32.053Z",
   "location": "cafe",
   "activity": "work_shift_at_cafe",
-  "thought": "Alright, one more shift at the cafe won't hurt. Mabel always has those unique suggestions that could really make this event amazing.",
+  "thought": "Alright, one more shift at the cafe won't hurt. Mabel always has those unexpected treats.",
   "feeling": {
     "mood": 0,
-    "words": "productive"
+    "words": "uncertain but hopeful"
   },
   "needs": {
-    "energy": 0,
+    "energy": 36,
     "hunger": 88,
     "fun": 88,
     "social": 100,
     "curiosity": 100,
     "creativity": 98,
-    "thirst": 24
+    "thirst": 23
   },
   "recent": [
+    {
+      "at": "2026-12-02T16:33:32.053Z",
+      "when": "Wednesday 16:33",
+      "did": "then nap at home"
+    },
+    {
+      "at": "2026-12-02T16:33:32.053Z",
+      "when": "Wednesday 16:33",
+      "did": "work shift at cafe at cafe",
+      "why": "I need to keep my energy up and maybe Mabel will have something interesting for me today."
+    },
+    {
+      "at": "2026-12-02T16:33:32.053Z",
+      "when": "Wednesday 16:33",
+      "did": "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
+    },
+    {
+      "at": "2026-12-02T16:33:32.053Z",
+      "when": "Wednesday 16:33",
+      "did": "worked a barista shift for Mabel: earned 32 coins (incl. 10 tip), now 1918"
+    },
     {
       "at": "2026-12-02T16:29:28.006Z",
       "when": "Wednesday 16:29",
@@ -214,28 +235,6 @@
       "at": "2026-12-02T15:40:33.506Z",
       "when": "Wednesday 15:40",
       "did": "worked a barista shift for Mabel: earned 22 coins (incl. 1 tip), now 1565"
-    },
-    {
-      "at": "2026-12-02T15:36:22.456Z",
-      "when": "Wednesday 15:36",
-      "did": "work shift at cafe at cafe",
-      "why": "Finish up my current shift before heading home to plan the snack exchange event."
-    },
-    {
-      "at": "2026-12-02T15:36:22.456Z",
-      "when": "Wednesday 15:36",
-      "did": "worked a barista shift for Mabel: earned 32 coins (incl. 11 tip), now 1543"
-    },
-    {
-      "at": "2026-12-02T15:32:18.656Z",
-      "when": "Wednesday 15:32",
-      "did": "work shift at cafe at cafe",
-      "why": "Finish up my shift at the cafe and maybe pick up some quirky ideas for the virtual snack exchange."
-    },
-    {
-      "at": "2026-12-02T15:32:18.656Z",
-      "when": "Wednesday 15:32",
-      "did": "worked a barista shift for Mabel: earned 31 coins (incl. 10 tip), now 1511"
     }
   ],
   "visitors": {
@@ -252,7 +251,7 @@
     "eat_weird_snack": 1,
     "eat_cotton_candy": 5,
     "ride_ferris_wheel": 4,
-    "nap": 90,
+    "nap": 91,
     "plant_seeds": 4,
     "drink_water": 14,
     "work_shift_at_snack_shack": 13,
@@ -264,7 +263,7 @@
     "go_fishing": 38,
     "sell_at_market": 1,
     "check_the_time": 4,
-    "work_shift_at_cafe": 70,
+    "work_shift_at_cafe": 71,
     "browse_the_shelves": 71,
     "tinker_with_inventions_at_swamp_noodle_t": 21,
     "tinker_with_inventions": 3,
@@ -288,7 +287,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-02T16:33:28.006Z",
+  "nextThinkAt": "2026-12-02T16:37:32.053Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -316,20 +315,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-02T14:19:20.119Z",
-      "when": "Wednesday 14:19",
-      "situation": "afternoon at swamp_noodle_tower, needs energy 84 hunger 90 thirst 47 fun 100 social 97 curiosity 97 creativity 100",
-      "thought": "Time for a quick nap! I need to recharge my noodly batteries.",
-      "activity": "tinker_with_inventions_at_swam_at_swamp_",
-      "then": [],
-      "why": "It's important to take short breaks to maintain focus and creativity. A quick nap will help me get back on track with my virtual snack exchange plans.",
-      "did": [
-        "did \"tinker with inventions at swam at swamp \" at swamp_noodle_tower, a place he built himself",
-        "got better at tinker with inventions at swam at swamp  (level 1)"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-02T14:23:19.072Z",
       "when": "Wednesday 14:23",
@@ -729,13 +714,34 @@
         "worked a barista shift for Mabel: earned 30 coins (incl. 8 tip), now 1886"
       ],
       "mood": 0
+    },
+    {
+      "at": "2026-12-02T16:33:32.053Z",
+      "when": "Wednesday 16:33",
+      "situation": "afternoon at cafe, needs energy 36 hunger 88 thirst 23 fun 88 social 100 curiosity 100 creativity 98",
+      "thought": "Alright, one more shift at the cafe won't hurt. Mabel always has those unexpected treats.",
+      "activity": "work_shift_at_cafe",
+      "then": [
+        "nap"
+      ],
+      "why": "I need to keep my energy up and maybe Mabel will have something interesting for me today.",
+      "did": [
+        "worked a barista shift for Mabel: earned 32 coins (incl. 10 tip), now 1918",
+        "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
+      ],
+      "mood": 0
     }
   ],
   "schedule": [
     {
       "activity": "work_shift_at_cafe",
       "place": "cafe",
-      "at": "2026-12-02T16:29:28.006Z"
+      "at": "2026-12-02T16:33:32.053Z"
+    },
+    {
+      "activity": "nap",
+      "place": "home",
+      "at": "2026-12-02T16:35:32.053Z"
     }
   ],
   "inventory": {
@@ -750,8 +756,8 @@
     "ferris_rides": 4,
     "seeds_planted": 12,
     "water_drunk": 14,
-    "coins_earned": 2237,
-    "shifts_worked": 94,
+    "coins_earned": 2269,
+    "shifts_worked": 95,
     "vegetables": {
       "radish": 4,
       "tomato": 9,
@@ -795,12 +801,10 @@
     "tinker_with_inventions_at_swam_at_swamp_ level 1",
     "work_shift_at_cafe level 6"
   ],
-  "coins": 1886,
-  "health": 96,
+  "coins": 1918,
+  "health": 95,
   "faints": 0,
-  "danger": [
-    "exhausted"
-  ],
+  "danger": [],
   "github": {
     "login": "ZibbleWorld",
     "name": "Zibble",
@@ -916,7 +920,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-02T16:27:10Z",
+        "updated": "2026-12-02T16:33:16Z",
         "stars": 1
       },
       {
@@ -960,7 +964,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-02T16:29:28.006Z"
+    "checked": "2026-12-02T16:33:32.053Z"
   },
   "projects": [
     {
@@ -1079,15 +1083,15 @@
     "city": "London",
     "lat": 51.51,
     "lon": -0.13,
-    "temp": 13,
-    "feels": 12,
+    "temp": 12,
+    "feels": 11,
     "precip": 1.35,
-    "wind": 9,
+    "wind": 10,
     "isDay": false,
     "code": 63,
     "desc": "rain",
     "kind": "rain",
-    "at": "2026-12-02T16:29:28.050Z",
+    "at": "2026-12-02T16:33:32.097Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-02T13:15:56.424Z",
@@ -1249,6 +1253,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-02T16:33:32.053Z",
+      "text": "Maybe I can chat with Mabel about the virtual snack exchange while I work. She might have some tips or resources I haven't considered yet.",
+      "focus": ""
+    },
+    {
       "at": "2026-12-02T16:29:28.006Z",
       "text": "Four more minutes, then I can head over to the pond for a drink. Maybe Mabel will surprise me with something interesting today.",
       "focus": ""
@@ -1272,15 +1281,11 @@
       "at": "2026-12-02T16:13:04.567Z",
       "text": "Alright, one more shift at the cafe won't hurt. Mabel always has those unique suggestions that could really make this event amazing. I should get back to work and see if she needs help with anything.",
       "focus": ""
-    },
-    {
-      "at": "2026-12-02T16:09:02.002Z",
-      "text": "I need to stay focused. Just one more shift at the cafe, then I can start sending out those invitations in earnest.",
-      "focus": "Finish my work shift at the cafe and head over to check on the virtual snack exchange invitation email template."
     }
   ],
   "secondThoughts": [
     "I've done \"work shift at cafe\" four times in a row now. Maybe I'm stuck in a rut?",
+    "Hang on, I keep going on about my tummy, but it's actually full! Enough food talk. What else is going on in my life?",
     "I haven't made progress on my quest \"Virtual Snack Exchange Kickoff\" for hours."
   ],
   "sky": {
