@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 909,
-  "lastTick": "2026-12-02T21:54:48.252Z",
-  "location": "gerald_s_idea_workshop",
-  "activity": "talk_to_gerald",
-  "thought": "Alright, enough of this! It's time to step out of my comfort zone and talk to the ducks at the pond.",
+  "tick": 910,
+  "lastTick": "2026-12-02T21:58:54.436Z",
+  "location": "dock",
+  "activity": "go_fishing",
+  "thought": "Alright, enough of this! It's time to step out of my comfort zone and talk to the ducks at the pond. They're running the duck government for a reason, and their",
   "feeling": {
     "mood": 1,
-    "words": "excited, determined"
+    "words": "determined, excited"
   },
   "needs": {
     "energy": 26,
     "hunger": 84,
     "fun": 100,
     "social": 100,
-    "curiosity": 98,
+    "curiosity": 100,
     "creativity": 96,
-    "thirst": 30
+    "thirst": 29
   },
   "recent": [
+    {
+      "at": "2026-12-02T21:58:54.436Z",
+      "when": "Wednesday 21:58",
+      "did": "go fishing at dock",
+      "why": "I need some energy and possibly a snack before talking to the ducks. Plus, fishing might give me an excuse to chat with them while I wait for my catch."
+    },
+    {
+      "at": "2026-12-02T21:58:54.436Z",
+      "when": "Wednesday 21:58",
+      "did": "went fishing and caught: sardine (into his bag)"
+    },
+    {
+      "at": "2026-12-02T21:58:54.436Z",
+      "when": "Wednesday 21:58",
+      "did": "went to dock",
+      "why": "I need some energy and possibly a snack before talking to the ducks. Plus, fishing might give me an excuse to chat with them while I wait for my catch."
+    },
     {
       "at": "2026-12-02T21:54:48.252Z",
       "when": "Wednesday 21:54",
@@ -224,23 +241,6 @@
       "at": "2026-12-02T21:01:26.648Z",
       "when": "Wednesday 21:01",
       "did": "talk to ducks at pond"
-    },
-    {
-      "at": "2026-12-02T20:56:19.962Z",
-      "when": "Wednesday 20:56",
-      "did": "talk to ducks at pond",
-      "why": "I need their help spreading the word about the snack exchange. Maybe they can even spread some wobbly joy to others."
-    },
-    {
-      "at": "2026-12-02T20:56:19.962Z",
-      "when": "Wednesday 20:56",
-      "did": "talk to ducks at pond"
-    },
-    {
-      "at": "2026-12-02T20:56:19.962Z",
-      "when": "Wednesday 20:56",
-      "did": "went to pond",
-      "why": "I need their help spreading the word about the snack exchange. Maybe they can even spread some wobbly joy to others."
     }
   ],
   "visitors": {
@@ -266,7 +266,7 @@
     "buy_for_town": 6,
     "pick_vegetables": 3,
     "tidy_up": 25,
-    "go_fishing": 38,
+    "go_fishing": 39,
     "sell_at_market": 1,
     "check_the_time": 4,
     "work_shift_at_cafe": 110,
@@ -293,7 +293,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-02T21:58:48.252Z",
+  "nextThinkAt": "2026-12-02T22:02:54.436Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -321,20 +321,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-02T19:54:59.766Z",
-      "when": "Wednesday 19:54",
-      "situation": "evening at pond, needs energy 6 hunger 85 thirst 20 fun 100 social 100 curiosity 98 creativity 96",
-      "thought": "Alright, enough of this! It's time to step out of my comfort zone and get things done.",
-      "activity": "talk_to_ducks",
-      "then": [],
-      "why": "Doris mentioned she doesn't know what a snack exchange is. I need her help and maybe the ducks have some great ideas too.",
-      "did": [
-        "went to pond",
-        "talk to ducks at pond"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-02T19:59:08.389Z",
       "when": "Wednesday 19:59",
@@ -740,13 +726,27 @@
         "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-02T21:58:54.436Z",
+      "when": "Wednesday 21:58",
+      "situation": "night at dock, needs energy 26 hunger 84 thirst 29 fun 100 social 100 curiosity 100 creativity 96",
+      "thought": "Alright, enough of this! It's time to step out of my comfort zone and talk to the ducks at the pond. They're running the duck government for",
+      "activity": "go_fishing",
+      "then": [],
+      "why": "I need some energy and possibly a snack before talking to the ducks. Plus, fishing might give me an excuse to chat with them while I wait for my catch.",
+      "did": [
+        "went to dock",
+        "went fishing and caught: sardine (into his bag)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "talk_to_gerald",
-      "place": "gerald_s_idea_workshop",
-      "at": "2026-12-02T21:54:48.252Z"
+      "activity": "go_fishing",
+      "place": "dock",
+      "at": "2026-12-02T21:58:54.436Z"
     }
   ],
   "inventory": {
@@ -774,7 +774,7 @@
       "old boot": 4,
       "goldfish": 2,
       "minnow": 11,
-      "sardine": 6,
+      "sardine": 7,
       "glowing jellyfish": 1,
       "legendary noodle eel": 1,
       "pufferfish": 1,
@@ -969,7 +969,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-02T21:54:48.252Z"
+    "checked": "2026-12-02T21:58:54.436Z"
   },
   "projects": [
     {
@@ -1096,7 +1096,7 @@
     "code": 61,
     "desc": "light rain",
     "kind": "rain",
-    "at": "2026-12-02T21:54:48.303Z",
+    "at": "2026-12-02T21:58:54.489Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-02T19:42:49.299Z",
@@ -1258,6 +1258,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-02T21:58:54.436Z",
+      "text": "Maybe if I can get their attention with a fun story about how I almost ran out of snacks... no, let's keep it simple and direct this time. Ducks are smart, they'll understand the importance.",
+      "focus": ""
+    },
+    {
       "at": "2026-12-02T21:54:48.252Z",
       "text": "I should stop overthinking and just do it. The ducks will have great ideas, and maybe even help me out. After all, they're running this mysterious duck government!",
       "focus": "Gather insights from the ducks to make my virtual snack exchange a success."
@@ -1281,14 +1286,10 @@
       "at": "2026-12-02T21:38:42.353Z",
       "text": "I need to do this now! Doris will be so impressed when she sees how organized I am. It's time to stop making excuses and start acting like the organizer I'm becoming.",
       "focus": ""
-    },
-    {
-      "at": "2026-12-02T21:34:46.182Z",
-      "text": "Time to stop making excuses and start doing. Doris will be so proud! I can do this!",
-      "focus": "Send out invitations for the virtual snack exchange"
     }
   ],
   "secondThoughts": [
+    "Hang on, I keep going on about my tummy, but it's actually full! Enough food talk. What else is going on in my life?",
     "I haven't made progress on my quest \"Virtual Snack Exchange Kickoff\" for hours."
   ],
   "sky": {
