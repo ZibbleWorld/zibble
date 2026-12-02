@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "tick": 670,
-  "lastTick": "2026-12-02T03:31:33.826Z",
-  "location": "pond",
-  "activity": "talk_to_ducks",
-  "thought": "Alright, Zibble, let's get wobbly and thirsty about this! Maybe talking to Gerald first will give me some ideas for the snack exchange.",
+  "tick": 671,
+  "lastTick": "2026-12-02T03:35:37.561Z",
+  "location": "garden",
+  "activity": "pick_vegetables",
+  "thought": "Alright, Zibble, let's get wobbly and excited about this! Maybe talking to Gerald first will give me some ideas for the snack ex... hey, wait a minute, I should",
   "feeling": {
     "mood": 1,
     "words": "excited, curious"
@@ -16,9 +16,31 @@
     "social": 100,
     "curiosity": 99,
     "creativity": 96,
-    "thirst": 98
+    "thirst": 97
   },
   "recent": [
+    {
+      "at": "2026-12-02T03:35:37.561Z",
+      "when": "Wednesday 03:35",
+      "did": "pick vegetables at garden",
+      "why": "I need to take care of my garden and ensure all is well before moving on with plans."
+    },
+    {
+      "at": "2026-12-02T03:35:37.561Z",
+      "when": "Wednesday 03:35",
+      "did": "got better at pick vegetables (level 2)"
+    },
+    {
+      "at": "2026-12-02T03:35:37.561Z",
+      "when": "Wednesday 03:35",
+      "did": "harvested 3 tomato, 3 tomato, 3 tomato, 3 carrot, 3 carrot, 3 carrot into his bag"
+    },
+    {
+      "at": "2026-12-02T03:35:37.561Z",
+      "when": "Wednesday 03:35",
+      "did": "went to garden",
+      "why": "I need to take care of my garden and ensure all is well before moving on with plans."
+    },
     {
       "at": "2026-12-02T03:31:33.826Z",
       "when": "Wednesday 03:31",
@@ -222,28 +244,6 @@
       "when": "Wednesday 02:36",
       "did": "went to gerald_s_idea_workshop",
       "why": "Gerald might have useful tips or even some examples of successful virtual events he's seen before."
-    },
-    {
-      "at": "2026-12-02T02:32:52.856Z",
-      "when": "Wednesday 02:32",
-      "did": "drink fizzy soda at cafe",
-      "why": "To get a boost of energy before tackling the task at hand"
-    },
-    {
-      "at": "2026-12-02T02:32:52.856Z",
-      "when": "Wednesday 02:32",
-      "did": "paid 3 coins for fizzy soda (1206 coins left)"
-    },
-    {
-      "at": "2026-12-02T02:28:53.530Z",
-      "when": "Wednesday 02:28",
-      "did": "drink fizzy soda at cafe",
-      "why": "Replenish energy for the tasks ahead"
-    },
-    {
-      "at": "2026-12-02T02:28:53.530Z",
-      "when": "Wednesday 02:28",
-      "did": "paid 3 coins for fizzy soda (1209 coins left)"
     }
   ],
   "visitors": {
@@ -267,7 +267,7 @@
     "cook_and_eat": 36,
     "talk_to_ducks": 107,
     "buy_for_town": 6,
-    "pick_vegetables": 2,
+    "pick_vegetables": 3,
     "tidy_up": 19,
     "go_fishing": 17,
     "sell_at_market": 1,
@@ -291,7 +291,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-02T03:35:33.826Z",
+  "nextThinkAt": "2026-12-02T03:39:37.561Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -319,19 +319,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-02T01:22:45.439Z",
-      "when": "Wednesday 01:22",
-      "situation": "the middle of the night at gerald_s_idea_workshop, needs energy 4 hunger 96 thirst 24 fun 100 social 100 curiosity 100 creativity 97",
-      "thought": "Alright, Zibble! Let's go talk to those ducks and see if we can find some support for the snack exchange. Maybe Doris has some useful contac",
-      "activity": "talk_to_gerald",
-      "then": [],
-      "why": "To get input from Gerald on the virtual snack exchange idea and potentially gain some support or advice.",
-      "did": [
-        "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-02T01:26:53.991Z",
       "when": "Wednesday 01:26",
@@ -733,13 +720,28 @@
         "talk to ducks at pond"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-02T03:35:37.561Z",
+      "when": "Wednesday 03:35",
+      "situation": "the middle of the night at garden, needs energy 15 hunger 93 thirst 97 fun 100 social 100 curiosity 99 creativity 96",
+      "thought": "Alright, Zibble, let's get wobbly and excited about this! Maybe talking to Gerald first will give me some ideas for the snack ex... hey, wai",
+      "activity": "pick_vegetables",
+      "then": [],
+      "why": "I need to take care of my garden and ensure all is well before moving on with plans.",
+      "did": [
+        "went to garden",
+        "harvested 3 tomato, 3 tomato, 3 tomato, 3 carrot, 3 carrot, 3 carrot into his bag",
+        "got better at pick vegetables (level 2)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "talk_to_ducks",
-      "place": "pond",
-      "at": "2026-12-02T03:31:33.826Z"
+      "activity": "pick_vegetables",
+      "place": "garden",
+      "at": "2026-12-02T03:35:37.561Z"
     }
   ],
   "inventory": {
@@ -757,9 +759,11 @@
     "coins_earned": 1487,
     "shifts_worked": 67,
     "vegetables": {
-      "radish": 4
+      "radish": 4,
+      "tomato": 9,
+      "carrot": 9
     },
-    "harvests": 2,
+    "harvests": 3,
     "meals_cooked": 22,
     "fish": {
       "old boot": 2,
@@ -777,7 +781,6 @@
     "But... why 2007 to 2009?! Was there a big swamp-noodle convention back then? Did everyone suddenly decide Simon Dark was"
   ],
   "levelUps": [
-    "talk_to_gerald level 4",
     "talk_to_ducks level 6",
     "work_shift_at_cafe level 5",
     "nap level 6",
@@ -786,7 +789,8 @@
     "work_shift_at_snack_shack level 3",
     "talk_to_gerald level 5",
     "tinker_with_inventions_at_swamp_noodle_t level 4",
-    "work_night_shift_at_store level 1"
+    "work_night_shift_at_store level 1",
+    "pick_vegetables level 2"
   ],
   "coins": 1197,
   "health": 98,
@@ -943,7 +947,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-02T03:31:33.826Z"
+    "checked": "2026-12-02T03:35:37.561Z"
   },
   "projects": [
     {
@@ -1059,12 +1063,12 @@
     "temp": 13,
     "feels": 11,
     "precip": 0,
-    "wind": 16,
+    "wind": 17,
     "isDay": false,
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-12-02T03:31:33.896Z",
+    "at": "2026-12-02T03:35:37.631Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T23:12:40.746Z",
@@ -1226,6 +1230,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-02T03:35:37.561Z",
+      "text": "Gotta keep the garden happy! Radishes are ready for the snack exchange, let's get 'em picked and maybe share a radish with my new friend Doris. No, wait... maybe I should check in with Gerald first.",
+      "focus": "Discussing ideas for the virtual snack exchange with Gerald"
+    },
+    {
       "at": "2026-12-02T03:31:33.826Z",
       "text": "I wonder if the ducks have any ideas for virtual snack exchanges... They probably run their own secret government, right? I should ask them.",
       "focus": ""
@@ -1249,11 +1258,6 @@
       "at": "2026-12-02T03:14:26.877Z",
       "text": "Alright, Zibble, let's get a bit wobbly and ready for this. A fizzy drink sounds just right to prepare me for the next steps.",
       "focus": "Talk to Gerald about organizing the virtual snack exchange"
-    },
-    {
-      "at": "2026-12-02T03:04:18.505Z",
-      "text": "I wonder what funny idea they’ll have today! The ducks always know how to make things bouncy and exciting.",
-      "focus": "Organize a virtual snack exchange with other residents of Wobbleton"
     }
   ],
   "secondThoughts": [
