@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 659,
-  "lastTick": "2026-12-02T02:36:49.677Z",
-  "location": "gerald_s_idea_workshop",
-  "activity": "talk_to_gerald",
-  "thought": "Okay, Zibble, let's get thirsty and wobbly about this! Maybe talking to Gerald will help me find some ideas for my snack exchange.",
+  "tick": 660,
+  "lastTick": "2026-12-02T02:40:47.239Z",
+  "location": "dock",
+  "activity": "go_fishing",
+  "thought": "Maybe talking to Gerald first will give me some ideas for the snack exchange, but I really need energy now.",
   "feeling": {
-    "mood": 0.9,
-    "words": "excited, curious"
+    "mood": 0,
+    "words": "wobbly sleepy"
   },
   "needs": {
     "energy": 15,
@@ -16,9 +16,26 @@
     "social": 100,
     "curiosity": 100,
     "creativity": 97,
-    "thirst": 99
+    "thirst": 98
   },
   "recent": [
+    {
+      "at": "2026-12-02T02:40:47.239Z",
+      "when": "Wednesday 02:40",
+      "did": "go fishing at dock",
+      "why": "I need a quick drink and to gain some energy before sending out invitations. Fishing might be more fun than drinking water this time."
+    },
+    {
+      "at": "2026-12-02T02:40:47.239Z",
+      "when": "Wednesday 02:40",
+      "did": "went fishing and caught: minnow (into his bag)"
+    },
+    {
+      "at": "2026-12-02T02:40:47.239Z",
+      "when": "Wednesday 02:40",
+      "did": "went to dock",
+      "why": "I need a quick drink and to gain some energy before sending out invitations. Fishing might be more fun than drinking water this time."
+    },
     {
       "at": "2026-12-02T02:36:49.677Z",
       "when": "Wednesday 02:36",
@@ -226,23 +243,6 @@
       "when": "Wednesday 01:39",
       "did": "talk to gerald at gerald_s_idea_workshop",
       "why": "Gerald might have some good ideas for organizing the snack exchange and could offer support from his garden."
-    },
-    {
-      "at": "2026-12-02T01:39:03.356Z",
-      "when": "Wednesday 01:39",
-      "did": "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
-    },
-    {
-      "at": "2026-12-02T01:39:03.356Z",
-      "when": "Wednesday 01:39",
-      "did": "went to gerald_s_idea_workshop",
-      "why": "Gerald might have some good ideas for organizing the snack exchange and could offer support from his garden."
-    },
-    {
-      "at": "2026-12-02T01:35:02.051Z",
-      "when": "Wednesday 01:35",
-      "did": "talk to ducks at pond",
-      "why": "Gather more inspiration and maybe get Doris's contacts to spread the word."
     }
   ],
   "visitors": {
@@ -268,7 +268,7 @@
     "buy_for_town": 6,
     "pick_vegetables": 2,
     "tidy_up": 19,
-    "go_fishing": 16,
+    "go_fishing": 17,
     "sell_at_market": 1,
     "check_the_time": 2,
     "work_shift_at_cafe": 45,
@@ -290,7 +290,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-02T02:40:49.677Z",
+  "nextThinkAt": "2026-12-02T02:44:47.239Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -318,20 +318,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-02T00:37:09.269Z",
-      "when": "Wednesday 00:37",
-      "situation": "the middle of the night at gerald_s_idea_workshop, needs energy 34 hunger 97 thirst 35 fun 100 social 100 curiosity 99 creativity 97",
-      "thought": "Maybe Doris has some contacts I can use to get the word out faster! And while I'm at it, I should talk to Gerald for more ideas.",
-      "activity": "talk_to_gerald",
-      "then": [],
-      "why": "To gather more ideas and potentially spread the word about the virtual snack exchange through Doris's network.",
-      "did": [
-        "went to gerald_s_idea_workshop",
-        "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-02T00:41:06.719Z",
       "when": "Wednesday 00:41",
@@ -728,13 +714,27 @@
         "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
       ],
       "mood": 0.9
+    },
+    {
+      "at": "2026-12-02T02:40:47.239Z",
+      "when": "Wednesday 02:40",
+      "situation": "the middle of the night at dock, needs energy 15 hunger 95 thirst 98 fun 100 social 100 curiosity 100 creativity 97",
+      "thought": "Maybe talking to Gerald first will give me some ideas for the snack exchange, but I really need energy now.",
+      "activity": "go_fishing",
+      "then": [],
+      "why": "I need a quick drink and to gain some energy before sending out invitations. Fishing might be more fun than drinking water this time.",
+      "did": [
+        "went to dock",
+        "went fishing and caught: minnow (into his bag)"
+      ],
+      "mood": 0
     }
   ],
   "schedule": [
     {
-      "activity": "talk_to_gerald",
-      "place": "gerald_s_idea_workshop",
-      "at": "2026-12-02T02:36:49.677Z"
+      "activity": "go_fishing",
+      "place": "dock",
+      "at": "2026-12-02T02:40:47.239Z"
     }
   ],
   "inventory": {
@@ -759,7 +759,7 @@
     "fish": {
       "old boot": 2,
       "goldfish": 2,
-      "minnow": 3,
+      "minnow": 4,
       "sardine": 2,
       "glowing jellyfish": 1,
       "legendary noodle eel": 1
@@ -938,7 +938,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-02T02:36:49.677Z"
+    "checked": "2026-12-02T02:40:47.239Z"
   },
   "projects": [
     {
@@ -1059,7 +1059,7 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-12-02T02:36:49.943Z",
+    "at": "2026-12-02T02:40:47.374Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-01T23:12:40.746Z",
@@ -1221,6 +1221,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-02T02:40:47.239Z",
+      "text": "Time for a quick drink at the pond before I hit the hay. I need to stay wobbly and energetic for my big plans today!",
+      "focus": "Discuss the idea of organizing a virtual snack exchange with Gerald"
+    },
+    {
       "at": "2026-12-02T02:36:49.677Z",
       "text": "I wonder if Gerald has any ideas for organizing a fun and engaging snack exchange. He always knows so much about gardening, maybe he can help with this too?",
       "focus": "Discuss the idea of organizing a virtual snack exchange with Gerald"
@@ -1243,11 +1248,6 @@
     {
       "at": "2026-12-02T02:21:01.772Z",
       "text": "It's always good to change scenery, even if it's just talking to an old friend. Gerald will probably have some fun stories or tips that could make this whole thing more enjoyable.",
-      "focus": ""
-    },
-    {
-      "at": "2026-12-02T02:17:04.689Z",
-      "text": "Well, here goes nothing. Maybe Gerald will see the humor in my quest and help me stay positive. Ducks, can you help too?",
       "focus": ""
     }
   ],
