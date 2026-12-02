@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "tick": 708,
-  "lastTick": "2026-12-02T06:10:42.957Z",
-  "location": "forest",
-  "activity": "forage_mushrooms",
-  "thought": "Alright, Zibble, it's time to get wobbly and excited about this! Maybe today’s catch will be a little more bouncy than usual. Let's see what the sea brings!",
+  "tick": 709,
+  "lastTick": "2026-12-02T06:14:38.872Z",
+  "location": "dock",
+  "activity": "go_fishing",
+  "thought": "Maybe today’s catch will be a little more bouncy than usual. Let's see",
   "feeling": {
     "mood": 1,
     "words": "excited, curious"
@@ -16,9 +16,26 @@
     "social": 100,
     "curiosity": 100,
     "creativity": 96,
-    "thirst": 63
+    "thirst": 62
   },
   "recent": [
+    {
+      "at": "2026-12-02T06:14:38.872Z",
+      "when": "Wednesday 06:14",
+      "did": "go fishing at dock",
+      "why": "I need to find some bouncy fish for my next snack and also make progress on my quest."
+    },
+    {
+      "at": "2026-12-02T06:14:38.872Z",
+      "when": "Wednesday 06:14",
+      "did": "went fishing and caught: pufferfish (into his bag)"
+    },
+    {
+      "at": "2026-12-02T06:14:38.872Z",
+      "when": "Wednesday 06:14",
+      "did": "went to dock",
+      "why": "I need to find some bouncy fish for my next snack and also make progress on my quest."
+    },
     {
       "at": "2026-12-02T06:10:42.957Z",
       "when": "Wednesday 06:10",
@@ -223,22 +240,6 @@
       "when": "Wednesday 05:19",
       "did": "talk to ducks at pond",
       "why": "Check if the ducks have any ideas for the virtual snack exchange and gather some fun bouncy snacks"
-    },
-    {
-      "at": "2026-12-02T05:19:52.919Z",
-      "when": "Wednesday 05:19",
-      "did": "talk to ducks at pond"
-    },
-    {
-      "at": "2026-12-02T05:15:44.319Z",
-      "when": "Wednesday 05:15",
-      "did": "swim at pond",
-      "why": "I want to check if I can find something bouncy at the pond and make progress on my quest."
-    },
-    {
-      "at": "2026-12-02T05:15:44.319Z",
-      "when": "Wednesday 05:15",
-      "did": "got better at swim (level 2)"
     }
   ],
   "visitors": {
@@ -264,7 +265,7 @@
     "buy_for_town": 6,
     "pick_vegetables": 3,
     "tidy_up": 19,
-    "go_fishing": 22,
+    "go_fishing": 23,
     "sell_at_market": 1,
     "check_the_time": 3,
     "work_shift_at_cafe": 45,
@@ -288,7 +289,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-02T06:14:42.957Z",
+  "nextThinkAt": "2026-12-02T06:18:38.872Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -316,20 +317,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-02T04:09:54.274Z",
-      "when": "Wednesday 04:09",
-      "situation": "the middle of the night at gerald_s_idea_workshop, needs energy 26 hunger 92 thirst 90 fun 100 social 100 curiosity 99 creativity 96",
-      "thought": "Alright, Zibble, let's get wobbly and excited about this! Maybe talking to Gerald first will give me some ideas for the snack exchange.",
-      "activity": "talk_to_gerald",
-      "then": [],
-      "why": "Gerald might have innovative ideas for organizing a virtual snack exchange and could provide support or inspiration.",
-      "did": [
-        "went to gerald_s_idea_workshop",
-        "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-02T04:14:00.231Z",
       "when": "Wednesday 04:14",
@@ -741,13 +728,27 @@
         "got better at forage mushrooms (level 1)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-02T06:14:38.872Z",
+      "when": "Wednesday 06:14",
+      "situation": "early morning at dock, needs energy 59 hunger 89 thirst 62 fun 100 social 100 curiosity 100 creativity 96",
+      "thought": "Maybe today’s catch will be a little more bouncy than usual. Let's see",
+      "activity": "go_fishing",
+      "then": [],
+      "why": "I need to find some bouncy fish for my next snack and also make progress on my quest.",
+      "did": [
+        "went to dock",
+        "went fishing and caught: pufferfish (into his bag)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "forage_mushrooms",
-      "place": "forest",
-      "at": "2026-12-02T06:10:42.957Z"
+      "activity": "go_fishing",
+      "place": "dock",
+      "at": "2026-12-02T06:14:38.872Z"
     }
   ],
   "inventory": {
@@ -777,7 +778,8 @@
       "minnow": 6,
       "sardine": 3,
       "glowing jellyfish": 1,
-      "legendary noodle eel": 1
+      "legendary noodle eel": 1,
+      "pufferfish": 1
     },
     "foraged": {
       "chanterelle": 1
@@ -964,7 +966,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-02T06:10:42.957Z"
+    "checked": "2026-12-02T06:14:38.872Z"
   },
   "projects": [
     {
@@ -1091,7 +1093,7 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-12-02T06:10:43.033Z",
+    "at": "2026-12-02T06:14:38.945Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-02T04:59:32.068Z",
@@ -1253,6 +1255,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-02T06:14:38.872Z",
+      "text": "Maybe today’s catch will be a little more bouncy than usual. Let's see what the sea brings! I need to make sure I send out those invitations soon or risk running out of time for my virtual snack exchange.",
+      "focus": ""
+    },
+    {
       "at": "2026-12-02T06:10:42.957Z",
       "text": "Time to dive into the sea and see what surprises await! Maybe I'll find something bouncy today. And who knows, maybe a few mushrooms too!",
       "focus": "Find out if there are any successful virtual snack exchanges online to gather ideas for mine."
@@ -1276,14 +1283,10 @@
       "at": "2026-12-02T05:53:17.795Z",
       "text": "I wonder what bouncy treasures I’ll find in the pond. And maybe Gerald will have some brilliant ideas too!",
       "focus": "Discuss plans for the virtual snack exchange with Gerald."
-    },
-    {
-      "at": "2026-12-02T05:49:13.539Z",
-      "text": "Maybe the ducks and Gerald can team up to make this virtual snack exchange a hit. Let's find out!",
-      "focus": "Gerald’s Idea Workshop: Discussing ideas for the virtual snack exchange"
     }
   ],
   "secondThoughts": [
+    "Hang on, I keep going on about my tummy, but it's actually full! Enough food talk. What else is going on in my life?",
     "I haven't made progress on my quest \"Virtual Snack Exchange Kickoff\" for hours."
   ],
   "sky": {
