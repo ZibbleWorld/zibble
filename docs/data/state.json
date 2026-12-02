@@ -1,24 +1,46 @@
 {
   "v": 1,
-  "tick": 931,
-  "lastTick": "2026-12-02T23:28:41.551Z",
-  "location": "pond",
-  "activity": "talk_to_ducks",
-  "thought": "Alright, enough of this! It's time to step out of my comfort zone and organize that virtual snack exchange!",
+  "tick": 932,
+  "lastTick": "2026-12-02T23:32:41.709Z",
+  "location": "store",
+  "activity": "work_night_shift_at_store",
+  "thought": "Alright, enough of this! It's time to step out of my comfort zone and get things done.",
   "feeling": {
-    "mood": 1,
-    "words": "determined"
+    "mood": 0.8,
+    "words": "determined, excited"
   },
   "needs": {
-    "energy": 15,
+    "energy": 0,
     "hunger": 82,
     "fun": 100,
     "social": 100,
     "curiosity": 100,
     "creativity": 96,
-    "thirst": 68
+    "thirst": 67
   },
   "recent": [
+    {
+      "at": "2026-12-02T23:32:41.709Z",
+      "when": "Wednesday 23:32",
+      "did": "work night shift at store at store",
+      "why": "I need the energy boost from coins earned during night shifts to send out invitations for the virtual snack exchange."
+    },
+    {
+      "at": "2026-12-02T23:32:41.709Z",
+      "when": "Wednesday 23:32",
+      "did": "got better at work night shift at store (level 2)"
+    },
+    {
+      "at": "2026-12-02T23:32:41.709Z",
+      "when": "Wednesday 23:32",
+      "did": "worked a night stocker shift for Old Tom: earned 12 coins (incl. 0 tip), now 3073"
+    },
+    {
+      "at": "2026-12-02T23:32:41.709Z",
+      "when": "Wednesday 23:32",
+      "did": "went to store",
+      "why": "I need the energy boost from coins earned during night shifts to send out invitations for the virtual snack exchange."
+    },
     {
       "at": "2026-12-02T23:28:41.551Z",
       "when": "Wednesday 23:28",
@@ -219,29 +241,6 @@
       "when": "Wednesday 22:35",
       "did": "went to gerald_s_idea_workshop",
       "why": "To gather more ideas from Gerald before talking to Doris. He might have insights I haven't considered yet."
-    },
-    {
-      "at": "2026-12-02T22:31:23.577Z",
-      "when": "Wednesday 22:31",
-      "did": "talk to ducks at pond",
-      "why": "I need a bit of encouragement before sending the invitations. Maybe they can help me explain it to Doris better."
-    },
-    {
-      "at": "2026-12-02T22:31:23.577Z",
-      "when": "Wednesday 22:31",
-      "did": "talk to ducks at pond"
-    },
-    {
-      "at": "2026-12-02T22:31:23.577Z",
-      "when": "Wednesday 22:31",
-      "did": "went to pond",
-      "why": "I need a bit of encouragement before sending the invitations. Maybe they can help me explain it to Doris better."
-    },
-    {
-      "at": "2026-12-02T22:27:20.365Z",
-      "when": "Wednesday 22:27",
-      "did": "tinker with inventions at swamp noodle t at swamp_noodle_tower",
-      "why": "To gather ideas and perhaps make a sign or gadget that can help promote the virtual snack exchange event."
     }
   ],
   "visitors": {
@@ -283,7 +282,7 @@
     "swim": 4,
     "talk_to_gerald": 96,
     "browse_internet_at_virtual_snack_exchang": 70,
-    "work_night_shift_at_store": 2,
+    "work_night_shift_at_store": 3,
     "watch_the_sea": 10,
     "forage_mushrooms": 7,
     "hug_a_tree": 2,
@@ -294,7 +293,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-02T23:32:41.551Z",
+  "nextThinkAt": "2026-12-02T23:36:41.709Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -322,20 +321,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-02T21:26:41.283Z",
-      "when": "Wednesday 21:26",
-      "situation": "night at gerald_s_idea_workshop, needs energy 11 hunger 84 thirst 36 fun 100 social 100 curiosity 98 creativity 96",
-      "thought": "Alright, enough of this! It's time to step out of my comfort zone and ask Gerald for help with the virtual snack exchange.",
-      "activity": "talk_to_gerald",
-      "then": [],
-      "why": "Gerald might have valuable insights or connections that could aid in organizing a successful virtual event.",
-      "did": [
-        "went to gerald_s_idea_workshop",
-        "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-02T21:30:50.199Z",
       "when": "Wednesday 21:30",
@@ -736,13 +721,28 @@
         "talk to ducks at pond"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-02T23:32:41.709Z",
+      "when": "Wednesday 23:32",
+      "situation": "night at store, needs energy 0 hunger 82 thirst 67 fun 100 social 100 curiosity 100 creativity 96",
+      "thought": "Alright, enough of this! It's time to step out of my comfort zone and get things done.",
+      "activity": "work_night_shift_at_store",
+      "then": [],
+      "why": "I need the energy boost from coins earned during night shifts to send out invitations for the virtual snack exchange.",
+      "did": [
+        "went to store",
+        "worked a night stocker shift for Old Tom: earned 12 coins (incl. 0 tip), now 3073",
+        "got better at work night shift at store (level 2)"
+      ],
+      "mood": 0.8
     }
   ],
   "schedule": [
     {
-      "activity": "talk_to_ducks",
-      "place": "pond",
-      "at": "2026-12-02T23:28:41.551Z"
+      "activity": "work_night_shift_at_store",
+      "place": "store",
+      "at": "2026-12-02T23:32:41.709Z"
     }
   ],
   "inventory": {
@@ -757,8 +757,8 @@
     "ferris_rides": 4,
     "seeds_planted": 12,
     "water_drunk": 17,
-    "coins_earned": 3417,
-    "shifts_worked": 134,
+    "coins_earned": 3429,
+    "shifts_worked": 135,
     "vegetables": {
       "radish": 4,
       "tomato": 9,
@@ -791,7 +791,6 @@
     "Wait a minute... if Itaal Shur helped write it *and* produced it, did he also make sure my wobbly bits didn't get in the"
   ],
   "levelUps": [
-    "go_fishing level 5",
     "browse_internet_at_virtual_sna level 1",
     "browse_internet_at_virtual_sna level 2",
     "browse_internet_at_virtual_sna level 3",
@@ -800,12 +799,15 @@
     "tinker_with_inventions_at_swam_at_swamp_ level 1",
     "work_shift_at_cafe level 6",
     "drink_water level 4",
-    "talk_to_ducks level 7"
+    "talk_to_ducks level 7",
+    "work_night_shift_at_store level 2"
   ],
-  "coins": 3061,
+  "coins": 3073,
   "health": 89,
   "faints": 0,
-  "danger": [],
+  "danger": [
+    "exhausted"
+  ],
   "github": {
     "login": "ZibbleWorld",
     "name": "Zibble",
@@ -965,7 +967,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-02T23:28:41.551Z"
+    "checked": "2026-12-02T23:32:41.709Z"
   },
   "projects": [
     {
@@ -1087,12 +1089,12 @@
     "temp": 9,
     "feels": 6,
     "precip": 0.2,
-    "wind": 15,
+    "wind": 16,
     "isDay": false,
     "code": 53,
     "desc": "drizzle",
     "kind": "rain",
-    "at": "2026-12-02T23:28:41.601Z",
+    "at": "2026-12-02T23:32:41.754Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-02T19:42:49.299Z",
@@ -1254,6 +1256,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-02T23:32:41.709Z",
+      "text": "Okay, Zibble, you've been moping around long enough. It's time to get moving and make this happen! I'll earn some coins, maybe even find that bag of spicy radish noodles with extra cheese while I'm at it.",
+      "focus": ""
+    },
+    {
       "at": "2026-12-02T23:28:41.551Z",
       "text": "I can't keep moping around. It's time to take action! Doris is probably the best person to talk to about this. She knows everyone in Wobbleton.",
       "focus": ""
@@ -1276,11 +1283,6 @@
     {
       "at": "2026-12-02T23:11:34.372Z",
       "text": "Time to get my feet wet and clear my head. Fish are supposed to be good luck, right? Maybe they'll have something wobbly in their tanks today.",
-      "focus": ""
-    },
-    {
-      "at": "2026-12-02T23:07:35.709Z",
-      "text": "Gerald always knows how to make things fun. I bet he has some great tips for this virtual snack exchange. Let's see what he thinks.",
       "focus": ""
     }
   ],
