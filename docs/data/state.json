@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 967,
-  "lastTick": "2026-12-03T02:07:32.631Z",
-  "location": "pond",
-  "activity": "talk_to_ducks",
-  "thought": "Alright, enough of this! It's time to step out of my comfort zone and start working on that virtual snack exchange.",
+  "tick": 968,
+  "lastTick": "2026-12-03T02:11:30.897Z",
+  "location": "store",
+  "activity": "work_night_shift_at_store",
+  "thought": "Alright, enough of this! It's time to step out of my comfort zone and get things done.",
   "feeling": {
     "mood": 1,
     "words": "determined, excited"
   },
   "needs": {
-    "energy": 27,
+    "energy": 12,
     "hunger": 80,
     "fun": 100,
     "social": 100,
     "curiosity": 100,
     "creativity": 96,
-    "thirst": 34
+    "thirst": 33
   },
   "recent": [
+    {
+      "at": "2026-12-03T02:11:30.897Z",
+      "when": "Thursday 02:11",
+      "did": "work night shift at store at store",
+      "why": "I need the energy boost from a night shift at the store. I also want to help Old Tom and earn some extra coins for the event."
+    },
+    {
+      "at": "2026-12-03T02:11:30.897Z",
+      "when": "Thursday 02:11",
+      "did": "worked a night stocker shift for Old Tom: earned 17 coins (incl. 4 tip), now 3090"
+    },
+    {
+      "at": "2026-12-03T02:11:30.897Z",
+      "when": "Thursday 02:11",
+      "did": "went to store",
+      "why": "I need the energy boost from a night shift at the store. I also want to help Old Tom and earn some extra coins for the event."
+    },
     {
       "at": "2026-12-03T02:07:32.631Z",
       "when": "Thursday 02:07",
@@ -225,23 +242,6 @@
       "at": "2026-12-03T01:17:26.664Z",
       "when": "Thursday 01:17",
       "did": "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
-    },
-    {
-      "at": "2026-12-03T01:17:26.664Z",
-      "when": "Thursday 01:17",
-      "did": "went to gerald_s_idea_workshop",
-      "why": "Doris might have useful insights or be able to spread the word effectively. Gerald can always provide creative ideas and support."
-    },
-    {
-      "at": "2026-12-03T01:13:20.564Z",
-      "when": "Thursday 01:13",
-      "did": "talk to ducks at pond",
-      "why": "Get ideas and support from the ducks for the event. They might have unique ways to promote it."
-    },
-    {
-      "at": "2026-12-03T01:13:20.564Z",
-      "when": "Thursday 01:13",
-      "did": "talk to ducks at pond"
     }
   ],
   "visitors": {
@@ -283,7 +283,7 @@
     "swim": 4,
     "talk_to_gerald": 110,
     "browse_internet_at_virtual_snack_exchang": 71,
-    "work_night_shift_at_store": 3,
+    "work_night_shift_at_store": 4,
     "watch_the_sea": 10,
     "forage_mushrooms": 7,
     "hug_a_tree": 2,
@@ -294,7 +294,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-03T02:11:32.631Z",
+  "nextThinkAt": "2026-12-03T02:15:30.897Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -322,20 +322,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-02T23:56:58.997Z",
-      "when": "Wednesday 23:56",
-      "situation": "night at pond, needs energy 21 hunger 82 thirst 62 fun 100 social 100 curiosity 100 creativity 96",
-      "thought": "Alright, enough of this! It's time to step out of my comfort zone and talk to Gerald about the virtual snack exchange.",
-      "activity": "talk_to_ducks",
-      "then": [],
-      "why": "Seeking more ideas for the upcoming event; possibly a fun invention from Gerald",
-      "did": [
-        "went to pond",
-        "talk to ducks at pond"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-03T00:01:00.552Z",
       "when": "Thursday 00:01",
@@ -742,13 +728,27 @@
         "talk to ducks at pond"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-03T02:11:30.897Z",
+      "when": "Thursday 02:11",
+      "situation": "the middle of the night at store, needs energy 12 hunger 80 thirst 33 fun 100 social 100 curiosity 100 creativity 96",
+      "thought": "Alright, enough of this! It's time to step out of my comfort zone and get things done.",
+      "activity": "work_night_shift_at_store",
+      "then": [],
+      "why": "I need the energy boost from a night shift at the store. I also want to help Old Tom and earn some extra coins for the event.",
+      "did": [
+        "went to store",
+        "worked a night stocker shift for Old Tom: earned 17 coins (incl. 4 tip), now 3090"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "talk_to_ducks",
-      "place": "pond",
-      "at": "2026-12-03T02:07:32.631Z"
+      "activity": "work_night_shift_at_store",
+      "place": "store",
+      "at": "2026-12-03T02:11:30.897Z"
     }
   ],
   "inventory": {
@@ -763,8 +763,8 @@
     "ferris_rides": 4,
     "seeds_planted": 12,
     "water_drunk": 17,
-    "coins_earned": 3429,
-    "shifts_worked": 135,
+    "coins_earned": 3446,
+    "shifts_worked": 136,
     "vegetables": {
       "radish": 4,
       "tomato": 9,
@@ -808,7 +808,7 @@
     "talk_to_ducks level 7",
     "work_night_shift_at_store level 2"
   ],
-  "coins": 3073,
+  "coins": 3090,
   "health": 99,
   "faints": 0,
   "danger": [],
@@ -971,7 +971,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-03T02:07:32.631Z"
+    "checked": "2026-12-03T02:11:30.897Z"
   },
   "projects": [
     {
@@ -1098,7 +1098,7 @@
     "code": 53,
     "desc": "drizzle",
     "kind": "rain",
-    "at": "2026-12-03T02:07:32.762Z",
+    "at": "2026-12-03T02:11:31.018Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-02T19:42:49.299Z",
@@ -1260,6 +1260,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-03T02:11:30.897Z",
+      "text": "Alright, enough of this! It's time to get things done. I'll start with a solid night shift at the store. I can use the extra energy to make progress on my quest and maybe even find something useful there.",
+      "focus": "Start sending out invitations for the virtual snack exchange."
+    },
+    {
       "at": "2026-12-03T02:07:32.631Z",
       "text": "I can't keep procrastinating. It's time to get this party started!",
       "focus": ""
@@ -1283,15 +1288,9 @@
       "at": "2026-12-03T01:51:16.274Z",
       "text": "I wonder what Gerald has in store today. Maybe he'll have a surprise idea that will really make this event shine!",
       "focus": "Talk to Gerald about my plans for the virtual snack exchange event."
-    },
-    {
-      "at": "2026-12-03T01:47:19.003Z",
-      "text": "Gerald might have some brilliant suggestions for making this event really special. I should ask him before it's too late.",
-      "focus": ""
     }
   ],
   "secondThoughts": [
-    "Hang on, I keep going on about my tummy, but it's actually full! Enough food talk. What else is going on in my life?",
     "I haven't made progress on my quest \"Virtual Snack Exchange Kickoff\" for hours."
   ],
   "sky": {
