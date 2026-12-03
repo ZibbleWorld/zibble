@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 1045,
-  "lastTick": "2026-12-03T07:45:07.010Z",
-  "location": "pond",
-  "activity": "talk_to_ducks",
-  "thought": "Alright, enough of this! It's time to stop overthinking and just talk with Gerald.",
+  "tick": 1046,
+  "lastTick": "2026-12-03T07:49:16.586Z",
+  "location": "cafe",
+  "activity": "chat_with_regulars",
+  "thought": "Alright, enough of this! It’s time to stop overthinking and just start talking.",
   "feeling": {
     "mood": 1,
-    "words": "excited, productive"
+    "words": "determined, excited"
   },
   "needs": {
     "energy": 26,
@@ -16,9 +16,31 @@
     "social": 100,
     "curiosity": 100,
     "creativity": 94,
-    "thirst": 24
+    "thirst": 23
   },
   "recent": [
+    {
+      "at": "2026-12-03T07:49:16.586Z",
+      "when": "Thursday 07:49",
+      "did": "chat with regulars at cafe",
+      "why": "Talk to the ducks at the pond for new ideas on organizing the snack exchange."
+    },
+    {
+      "at": "2026-12-03T07:49:16.586Z",
+      "when": "Thursday 07:49",
+      "did": "got better at chat with regulars (level 3)"
+    },
+    {
+      "at": "2026-12-03T07:49:16.586Z",
+      "when": "Thursday 07:49",
+      "did": "chat with regulars at cafe"
+    },
+    {
+      "at": "2026-12-03T07:49:16.586Z",
+      "when": "Thursday 07:49",
+      "did": "went to cafe",
+      "why": "Talk to the ducks at the pond for new ideas on organizing the snack exchange."
+    },
     {
       "at": "2026-12-03T07:45:07.010Z",
       "when": "Thursday 07:45",
@@ -220,28 +242,6 @@
       "when": "Thursday 06:58",
       "did": "went to dock",
       "why": "I need some energy before talking to Gerald and starting my quest. Fishing can help me stay focused."
-    },
-    {
-      "at": "2026-12-03T06:54:21.440Z",
-      "when": "Thursday 06:54",
-      "did": "talk to gerald at gerald_s_idea_workshop",
-      "why": "Gerald always has great ideas, and I need his help planning the virtual snack exchange."
-    },
-    {
-      "at": "2026-12-03T06:54:21.440Z",
-      "when": "Thursday 06:54",
-      "did": "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
-    },
-    {
-      "at": "2026-12-03T06:50:15.411Z",
-      "when": "Thursday 06:50",
-      "did": "talk to gerald at gerald_s_idea_workshop",
-      "why": "I need more creative input for my virtual snack exchange idea. Gerald always has unique suggestions."
-    },
-    {
-      "at": "2026-12-03T06:50:15.411Z",
-      "when": "Thursday 06:50",
-      "did": "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
     }
   ],
   "visitors": {
@@ -251,7 +251,7 @@
     }
   },
   "practice": {
-    "chat_with_regulars": 6,
+    "chat_with_regulars": 7,
     "browse_internet": 145,
     "build_website": 8,
     "eat_snack": 13,
@@ -294,7 +294,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-03T07:49:07.010Z",
+  "nextThinkAt": "2026-12-03T07:53:16.586Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -322,20 +322,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-03T05:38:27.272Z",
-      "when": "Thursday 05:38",
-      "situation": "early morning at cafe, needs energy 11 hunger 76 thirst 50 fun 100 social 100 curiosity 100 creativity 95",
-      "thought": "Alright, enough of this! It's time to stop overthinking and just start sending out those invitations.",
-      "activity": "browse_internet",
-      "then": [],
-      "why": "To find examples of successful virtual snack exchanges on the internet that can inspire me for my event.",
-      "did": [
-        "went to cafe",
-        "read \"List of last words (20th century)\" (https://en.wikipedia.org/wiki/List_of_last_words_(20th_century)) and learned: Right then! So, the article says lots of folks mumbled their last words in the twentieth century – from 1901 right up to 2000! That’s a *long* time for a bit of a whisper, isn't it?"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-03T05:42:24.837Z",
       "when": "Thursday 05:42",
@@ -744,13 +730,28 @@
         "talk to ducks at pond"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-03T07:49:16.586Z",
+      "when": "Thursday 07:49",
+      "situation": "early morning at cafe, needs energy 26 hunger 73 thirst 23 fun 100 social 100 curiosity 100 creativity 94",
+      "thought": "Alright, enough of this! It’s time to stop overthinking and just start talking.",
+      "activity": "chat_with_regulars",
+      "then": [],
+      "why": "Talk to the ducks at the pond for new ideas on organizing the snack exchange.",
+      "did": [
+        "went to cafe",
+        "chat with regulars at cafe",
+        "got better at chat with regulars (level 3)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "talk_to_ducks",
-      "place": "pond",
-      "at": "2026-12-03T07:45:07.010Z"
+      "activity": "chat_with_regulars",
+      "place": "cafe",
+      "at": "2026-12-03T07:49:16.586Z"
     }
   ],
   "inventory": {
@@ -800,7 +801,6 @@
     "I bet Willow has some super silly stories about writing this song! Maybe next time I ask, I'll just see if it can dance "
   ],
   "levelUps": [
-    "browse_internet_at_virtual_sna level 3",
     "browse_internet_at_virtual_snack_exchang level 6",
     "browse_internet_at_virtual_sna level 4",
     "tinker_with_inventions_at_swam_at_swamp_ level 1",
@@ -809,7 +809,8 @@
     "talk_to_ducks level 7",
     "work_night_shift_at_store level 2",
     "work_night_shift_at_store level 3",
-    "browse_internet_at_virtual_sna level 5"
+    "browse_internet_at_virtual_sna level 5",
+    "chat_with_regulars level 3"
   ],
   "coins": 3170,
   "health": 99,
@@ -930,7 +931,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-03T07:39:43Z",
+        "updated": "2026-12-03T07:48:00Z",
         "stars": 1
       },
       {
@@ -974,7 +975,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-03T07:45:07.010Z"
+    "checked": "2026-12-03T07:49:16.586Z"
   },
   "projects": [
     {
@@ -1101,7 +1102,7 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-12-03T07:45:07.177Z",
+    "at": "2026-12-03T07:49:16.756Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-02T19:42:49.299Z",
@@ -1250,6 +1251,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-03T07:49:16.586Z",
+      "text": "I need fresh perspectives. The ducks might have some unique insights I haven't considered yet.",
+      "focus": "Organizing a virtual snack exchange with other residents of Wobbleton"
+    },
+    {
       "at": "2026-12-03T07:45:07.010Z",
       "text": "I'll just take a break from planning for a bit and chat with Gerald's duck friends at the pond. Maybe they have some creative insights I haven't thought of yet.",
       "focus": ""
@@ -1273,11 +1279,6 @@
       "at": "2026-12-03T07:26:47.840Z",
       "text": "Okay Zibble, let's get this done. Fishing might not seem like a direct way to organize an event, but sometimes the most unexpected things lead to the best ideas.",
       "focus": ""
-    },
-    {
-      "at": "2026-12-03T07:22:43.729Z",
-      "text": "Gerald might have some great ideas or resources for organizing this event. But first, I need to chat with the ducks. They’re the real experts in running clandestine operations.",
-      "focus": "Gather ideas from Gerald and the ducks for the virtual snack exchange."
     }
   ],
   "secondThoughts": [
