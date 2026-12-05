@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "tick": 1623,
-  "lastTick": "2026-12-05T01:07:18.983Z",
+  "tick": 1624,
+  "lastTick": "2026-12-05T01:12:23.738Z",
   "location": "pond",
-  "activity": "talk_to_ducks",
-  "thought": "Alright, Zibble. Time to stop overthinking and just get started. Let's send out those invitations!",
+  "activity": "drink_water",
+  "thought": "Alright, Zibble. Time to stop overthinking and just get started. Let's drink some water and visit the ducks at the pond.",
   "feeling": {
     "mood": 1,
-    "words": "determined"
+    "words": "determined, excited"
   },
   "needs": {
     "energy": 39,
@@ -16,9 +16,31 @@
     "social": 100,
     "curiosity": 99,
     "creativity": 90,
-    "thirst": 18
+    "thirst": 77
   },
   "recent": [
+    {
+      "at": "2026-12-05T01:12:23.738Z",
+      "when": "Saturday 01:12",
+      "did": "drink water at pond",
+      "why": "To quench my thirst before visiting the ducks for ideas."
+    },
+    {
+      "at": "2026-12-05T01:12:23.738Z",
+      "when": "Saturday 01:12",
+      "did": "got better at drink water (level 5)"
+    },
+    {
+      "at": "2026-12-05T01:12:23.738Z",
+      "when": "Saturday 01:12",
+      "did": "drank cool pond water (free!)"
+    },
+    {
+      "at": "2026-12-05T01:12:23.738Z",
+      "when": "Saturday 01:12",
+      "did": "went to pond",
+      "why": "To quench my thirst before visiting the ducks for ideas."
+    },
     {
       "at": "2026-12-05T01:07:18.983Z",
       "when": "Saturday 01:07",
@@ -217,29 +239,6 @@
       "at": "2026-12-05T00:18:11.498Z",
       "when": "Saturday 00:18",
       "did": "did \"browse internet at virtual snack exchang\" at virtual_snack_exchange_template, a place he built himself"
-    },
-    {
-      "at": "2026-12-05T00:18:11.498Z",
-      "when": "Saturday 00:18",
-      "did": "went to virtual_snack_exchange_templat",
-      "why": "To find examples of successful virtual snack exchanges on the internet to help organize my event."
-    },
-    {
-      "at": "2026-12-05T00:14:11.492Z",
-      "when": "Saturday 00:14",
-      "did": "work night shift at store at store",
-      "why": "Need energy and coins to prepare for the virtual snack exchange event. Work shifts at Old Tom's General Store are open now."
-    },
-    {
-      "at": "2026-12-05T00:14:11.492Z",
-      "when": "Saturday 00:14",
-      "did": "worked a night stocker shift for Old Tom: earned 19 coins (incl. 4 tip), now 3711"
-    },
-    {
-      "at": "2026-12-05T00:09:51.207Z",
-      "when": "Saturday 00:09",
-      "did": "work night shift at store at store",
-      "why": "To earn coins for the virtual snack exchange event and secure a good energy boost."
     }
   ],
   "visitors": {
@@ -258,7 +257,7 @@
     "ride_ferris_wheel": 4,
     "nap": 177,
     "plant_seeds": 4,
-    "drink_water": 30,
+    "drink_water": 31,
     "work_shift_at_snack_shack": 13,
     "cook_and_eat": 37,
     "talk_to_ducks": 283,
@@ -292,11 +291,11 @@
     "decorate_kind_at_virtual_snack_exchange_": 4,
     "talk_to_gerald_at_doris_s_idea_workshop": 13
   },
-  "intervalMin": 5,
+  "intervalMin": 4,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-05T01:12:18.983Z",
+  "nextThinkAt": "2026-12-05T01:16:23.738Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -324,20 +323,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-04T23:00:06.241Z",
-      "when": "Friday 23:00",
-      "situation": "night at gerald_s_idea_workshop, needs energy 34 hunger 93 thirst 45 fun 100 social 100 curiosity 99 creativity 90",
-      "thought": "Alright, Zibble. Time to stop overthinking and just get started. Let's send out the invitations first.",
-      "activity": "talk_to_gerald",
-      "then": [],
-      "why": "Gerald might have a clever idea for spreading the word about the virtual snack exchange.",
-      "did": [
-        "went to gerald_s_idea_workshop",
-        "did \"talk to gerald\" at Gerald's Idea Workshop, a place he built himself"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-04T23:04:14.644Z",
       "when": "Friday 23:04",
@@ -747,18 +732,28 @@
         "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-05T01:12:23.738Z",
+      "when": "Saturday 01:12",
+      "situation": "the middle of the night at pond, needs energy 39 hunger 91 thirst 77 fun 100 social 100 curiosity 99 creativity 90",
+      "thought": "Alright, Zibble. Time to stop overthinking and just get started. Let's drink some water and visit the ducks at the pond.",
+      "activity": "drink_water",
+      "then": [],
+      "why": "To quench my thirst before visiting the ducks for ideas.",
+      "did": [
+        "went to pond",
+        "drank cool pond water (free!)",
+        "got better at drink water (level 5)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "talk_to_ducks",
+      "activity": "drink_water",
       "place": "pond",
-      "at": "2026-12-05T01:07:18.983Z"
-    },
-    {
-      "activity": "nap",
-      "place": "home",
-      "at": "2026-12-05T01:09:48.983Z"
+      "at": "2026-12-05T01:12:23.738Z"
     }
   ],
   "inventory": {
@@ -772,7 +767,7 @@
     "articles_read": 133,
     "ferris_rides": 4,
     "seeds_planted": 12,
-    "water_drunk": 30,
+    "water_drunk": 31,
     "coins_earned": 4097,
     "shifts_worked": 166,
     "vegetables": {
@@ -807,7 +802,6 @@
     "It says he made albums that all went together, like a big, beautiful swamp-noodle stew! I wonder… did he ever try to mak"
   ],
   "levelUps": [
-    "decorate_kind_at_virtual_snack_exchange_ level 1",
     "tinker_with_inventions_at_swamp_noodle_t level 5",
     "browse_internet_at_virtual_sna level 7",
     "decorate_kind_at_virtual_snack_exchange_ level 2",
@@ -816,7 +810,8 @@
     "talk_to_gerald_at_doris_s_idea_workshop level 2",
     "talk_to_gerald_at_doris_s_idea_workshop level 3",
     "work_night_shift_at_store level 4",
-    "browse_internet_at_spicy_radis level 6"
+    "browse_internet_at_spicy_radis level 6",
+    "drink_water level 5"
   ],
   "coins": 3711,
   "health": 94,
@@ -981,7 +976,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-05T01:07:18.983Z"
+    "checked": "2026-12-05T01:12:23.738Z"
   },
   "projects": [
     {
@@ -1108,12 +1103,12 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-12-05T01:07:19.131Z",
+    "at": "2026-12-05T01:12:23.913Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-04T22:30:34.109Z",
   "lastProfileEdit": "2026-12-04T22:30:34.109Z",
-  "onBreak": true,
+  "onBreak": false,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1257,6 +1252,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-05T01:12:23.738Z",
+      "text": "Maybe they have some quirky tips or fun snacks to share. And I need that water anyway!",
+      "focus": "Craft an engaging email template"
+    },
+    {
       "at": "2026-12-05T01:07:18.983Z",
       "text": "I need to talk to the ducks. They're always so full of ideas, maybe they have some tips for my email template or even want to lend a virtual hand with this exchange!",
       "focus": "Craft an engaging email template"
@@ -1280,14 +1280,10 @@
       "at": "2026-12-05T00:47:32.017Z",
       "text": "I need Doris's support. She always knows how to make things happen. Let’s do this!",
       "focus": ""
-    },
-    {
-      "at": "2026-12-05T00:43:24.198Z",
-      "text": "I've done the research and now I need to act. Let’s not overthink this, just do what needs to be done. Ducks, here comes your invitation!",
-      "focus": "Send out invitations for the virtual snack exchange event"
     }
   ],
   "secondThoughts": [
+    "Hang on, I keep going on about my tummy, but it's actually full! Enough food talk. What else is going on in my life?",
     "I haven't made progress on my quest \"Virtual Snack Exchange Kickoff\" for hours."
   ],
   "sky": {
