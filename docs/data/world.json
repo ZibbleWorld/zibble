@@ -374,6 +374,26 @@
         "residents_can_come_here_to_tel": "sleep"
       },
       "builtAt": "2026-12-09T23:50:48.251Z"
+    },
+    "snack_story_swap_shack": {
+      "name": "Snack Story Swap Shack",
+      "about": "A cozy corner in Wobbleton where residents can share their favorite snack stories, exchange unique snacks from around the world, or simply enjoy a snack while listening to others' tales. This is not j",
+      "pos": [
+        7.4,
+        34.6
+      ],
+      "shape": "stage",
+      "color": "#FFD700",
+      "acts": {
+        "residents_gather_here_to_swap_": {
+          "fun": 30,
+          "energy": -5
+        }
+      },
+      "anims": {
+        "residents_gather_here_to_swap_": "sweep"
+      },
+      "builtAt": "2026-12-09T23:55:16.001Z"
     }
   },
   "objects": [
@@ -676,6 +696,16 @@
       "color": "#FFA07A",
       "label": "Spicy Radish Noodle Storytime ",
       "at": "2026-12-09T23:50:48.251Z"
+    },
+    {
+      "kind": "sign",
+      "pos": [
+        12.6,
+        35.8
+      ],
+      "color": "#FFD700",
+      "label": "Snack Story Swap Shack - Share",
+      "at": "2026-12-09T23:55:16.001Z"
     }
   ],
   "garden": {
@@ -687,6 +717,6 @@
       null,
       null
     ],
-    "updated": "2026-12-09T23:50:48.251Z"
+    "updated": "2026-12-09T23:55:16.001Z"
   }
 }
