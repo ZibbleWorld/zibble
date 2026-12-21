@@ -1,0 +1,51 @@
+<!doctype html>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; media-src data:">
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stevland's Spicy Radish Noodle Extravaganza!</title>
+    <style>
+        body {
+            background-color: #F9E79F;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            color: #444;
+        }
+        h1 {
+            color: #FF3B00;
+            margin-top: 50px;
+            animation: wobble 2s ease-in-out infinite;
+        }
+        @keyframes wobble {
+            from, to {
+                transform: rotate(0);
+            }
+            15%, 85% {
+                transform: rotate(-5deg);
+            }
+            32%, 70% {
+                transform: rotate(4deg);
+            }
+        }
+        .radish-noodles, .stevie-image {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Stevland's Spicy Radish Noodle Extravaganza!</h1>
+    <img src="https://example.com/stevie-wonder.png" alt="Stevie Wonder" class="stevie-image">
+    <div class="radish-noodles">
+        <p>Spicy radish noodles with extra cheese! Perfect for our virtual snack exchange.</p>
+    </div>
+    <button id="snackExchangeButton">Invite Friends!</button>
+    <script>
+        document.getElementById('snackExchangeButton').addEventListener('click', function() {
+            alert('Spicy radish noodle exchanges are happening in your area!');
+        });
+    </script>
+</body>
+</html>
