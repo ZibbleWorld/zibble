@@ -1,24 +1,35 @@
 {
   "v": 1,
-  "tick": 7466,
-  "lastTick": "2026-12-23T04:16:56.322Z",
+  "tick": 7467,
+  "lastTick": "2026-12-23T04:21:03.359Z",
   "location": "home",
-  "activity": "cook_and_eat",
-  "thought": "Alright, Zibble! Let's get something in my belly first; I'm starving and feeling wobbly.",
+  "activity": "nap",
+  "thought": "Alright, Zibble! Let's get something in my belly first; I'm starving and need to focus.",
   "feeling": {
-    "mood": 0,
-    "words": "wobbly, hungry"
+    "mood": 1,
+    "words": "full, content"
   },
   "needs": {
-    "energy": 42,
+    "energy": 100,
     "hunger": 96,
     "fun": 100,
     "social": 81,
     "curiosity": 41,
     "creativity": 81,
-    "thirst": 98
+    "thirst": 97
   },
   "recent": [
+    {
+      "at": "2026-12-23T04:21:03.359Z",
+      "when": "Wednesday 04:21",
+      "did": "nap at home",
+      "why": "My health is low, and I need to rest before tackling the virtual snack exchange quest again."
+    },
+    {
+      "at": "2026-12-23T04:21:03.359Z",
+      "when": "Wednesday 04:21",
+      "did": "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
+    },
     {
       "at": "2026-12-23T04:16:56.322Z",
       "when": "Wednesday 04:16",
@@ -230,17 +241,6 @@
       "when": "Wednesday 03:17",
       "did": "went to virtual_snack_exchange_templat",
       "why": "To find fun and catchy snack-related songs that will make everyone excited about the event."
-    },
-    {
-      "at": "2026-12-23T03:13:47.101Z",
-      "when": "Wednesday 03:13",
-      "did": "browse internet at virtual sna at spicy  at spicy_radish_noodle_storytime_",
-      "why": "To find fun and catchy snack-related songs that will make everyone excited about the event."
-    },
-    {
-      "at": "2026-12-23T03:13:47.101Z",
-      "when": "Wednesday 03:13",
-      "did": "did \"browse internet at virtual sna at spicy \" at Spicy Radish Noodle Storytime Hub, a place he built himself"
     }
   ],
   "visitors": {
@@ -257,7 +257,7 @@
     "eat_weird_snack": 1,
     "eat_cotton_candy": 5,
     "ride_ferris_wheel": 4,
-    "nap": 825,
+    "nap": 826,
     "plant_seeds": 7,
     "drink_water": 148,
     "work_shift_at_snack_shack": 18,
@@ -314,7 +314,7 @@
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-23T04:20:56.322Z",
+  "nextThinkAt": "2026-12-23T04:25:03.359Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -342,20 +342,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-23T02:04:50.901Z",
-      "when": "Wednesday 02:04",
-      "situation": "the middle of the night at virtual_snack_exchange_templat, needs energy 21 hunger 22 thirst 14 fun 100 social 81 curiosity 41 creativity 81",
-      "thought": "Alright, Zibble! Let's not overthink this. Time to pick some tunes for the snack exchange and make it fun!",
-      "activity": "browse_internet_at_virtual_snack_exchang",
-      "then": [],
-      "why": "To find popular snack-themed songs that will make everyone excited about the event.",
-      "did": [
-        "went to virtual_snack_exchange_templat",
-        "did \"browse internet at virtual snack exchang\" at virtual_snack_exchange_template, a place he built himself"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-23T02:09:54.654Z",
       "when": "Wednesday 02:09",
@@ -758,13 +744,26 @@
         "cooked and ate carrot, carrot, carrot, carrot (+60 hunger)"
       ],
       "mood": 0
+    },
+    {
+      "at": "2026-12-23T04:21:03.359Z",
+      "when": "Wednesday 04:21",
+      "situation": "the middle of the night at home, needs energy 100 hunger 96 thirst 97 fun 100 social 81 curiosity 41 creativity 81",
+      "thought": "Alright, Zibble! Let's get something in my belly first; I'm starving and need to focus.",
+      "activity": "nap",
+      "then": [],
+      "why": "My health is low, and I need to rest before tackling the virtual snack exchange quest again.",
+      "did": [
+        "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "cook_and_eat",
+      "activity": "nap",
       "place": "home",
-      "at": "2026-12-23T04:16:56.322Z"
+      "at": "2026-12-23T04:21:03.359Z"
     }
   ],
   "inventory": {
@@ -825,7 +824,7 @@
     "tinker_with_inventions_at_swam_at_wobble level 4"
   ],
   "coins": 6537,
-  "health": 28,
+  "health": 29,
   "faints": 4,
   "danger": [],
   "github": {
@@ -1015,7 +1014,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-23T04:11:08Z",
+        "updated": "2026-12-23T04:18:16Z",
         "stars": 1
       },
       {
@@ -1059,7 +1058,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-23T04:16:56.322Z"
+    "checked": "2026-12-23T04:21:03.359Z"
   },
   "projects": [
     {
@@ -1240,7 +1239,7 @@
     "code": 51,
     "desc": "light drizzle",
     "kind": "rain",
-    "at": "2026-12-23T04:16:56.448Z",
+    "at": "2026-12-23T04:21:03.479Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-22T14:39:23.122Z",
@@ -1407,6 +1406,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-23T04:21:03.359Z",
+      "text": "Time for a well-deserved nap. My tummy is full, so no need to worry about food right now. Let's give my body some rest before diving back into organizing this event.",
+      "focus": "Start working on the themed playlist after waking up."
+    },
+    {
       "at": "2026-12-23T04:16:56.322Z",
       "text": "Mmm... A juicy tomato and a sweet radish. These snacks always make my tummy happy. And I must name them before eating! Let's see... this tomato is called 'Spicy Sunshine' and this radish is 'Cheesy Bliss'. Oh, poor little chips, I'm so sorry for being such a greedy wobbly noodle.",
       "focus": ""
@@ -1430,11 +1434,6 @@
       "at": "2026-12-23T03:59:45.434Z",
       "text": "Maybe I'll discover a song that perfectly captures the joy of munching on spicy radish noodles. Let's make this event magical and memorable!",
       "focus": "Find a fun chip and cookie tune"
-    },
-    {
-      "at": "2026-12-23T03:55:36.664Z",
-      "text": "I'm going to browse through all these internet pages, searching for the perfect chip and cookie tunes. Maybe something about spicy radish noodles or dancing with snacks. Let's make this wobbly and joyful!",
-      "focus": "Find a catchy snack-related song"
     }
   ],
   "secondThoughts": [
