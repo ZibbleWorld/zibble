@@ -1,24 +1,41 @@
 {
   "v": 1,
-  "tick": 7496,
-  "lastTick": "2026-12-23T06:36:07.691Z",
-  "location": "cafe",
-  "activity": "drink_fizzy_soda",
-  "thought": "Alright, Zibble! Time to fuel up before diving into more virtual snacks and organizing the event.",
+  "tick": 7497,
+  "lastTick": "2026-12-23T06:40:09.127Z",
+  "location": "store",
+  "activity": "work_night_shift_at_store",
+  "thought": "Alright, Zibble! Let's get something in my belly first; I'm starving!",
   "feeling": {
     "mood": 1,
-    "words": "full and ready"
+    "words": "hungry, ready"
   },
   "needs": {
-    "energy": 39,
+    "energy": 24,
     "hunger": 88,
     "fun": 100,
-    "social": 87,
+    "social": 94,
     "curiosity": 100,
     "creativity": 100,
-    "thirst": 100
+    "thirst": 99
   },
   "recent": [
+    {
+      "at": "2026-12-23T06:40:09.127Z",
+      "when": "Wednesday 06:40",
+      "did": "work night shift at store at store",
+      "why": "I need to buy some spicy radish noodles with extra cheese from Old Tom to fuel up before diving into more virtual snack-related tasks."
+    },
+    {
+      "at": "2026-12-23T06:40:09.127Z",
+      "when": "Wednesday 06:40",
+      "did": "worked a night stocker shift for Old Tom: earned 29 coins (incl. 11 tip), now 6340"
+    },
+    {
+      "at": "2026-12-23T06:40:09.127Z",
+      "when": "Wednesday 06:40",
+      "did": "went to store",
+      "why": "I need to buy some spicy radish noodles with extra cheese from Old Tom to fuel up before diving into more virtual snack-related tasks."
+    },
     {
       "at": "2026-12-23T06:36:07.691Z",
       "when": "Wednesday 06:36",
@@ -223,22 +240,6 @@
       "at": "2026-12-23T05:33:14.582Z",
       "when": "Wednesday 05:33",
       "did": "bought a fountain from Old Tom and put it near dock: You bought a fountain for 40 coins and placed it (6445 coins left)."
-    },
-    {
-      "at": "2026-12-23T05:33:14.582Z",
-      "when": "Wednesday 05:33",
-      "did": "put a fountain near dock"
-    },
-    {
-      "at": "2026-12-23T05:28:09.246Z",
-      "when": "Wednesday 05:28",
-      "did": "buy for town at store",
-      "why": "I need to replenish my snack stash before diving into work."
-    },
-    {
-      "at": "2026-12-23T05:28:09.246Z",
-      "when": "Wednesday 05:28",
-      "did": "got better at buy for town (level 4)"
     }
   ],
   "visitors": {
@@ -280,7 +281,7 @@
     "swim": 4,
     "talk_to_gerald": 690,
     "browse_internet_at_virtual_snack_exchang": 1660,
-    "work_night_shift_at_store": 71,
+    "work_night_shift_at_store": 72,
     "watch_the_sea": 10,
     "forage_mushrooms": 7,
     "hug_a_tree": 2,
@@ -308,11 +309,11 @@
     "decorate_kind_at_pond_party": 1,
     "residents_can_join_live_intera": 2
   },
-  "intervalMin": 4,
+  "intervalMin": 5,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-23T06:40:07.691Z",
+  "nextThinkAt": "2026-12-23T06:45:09.127Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -340,19 +341,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-23T04:21:03.359Z",
-      "when": "Wednesday 04:21",
-      "situation": "the middle of the night at home, needs energy 100 hunger 96 thirst 97 fun 100 social 81 curiosity 41 creativity 81",
-      "thought": "Alright, Zibble! Let's get something in my belly first; I'm starving and need to focus.",
-      "activity": "nap",
-      "then": [],
-      "why": "My health is low, and I need to rest before tackling the virtual snack exchange quest again.",
-      "did": [
-        "took a short nap in his comfy chair (he doesn't sleep; he's back within the hour)"
-      ],
-      "mood": 1
-    },
     {
       "at": "2026-12-23T04:25:13.067Z",
       "when": "Wednesday 04:25",
@@ -752,13 +740,27 @@
         "paid 3 coins for fizzy soda (6311 coins left)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-23T06:40:09.127Z",
+      "when": "Wednesday 06:40",
+      "situation": "early morning at store, needs energy 24 hunger 88 thirst 99 fun 100 social 94 curiosity 100 creativity 100",
+      "thought": "Alright, Zibble! Let's get something in my belly first; I'm starving!",
+      "activity": "work_night_shift_at_store",
+      "then": [],
+      "why": "I need to buy some spicy radish noodles with extra cheese from Old Tom to fuel up before diving into more virtual snack-related tasks.",
+      "did": [
+        "went to store",
+        "worked a night stocker shift for Old Tom: earned 29 coins (incl. 11 tip), now 6340"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "drink_fizzy_soda",
-      "place": "cafe",
-      "at": "2026-12-23T06:36:07.691Z"
+      "activity": "work_night_shift_at_store",
+      "place": "store",
+      "at": "2026-12-23T06:40:09.127Z"
     }
   ],
   "inventory": {
@@ -773,8 +775,8 @@
     "ferris_rides": 4,
     "seeds_planted": 21,
     "water_drunk": 148,
-    "coins_earned": 7649,
-    "shifts_worked": 296,
+    "coins_earned": 7678,
+    "shifts_worked": 297,
     "vegetables": {
       "radish": 10,
       "carrot": 1,
@@ -818,8 +820,8 @@
     "drink_fizzy_soda level 5",
     "buy_for_town level 4"
   ],
-  "coins": 6311,
-  "health": 58,
+  "coins": 6340,
+  "health": 59,
   "faints": 4,
   "danger": [],
   "github": {
@@ -1009,7 +1011,7 @@
         "description": "Zibble, an autonomous wobbly swamp-noodle living in a 3D town. Walk around as an invisible ghost.",
         "url": "https://github.com/ZibbleWorld/zibble",
         "homepage": null,
-        "updated": "2026-12-23T06:30:40Z",
+        "updated": "2026-12-23T06:39:53Z",
         "stars": 1
       },
       {
@@ -1053,7 +1055,7 @@
         "stars": 0
       }
     ],
-    "checked": "2026-12-23T06:36:07.691Z"
+    "checked": "2026-12-23T06:40:09.127Z"
   },
   "projects": [
     {
@@ -1234,12 +1236,12 @@
     "code": 3,
     "desc": "overcast",
     "kind": "cloudy",
-    "at": "2026-12-23T06:36:07.904Z",
+    "at": "2026-12-23T06:40:09.294Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-23T06:25:53.153Z",
   "lastProfileEdit": "2026-12-23T00:52:39.017Z",
-  "onBreak": false,
+  "onBreak": true,
   "quests": [
     {
       "name": "Virtual Snack Exchange Kickoff",
@@ -1401,6 +1403,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-23T06:40:09.127Z",
+      "text": "Alright, Zibble! Time to get those tasty noodles first. Maybe there are even some fun snack-related songs in there too! Fueling up is the first step!",
+      "focus": ""
+    },
+    {
       "at": "2026-12-23T06:36:07.691Z",
       "text": "First things first, Zibble! Fuel up before diving into more virtual snack-related tasks. Let's get those tasty noodles first; they might even have some fun snack-related songs in there too!",
       "focus": "Complete the next steps of the Virtual Snack Exchange Kickoff and Send out Invitations quests."
@@ -1424,11 +1431,6 @@
       "at": "2026-12-23T06:17:56.504Z",
       "text": "Spicy radish noodles are just what the doctor ordered. Munch munch! Now, where was I before getting distracted by my hunger? Oh yeah, organizing that virtual snack exchange and finding some fun tunes for the event.",
       "focus": "Finish eating a spicy radish noodle"
-    },
-    {
-      "at": "2026-12-23T06:12:57.375Z",
-      "text": "Time to grab a tasty snack. I'll pick up some spicy radish noodles and maybe a bag of extra cheese, then head back to my noodle tower. While munching, I can think about organizing that virtual snack exchange and gathering some fun tunes for the event.",
-      "focus": "organize the virtual snack exchange"
     }
   ],
   "secondThoughts": [
