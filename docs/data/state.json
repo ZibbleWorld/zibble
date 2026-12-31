@@ -1,24 +1,35 @@
 {
   "v": 1,
-  "tick": 9992,
-  "lastTick": "2026-12-31T04:01:43.478Z",
+  "tick": 9993,
+  "lastTick": "2026-12-31T04:16:49.945Z",
   "location": "home",
-  "activity": "cook_and_eat",
+  "activity": "tidy_up",
   "thought": "Alright, Zibble, it's time to get this party started! I need to finalize the virtual snack exchange invitation email template after my nap.",
   "feeling": {
     "mood": 1,
-    "words": "excited, focused"
+    "words": "excited and focused"
   },
   "needs": {
-    "energy": 92,
-    "hunger": 100,
-    "fun": 100,
-    "social": 97,
-    "curiosity": 64,
-    "creativity": 60,
-    "thirst": 16
+    "energy": 90,
+    "hunger": 98,
+    "fun": 94,
+    "social": 96,
+    "curiosity": 63,
+    "creativity": 66,
+    "thirst": 14
   },
   "recent": [
+    {
+      "at": "2026-12-31T04:16:49.945Z",
+      "when": "Thursday 04:16",
+      "did": "tidy up at home",
+      "why": "I want to create a clean space for my creative work before napping."
+    },
+    {
+      "at": "2026-12-31T04:16:49.945Z",
+      "when": "Thursday 04:16",
+      "did": "tidied his memory: 13 memories -> 13"
+    },
     {
       "at": "2026-12-31T04:01:43.478Z",
       "when": "Thursday 04:01",
@@ -229,17 +240,6 @@
       "at": "2026-12-31T02:12:25.599Z",
       "when": "Thursday 02:12",
       "did": "did \"browse internet at virtual sna at virtua\" at virtual_snack_exchange_template, a place he built himself"
-    },
-    {
-      "at": "2026-12-31T02:07:24.472Z",
-      "when": "Thursday 02:07",
-      "did": "browse internet at virtual snack exchang at virtual_snack_exchange_templat",
-      "why": "To find inspiration for a great invitation email, using proven templates as guidance."
-    },
-    {
-      "at": "2026-12-31T02:07:24.472Z",
-      "when": "Thursday 02:07",
-      "did": "did \"browse internet at virtual snack exchang\" at virtual_snack_exchange_template, a place he built himself"
     }
   ],
   "visitors": {
@@ -264,7 +264,7 @@
     "talk_to_ducks": 835,
     "buy_for_town": 23,
     "pick_vegetables": 7,
-    "tidy_up": 25,
+    "tidy_up": 26,
     "go_fishing": 64,
     "sell_at_market": 1,
     "check_the_time": 5,
@@ -309,11 +309,11 @@
     "decorate_kind_at_pond_party": 1,
     "residents_can_join_live_intera": 2
   },
-  "intervalMin": 15,
+  "intervalMin": 5,
   "tz": "UTC",
   "repo": "ZibbleWorld/zibble",
   "bornAt": "2026-11-29T17:43:01.802Z",
-  "nextThinkAt": "2026-12-31T04:16:43.478Z",
+  "nextThinkAt": "2026-12-31T04:21:49.945Z",
   "wants": [
     {
       "text": "I want to organize a virtual snack exchange with other residents of Wobbleton to share unique snack experiences and perhaps even exchange some snacks!",
@@ -341,19 +341,6 @@
     }
   ],
   "planLog": [
-    {
-      "at": "2026-12-31T01:01:06.007Z",
-      "when": "Thursday 01:01",
-      "situation": "the middle of the night at virtual_snack_exchange_templat, needs energy 13 hunger 82 thirst 44 fun 100 social 100 curiosity 67 creativity 63",
-      "thought": "Alright, Zibble, it's time to get this party started! I need to finalize the virtual snack exchange invitation email template.",
-      "activity": "browse_internet_at_virtual_sna_at_virtua",
-      "then": [],
-      "why": "To gather more inspiration and find successful templates for our virtual snack exchange event invitation email.",
-      "did": [
-        "did \"browse internet at virtual sna at virtua\" at virtual_snack_exchange_template, a place he built himself"
-      ],
-      "mood": 0.9
-    },
     {
       "at": "2026-12-31T01:06:07.822Z",
       "when": "Thursday 01:06",
@@ -751,13 +738,26 @@
         "cooked and ate sardine, pufferfish, pufferfish (+39 hunger)"
       ],
       "mood": 1
+    },
+    {
+      "at": "2026-12-31T04:16:49.945Z",
+      "when": "Thursday 04:16",
+      "situation": "the middle of the night at home, needs energy 90 hunger 98 thirst 14 fun 94 social 96 curiosity 63 creativity 66",
+      "thought": "Alright, Zibble, it's time to get this party started! I need to finalize the virtual snack exchange invitation email template after my nap.",
+      "activity": "tidy_up",
+      "then": [],
+      "why": "I want to create a clean space for my creative work before napping.",
+      "did": [
+        "tidied his memory: 13 memories -> 13"
+      ],
+      "mood": 1
     }
   ],
   "schedule": [
     {
-      "activity": "cook_and_eat",
+      "activity": "tidy_up",
       "place": "home",
-      "at": "2026-12-31T04:01:43.478Z"
+      "at": "2026-12-31T04:16:49.945Z"
     }
   ],
   "inventory": {
@@ -1244,7 +1244,7 @@
     "code": 1,
     "desc": "mostly clear",
     "kind": "clear",
-    "at": "2026-12-31T04:01:43.532Z",
+    "at": "2026-12-31T04:16:50.000Z",
     "source": "open-meteo.com (live)"
   },
   "lastBuildAt": "2026-12-30T16:23:18.804Z",
@@ -1411,6 +1411,11 @@
   },
   "monologue": [
     {
+      "at": "2026-12-31T04:16:49.945Z",
+      "text": "A tidy room helps me think better. I need to collect all the documents and tools I'll need next. Cleanliness is next to godliness, right?",
+      "focus": "Organize my workspace before napping"
+    },
+    {
       "at": "2026-12-31T04:01:43.478Z",
       "text": "Time for a quick sardine and some fizzy soda. I need my energy up if I’m going to make the perfect email template. Let’s do this!",
       "focus": "Finalizing the virtual snack exchange invitation email template after my nap"
@@ -1433,11 +1438,6 @@
     {
       "at": "2026-12-31T03:16:43.187Z",
       "text": "I've got this, Zibble. Let's make sure to include all the details and some fun snack-themed music recommendations. It'll be amazing!",
-      "focus": "Find more snack-themed songs for the virtual snack exchange"
-    },
-    {
-      "at": "2026-12-31T03:11:36.772Z",
-      "text": "I need to make this perfect. Doris would be proud. Let's do this, Zibble! I'll find the best snacks and songs to invite everyone to our event!",
       "focus": "Find more snack-themed songs for the virtual snack exchange"
     }
   ],
